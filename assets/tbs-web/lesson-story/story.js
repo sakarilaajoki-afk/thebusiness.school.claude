@@ -48,7 +48,7 @@ var STEPS=[
   {n:"10 · Reports",h:"Every student downloads their own report. You download the class pack.",
    pic:["report-student.jpg","report-class.jpg"],alt:["A student's own report","The class report"],pair:1}
 ];
-var END={n:"The Business School",h:"Bring your next Business lesson to life."};
+var END={n:"The Business School",h:"Bring your Business lessons to life."};
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 var LINKS7='<div class="ls-cta ls-small"><a href="/lesson-map/">Lesson map for your course</a><a href="/teacher-guides/">Download the topic PDFs</a></div>';
