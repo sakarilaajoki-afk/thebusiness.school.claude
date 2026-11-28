@@ -1,0 +1,197 @@
+/* How a lesson runs: one lesson as a scroll story (home page, owner 28.11.2026).
+   Replaces the "How a lesson runs" carousel (owner 22.11.2026).
+
+   Every rule is scoped under #lesson-story, and every class and id inside it starts with ls-,
+   so nothing here reaches the rest of the site and the site's own class names never reach the story.
+   The template renders only section#lesson-story, its heading, a <noscript> link and an empty #ls-mount;
+   story.js builds everything else inside the mount.
+
+   Site rules this file answers on purpose:
+   - theme.css squares every corner with !important; the story keeps two round things that copy the game
+     (the pressed "Open firm setup" button and the click ripple), so they get their radius back below.
+   - index.html sets letter-spacing on every #tbs-home h2 and h3 with !important; the story's headings keep
+     their own spacing below.
+   - theme.css turns inline styles with letter-spacing and uppercase into mono labels; story.js never writes
+     those as inline styles, so that rule cannot match.
+   - The page sets html{scroll-behavior:smooth}; story.js asks for instant jumps where it needs them. */
+
+#lesson-story{
+  --ls-paper:#fff;
+  --ls-ink:#0e2038;
+  --ls-ink-2:#46566c;
+  --ls-ink-3:#8392a5;
+  --ls-line:#dce3e9;
+  --ls-teal:#0a6b73;
+  --ls-mint:#7fe0d7;
+  --ls-game:#0e8a7c;
+  --ls-mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ls-f:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  display:block;position:relative;margin:0;padding:0;
+  background:var(--ls-paper);color:var(--ls-ink);
+  border-top:1px solid var(--ls-line);
+  font-family:var(--ls-f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:clip /* clip, not hidden: the sticky stage keeps working */
+}
+#lesson-story *,#lesson-story *::before,#lesson-story *::after{box-sizing:border-box}
+#lesson-story h2,#lesson-story h3,#lesson-story p,#lesson-story ol,#lesson-story li,#lesson-story figure{margin:0;padding:0}
+#lesson-story a{color:inherit}
+#lesson-story a:focus-visible{outline:2px solid var(--ls-teal);outline-offset:2px}
+#lesson-story img:not([src]){visibility:hidden}
+/* The page loads Inter up to 700. Its file is variable, so the story's 800 weights also ask the font itself
+   (font-variation-settings) and no extra font is loaded. */
+
+/* ---------- the static heading and the no-script link (rendered by the template) ---------- */
+#lesson-story .ls-head{max-width:1180px;margin:0 auto;padding:76px 20px 44px;text-align:center}
+#lesson-story .ls-head h2{font-family:var(--ls-f)!important;font-weight:800;font-variation-settings:"wght" 800;font-size:clamp(32px,4.6vw,56px);line-height:1.02;letter-spacing:-.045em!important;color:var(--ls-ink)}
+#lesson-story .ls-head h2::after{content:"";display:block;width:56px;height:2px;margin:clamp(16px,2vw,22px) auto 0;background:var(--ls-teal)}
+#lesson-story .ls-nojs{max-width:1180px;margin:0 auto;padding:0 20px 76px;text-align:center}
+#lesson-story .ls-nojs a{display:inline-block;font-size:16px;font-weight:700;text-decoration:none;padding:12px 18px;background:var(--ls-ink);color:#fff}
+#lesson-story #ls-mount{display:block}
+
+/* ---------- the story: one sticky stage under the site header ---------- */
+/* --ls-hh is the site's sticky header (story.js measures it). The track scrolls 1925vh while the stage is pinned:
+   the original story's 2000vh less the 75vh of its own title, which the home page opening now shows (story.js P0). */
+#lesson-story .ls-story{--ls-hh:64px}
+#lesson-story .ls-track{position:relative;height:calc(1925vh + 100vh - var(--ls-hh));height:calc(1925vh + 100svh - var(--ls-hh));background:var(--ls-paper)}
+#lesson-story .ls-stage{position:sticky;top:var(--ls-hh);height:calc(100vh - var(--ls-hh));height:calc(100svh - var(--ls-hh));overflow:hidden;background:var(--ls-paper)}
+#lesson-story canvas.ls-film{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:opacity,filter}
+#lesson-story .ls-grp{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform,opacity;opacity:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+#lesson-story svg.ls-links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lesson-story .ls-layer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+
+/* marks on the firms */
+#lesson-story .ls-bracket{position:absolute;left:0;top:0;opacity:0;
+  background:
+    linear-gradient(var(--ls-teal),var(--ls-teal)) left top/16px 2px no-repeat,linear-gradient(var(--ls-teal),var(--ls-teal)) left top/2px 16px no-repeat,
+    linear-gradient(var(--ls-teal),var(--ls-teal)) right top/16px 2px no-repeat,linear-gradient(var(--ls-teal),var(--ls-teal)) right top/2px 16px no-repeat,
+    linear-gradient(var(--ls-teal),var(--ls-teal)) left bottom/16px 2px no-repeat,linear-gradient(var(--ls-teal),var(--ls-teal)) left bottom/2px 16px no-repeat,
+    linear-gradient(var(--ls-teal),var(--ls-teal)) right bottom/16px 2px no-repeat,linear-gradient(var(--ls-teal),var(--ls-teal)) right bottom/2px 16px no-repeat}
+#lesson-story .ls-tag{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;background:#fff;border:1px solid var(--ls-ink);padding:8px 11px 7px;transform:translate(-50%,-100%)}
+#lesson-story .ls-tag b{display:block;font-family:var(--ls-mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ls-ink)}
+#lesson-story .ls-tag.ls-new b{color:var(--ls-ink-3)}
+#lesson-story .ls-tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:20px;background:var(--ls-ink)}
+#lesson-story .ls-chip{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-family:var(--ls-mono);font-size:11px;font-weight:600;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;background:var(--ls-ink);color:#fff;padding:6px 9px 5px;transform:translate(-50%,-50%)}
+#lesson-story .ls-chip i{font-style:normal;color:var(--ls-mint)}
+#lesson-story .ls-chip.ls-lt{transform:translate(-100%,-50%)}
+#lesson-story .ls-chip.ls-rt{transform:translate(0,-50%)}
+#lesson-story .ls-ping{position:absolute;left:0;top:0;width:22px;height:22px;display:grid;place-items:center;background:var(--ls-game);color:#fff;font:700 13px/1 var(--ls-f);opacity:0;transform:translate(-50%,-50%) scale(.5);transition:opacity .2s,transform .2s}
+#lesson-story .ls-ping.ls-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#lesson-story .ls-item{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-family:var(--ls-mono);font-size:11px;font-weight:600;line-height:1.55;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--ls-ink);border:1px solid var(--ls-teal);padding:6px 9px 5px;transform:translate(-50%,-50%)}
+#lesson-story .ls-item i{font-style:normal;color:var(--ls-teal)}
+
+/* real game screens, drawn at 1600 x 900 */
+#lesson-story .ls-shot{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#fafafa}
+#lesson-story .ls-shot>img{display:block;width:1600px;height:900px;max-width:none}
+#lesson-story .ls-scr{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;opacity:0;will-change:transform,opacity;background:#fafafa;box-shadow:0 0 0 1px rgba(14,32,56,.22),0 60px 120px -50px rgba(14,32,56,.55)}
+#lesson-story .ls-scr .ls-shot{position:absolute;left:0;top:0;right:0;bottom:0}
+#lesson-story .ls-p{position:absolute;background:#fff;color:#0f172a;font-family:var(--ls-f);white-space:nowrap;overflow:hidden}
+#lesson-story .ls-card{position:absolute;left:0;top:0;opacity:0;background:#fff;border:1px solid var(--ls-ink);box-shadow:0 30px 60px -36px rgba(14,32,56,.55)}
+#lesson-story .ls-card .ls-bar{height:26px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 9px;background:var(--ls-ink);color:#9fb2cf;font-family:var(--ls-mono);font-size:10px;line-height:1.55;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#lesson-story .ls-card .ls-bar span{overflow:hidden;text-overflow:ellipsis}
+#lesson-story .ls-card .ls-bar em{font-style:normal;color:var(--ls-mint)}
+#lesson-story .ls-card .ls-view{position:relative;overflow:hidden}
+#lesson-story .ls-ring{position:absolute;border:6px solid var(--ls-teal);opacity:0;box-shadow:0 0 0 10px rgba(10,107,115,.18)}
+#lesson-story .ls-ring.ls-on{opacity:1;animation:lsRing 1.1s ease-in-out infinite}
+@keyframes lsRing{50%{box-shadow:0 0 0 22px rgba(10,107,115,0)}}
+#lesson-story .ls-cursor{position:absolute;left:0;top:0;width:44px;height:56px;opacity:0;pointer-events:none}
+#lesson-story .ls-cursor svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+#lesson-story .ls-cursor.ls-click::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:4px solid var(--ls-teal);border-radius:50%!important;animation:lsClick .5s ease-out forwards}
+@keyframes lsClick{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+#lesson-story #ls-lPress{border-radius:22px!important} /* the game's rounded "Open firm setup" button, pressed */
+#lesson-story .ls-caret{display:inline-block;width:3px;height:30px;margin-left:3px;vertical-align:-5px;background:#0f172a;animation:lsBlink 1s steps(1) infinite}
+@keyframes lsBlink{50%{opacity:0}}
+#lesson-story .ls-res{position:absolute;left:1226px;top:163px;width:335px;height:668px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:34px 28px;text-align:center;opacity:0}
+#lesson-story .ls-res .ls-big{font:800 40px/1.1 var(--ls-f);font-variation-settings:"wght" 800;color:#13795b}
+#lesson-story .ls-res .ls-plus{font:800 66px/1 var(--ls-f);font-variation-settings:"wght" 800;color:#0f172a;letter-spacing:-.02em}
+#lesson-story .ls-res .ls-learn{font:500 21px/1.42 var(--ls-f);color:#334155;white-space:normal}
+#lesson-story .ls-res .ls-back{margin-top:6px;font:700 19px/1 var(--ls-f);color:#0f172a;border:1px solid #cbd5e1;background:#f8fafc;padding:16px 18px}
+
+/* the two reports, as paper */
+#lesson-story .ls-sheet{position:absolute;left:0;top:0;opacity:0;background:#fff;box-shadow:0 1px 0 rgba(14,32,56,.06),0 28px 60px -28px rgba(14,32,56,.45);transform-origin:50% 50%;will-change:transform,opacity}
+#lesson-story .ls-sheet img{display:block;width:100%;height:100%;max-width:none}
+#lesson-story .ls-sheetLab{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-family:var(--ls-mono);font-size:11px;font-weight:600;line-height:1.55;letter-spacing:.14em;text-transform:uppercase;color:var(--ls-ink);transform:translate(-50%,-100%)}
+#lesson-story .ls-sheetLab b{color:var(--ls-teal);font-weight:600}
+#lesson-story .ls-endT{position:absolute;left:0;right:0;top:12vh;text-align:center;opacity:0;pointer-events:none}
+#lesson-story .ls-endT .ls-t1{font-weight:800;font-variation-settings:"wght" 800;font-size:clamp(28px,4.6vw,64px);line-height:1;letter-spacing:-.04em;color:var(--ls-ink)}
+#lesson-story .ls-endT .ls-t2{margin-top:12px;font-family:var(--ls-mono);font-weight:600;font-size:clamp(11px,1.3vw,16px);line-height:1.55;letter-spacing:.42em;text-transform:uppercase;color:var(--ls-teal);padding-left:.42em}
+
+/* heads-up line: only while the story is pinned (story.js) */
+#lesson-story .ls-hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font-family:var(--ls-mono);font-size:11px;font-weight:600;line-height:1.55;letter-spacing:.16em;text-transform:uppercase;color:var(--ls-ink);pointer-events:none;opacity:0;transition:opacity .3s}
+#lesson-story .ls-hud.ls-on{opacity:1}
+#lesson-story .ls-hud .ls-l{display:flex;align-items:center;gap:10px;min-width:0}
+#lesson-story .ls-live{display:inline-flex;align-items:center;gap:8px;background:var(--ls-ink);color:#fff;padding:6px 10px 5px;flex:none}
+#lesson-story .ls-live::before{content:"";width:7px;height:7px;background:#f0b53d;box-shadow:0 0 10px rgba(240,181,61,.9);animation:lsPulse 1.6s ease-in-out infinite}
+@keyframes lsPulse{50%{opacity:.35}}
+#lesson-story .ls-phase{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;padding:6px 9px 5px}
+#lesson-story .ls-phase em{font-style:normal;color:var(--ls-teal);font-variant-numeric:tabular-nums}
+#lesson-story .ls-hud .ls-r{display:flex;align-items:center;gap:10px;flex:none}
+#lesson-story .ls-ff{background:#f0b53d;color:#2a1a00;padding:6px 9px 5px;opacity:0;transition:opacity .3s}
+#lesson-story .ls-ff.ls-on{opacity:1}
+#lesson-story .ls-beat{color:var(--ls-ink-3);font-variant-numeric:tabular-nums;background:#fff;padding:6px 8px 5px}
+#lesson-story .ls-beat:empty{display:none}
+#lesson-story .ls-beat b{color:var(--ls-ink);font-weight:600}
+#lesson-story .ls-skip{text-decoration:none;color:var(--ls-ink);border:1px solid var(--ls-ink);padding:5px 9px 4px;background:#fff}
+#lesson-story .ls-hud.ls-on .ls-skip{pointer-events:auto}
+#lesson-story .ls-skip:hover{background:var(--ls-ink);color:#fff}
+#lesson-story .ls-prog{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ls-teal);transform-origin:0 50%;transform:scaleX(0);opacity:0;transition:opacity .3s}
+#lesson-story .ls-prog.ls-on{opacity:1}
+
+/* captions */
+#lesson-story .ls-caps{position:absolute;left:max(22px,env(safe-area-inset-left,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 44px));pointer-events:none}
+#lesson-story .ls-cap{position:absolute;left:0;bottom:0;width:100%;background:#fff;border:1px solid var(--ls-line);border-top:2px solid var(--ls-teal);padding:14px 16px 15px;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+#lesson-story .ls-cap.ls-on{opacity:1;transform:none;pointer-events:auto}
+#lesson-story .ls-n{font-family:var(--ls-mono);font-size:10.5px;font-weight:600;line-height:1.55;letter-spacing:.18em;text-transform:uppercase;color:var(--ls-teal)}
+#lesson-story .ls-cap h3{margin-top:6px;font-family:var(--ls-f)!important;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.015em!important;color:var(--ls-ink);text-wrap:pretty}
+#lesson-story .ls-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#lesson-story .ls-cta a{font-size:14px;font-weight:700;line-height:1.55;text-decoration:none;padding:10px 14px;border:1px solid var(--ls-ink);background:#fff;color:var(--ls-ink)}
+#lesson-story .ls-cta a.ls-pri{background:var(--ls-ink);color:#fff}
+#lesson-story .ls-cta a:hover{background:var(--ls-teal);border-color:var(--ls-teal);color:#fff}
+#lesson-story .ls-cta.ls-small a{font-size:12.5px;font-weight:600;padding:7px 10px;border-color:var(--ls-line);color:var(--ls-teal)}
+#lesson-story .ls-cta.ls-small a:hover{background:#f2f8f8;border-color:var(--ls-teal);color:var(--ls-teal)}
+#lesson-story .ls-cta.ls-small a::after{content:" \2192"}
+#lesson-story .ls-cap.ls-end h3{font-size:24px;letter-spacing:-.02em!important}
+
+@media (max-width:720px){
+  #lesson-story .ls-caps{left:12px;right:12px;width:auto;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  #lesson-story .ls-cap{padding:12px 13px 13px}
+  #lesson-story .ls-cap h3{font-size:16.5px}
+  #lesson-story .ls-cap.ls-end h3{font-size:19px}
+  #lesson-story .ls-hud{padding-top:10px;font-size:9.5px;letter-spacing:.1em;gap:8px}
+  #lesson-story .ls-beat{display:none}
+  #lesson-story .ls-tag{padding:6px 8px 5px}
+  #lesson-story .ls-tag b{font-size:9.5px}
+  #lesson-story .ls-tag::after{height:12px}
+  #lesson-story .ls-chip{font-size:9px;padding:5px 7px 4px}
+  #lesson-story .ls-item{font-size:9px}
+  #lesson-story .ls-ping{width:16px;height:16px;font-size:10px}
+  #lesson-story .ls-card .ls-bar{font-size:8px;letter-spacing:.06em;height:20px;padding:0 6px}
+}
+
+/* ---------- reduced motion: the same ten steps, still ---------- */
+#lesson-story .ls-static{max-width:1180px;margin:0 auto;padding:0 20px 84px}
+#lesson-story .ls-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#lesson-story .ls-step{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--ls-line);border-top:2px solid var(--ls-teal)}
+#lesson-story .ls-pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#fafafa;border-bottom:1px solid var(--ls-line)}
+#lesson-story .ls-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+#lesson-story .ls-pic.ls-white{background:#fff}
+#lesson-story .ls-pic.ls-white img{object-fit:contain;object-position:center}
+#lesson-story .ls-pic.ls-pair{display:flex;justify-content:center;gap:4%;padding:4% 6% 0;background:#f6f8f9}
+#lesson-story .ls-pic.ls-pair img{width:44%;height:auto;object-fit:contain;box-shadow:0 1px 0 rgba(14,32,56,.06),0 18px 40px -24px rgba(14,32,56,.45)}
+#lesson-story .ls-txt{padding:14px 16px 16px}
+#lesson-story .ls-txt h3{margin-top:6px;font-family:var(--ls-f)!important;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.015em!important;color:var(--ls-ink);text-wrap:pretty}
+#lesson-story .ls-fin{margin-top:56px;text-align:center}
+#lesson-story .ls-fin .ls-t1{font-weight:800;font-variation-settings:"wght" 800;font-size:clamp(28px,4.6vw,64px);line-height:1;letter-spacing:-.04em;color:var(--ls-ink)}
+#lesson-story .ls-fin .ls-t2{margin-top:12px;font-family:var(--ls-mono);font-weight:600;font-size:clamp(11px,1.3vw,16px);line-height:1.55;letter-spacing:.42em;text-transform:uppercase;color:var(--ls-teal);padding-left:.42em}
+#lesson-story .ls-fin p{margin-top:22px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--ls-ink)}
+#lesson-story .ls-fin .ls-cta{justify-content:center;margin-top:16px}
+@media (max-width:760px){
+  #lesson-story .ls-steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  #lesson-story .ls-txt h3{font-size:17px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #lesson-story .ls-caret,#lesson-story .ls-live::before,#lesson-story .ls-ring.ls-on{animation:none}
+  #lesson-story .ls-cap,#lesson-story .ls-ping,#lesson-story .ls-ff,#lesson-story .ls-hud,#lesson-story .ls-prog{transition:none}
+}
