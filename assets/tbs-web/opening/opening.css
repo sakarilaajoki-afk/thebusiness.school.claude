@@ -1,0 +1,83 @@
+/* Home page opening (owner 28.11.2026): "The Business School", then "simulation",
+   then the navy hero. opening.js builds #tbs-op outside the x-dc template, plays it
+   once per browser session and removes it when it ends.
+   Variants to compare on the preview: ?intro=a (default), ?intro=b, ?intro=c, ?intro=off.
+   Every rule is scoped to #tbs-op or to the tbs-op-* classes that opening.js puts on
+   <html> while the opening plays, so nothing here reaches the rest of the site. */
+
+#tbs-op{position:relative;z-index:2147483000;display:block;width:0;height:0;margin:0;padding:0;border:0;
+  font:400 16px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-align:center;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  animation:tbsOpGuard .3s linear 8s forwards}
+#tbs-op *,#tbs-op *::before,#tbs-op *::after{box-sizing:border-box;margin:0;padding:0;border:0}
+@keyframes tbsOpGuard{to{opacity:0;visibility:hidden}}
+
+/* The layer: the whole screen in a and b. 100vw keeps the centre still when the
+   page's scrollbar appears under it. */
+#tbs-op .tbs-op-layer{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:auto;cursor:default}
+#tbs-op .tbs-op-stage{position:absolute;left:0;top:0;width:100vw;height:100%}
+#tbs-op.tbs-op--a .tbs-op-layer{background:#fff;color:#0e2038}
+#tbs-op.tbs-op--b .tbs-op-layer{background:#0e2038;color:#fff}
+
+/* The title, as in the scroll story. */
+#tbs-op .tbs-op-title{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px}
+#tbs-op .tbs-op-t1{font-weight:700;font-size:clamp(40px,8.4vw,118px);line-height:.98;letter-spacing:-.045em;max-width:100%}
+@media (max-width:600px){#tbs-op .tbs-op-t1{font-size:clamp(36px,11.4vw,64px)}}
+#tbs-op .tbs-op-w{display:inline-block;-webkit-clip-path:inset(-.5em -.5em -.32em -.5em);clip-path:inset(-.5em -.5em -.32em -.5em)}
+#tbs-op .tbs-op-w>span{display:inline-block;transform:translateY(150%)}
+#tbs-op .tbs-op-t2{margin-top:clamp(14px,2.2vw,26px);padding-left:.42em;font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:clamp(14px,1.9vw,24px);line-height:1.4;letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+#tbs-op .tbs-op-t2>span{display:inline-block;opacity:0}
+#tbs-op .tbs-op-bar{width:min(420px,50vw);height:2px;margin-top:clamp(16px,2vw,24px);background:currentColor;transform:scaleX(0)}
+#tbs-op.tbs-op--a .tbs-op-t2,#tbs-op.tbs-op--a .tbs-op-bar{color:#0a6b73}
+#tbs-op.tbs-op--b .tbs-op-t2,#tbs-op.tbs-op--b .tbs-op-bar{color:#7fe0d7}
+
+/* The square wave: four thin edges that move apart, so the line stays thin. */
+#tbs-op .tbs-op-wave{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;pointer-events:none}
+#tbs-op .tbs-op-wave>i{position:absolute;display:block;background:currentColor;transform:scale(0)}
+#tbs-op .tbs-op-wave>i.h{left:calc(var(--w) / -2);width:var(--w);height:var(--t,1px);top:calc(var(--t,1px) / -2)}
+#tbs-op .tbs-op-wave>i.v{top:calc(var(--h) / -2);height:var(--h);width:var(--t,1px);left:calc(var(--t,1px) / -2)}
+#tbs-op.tbs-op--a .tbs-op-wave{color:#0a6b73}
+#tbs-op.tbs-op--b .tbs-op-wave{color:#5fd6c8;--t:2px}
+#tbs-op.tbs-op--b .tbs-op-wave>i{box-shadow:0 0 14px rgba(95,214,200,.55)}
+
+/* a: the navy square. b and c: the flash. */
+#tbs-op .tbs-op-fill{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:#0e2038;transform:scale(0)}
+#tbs-op .tbs-op-flash{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 56% at 50% 50%,rgba(160,240,231,.5),rgba(127,224,215,.14) 60%,rgba(127,224,215,0))}
+
+/* c: a layer over the headline only; the headline is hidden while it plays. */
+#tbs-op.tbs-op--c{z-index:40}
+#tbs-op.tbs-op--c .tbs-op-layer{position:absolute;right:auto;bottom:auto;width:0;height:0;pointer-events:none;color:#fff}
+#tbs-op.tbs-op--c .tbs-op-stage{width:100%}
+#tbs-op.tbs-op--c .tbs-op-title{padding:0;font-size:var(--h1,48px)}
+#tbs-op.tbs-op--c .tbs-op-t1{font-size:1em;text-shadow:0 2px 12px rgba(4,16,31,.55)}
+#tbs-op.tbs-op--c .tbs-op-t2{margin-top:.2em;font-size:max(13px,.27em);color:#7fe0d7;text-shadow:0 1px 10px rgba(4,16,31,.8)}
+#tbs-op.tbs-op--c .tbs-op-flash{background:radial-gradient(ellipse 50% 62% at 50% 50%,rgba(205,250,245,.32),rgba(127,224,215,.1) 62%,rgba(127,224,215,0))}
+#tbs-op .tbs-op-line{position:absolute;left:0;top:50%;width:100%;height:2px;margin-top:-1px;opacity:0;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,rgba(127,224,215,0),#dcfbf7 50%,rgba(127,224,215,0))}
+
+/* Skip: a corner button, 44 px tall, reachable by keyboard. */
+#tbs-op .tbs-op-skip{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;min-height:44px;padding:0 14px 0 16px;
+  font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;line-height:1;letter-spacing:.18em;text-transform:uppercase;
+  cursor:pointer;opacity:0;pointer-events:auto;-webkit-appearance:none;appearance:none;transition:background-color .2s,border-color .2s,color .2s}
+#tbs-op .tbs-op-skip svg{display:block;width:12px;height:12px;flex:none}
+#tbs-op .tbs-op-skip:focus-visible{outline:2px solid #7fe0d7;outline-offset:3px}
+#tbs-op.tbs-op--a .tbs-op-skip{background:#fff;color:#0e2038;border:1px solid #0e2038}
+#tbs-op.tbs-op--a .tbs-op-skip:hover{background:#e6f1f2}
+#tbs-op.tbs-op--a .tbs-op-skip:focus-visible{outline-color:#0a6b73}
+#tbs-op.tbs-op--b .tbs-op-skip,#tbs-op.tbs-op--c .tbs-op-skip{background:#0e2038;color:#e6eef8;border:1px solid rgba(255,255,255,.32)}
+#tbs-op.tbs-op--b .tbs-op-skip:hover,#tbs-op.tbs-op--c .tbs-op-skip:hover{border-color:#7fe0d7}
+
+/* What the opening does to the real page, only while it plays. */
+@media screen and (prefers-reduced-motion:no-preference){
+  html.tbs-op-rise #tbs-home>section:first-of-type>div:nth-child(2){animation:tbsOpRise .78s cubic-bezier(.2,.75,.25,1) both}
+  html.tbs-op-c #tbs-home h1{opacity:0}
+  html.tbs-op-c-in #tbs-home h1{animation:tbsOpH1 .62s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes tbsOpRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tbsOpH1{from{opacity:0;transform:translateY(.12em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+
+@media (prefers-reduced-motion:reduce){#tbs-op{display:none!important}}
+@media print{#tbs-op{display:none!important}}
