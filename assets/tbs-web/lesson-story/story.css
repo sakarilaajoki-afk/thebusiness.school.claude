@@ -49,10 +49,10 @@
 #lesson-story #ls-mount{display:block}
 
 /* ---------- the story: one sticky stage under the site header ---------- */
-/* --ls-hh is the site's sticky header (story.js measures it). The track scrolls 1150vh while the stage is pinned:
-   about one screen of scrolling for each of the ten steps (owner 29.11.2026: shorter). */
+/* --ls-hh is the site's sticky header (story.js measures it). The track scrolls 900vh while the stage is pinned:
+   a little under one screen of scrolling for each of the ten steps (owner 29.11.2026: not too long). */
 #lesson-story .ls-story{--ls-hh:64px}
-#lesson-story .ls-track{position:relative;height:calc(1150vh + 100vh - var(--ls-hh));height:calc(1150vh + 100svh - var(--ls-hh));background:var(--ls-paper)}
+#lesson-story .ls-track{position:relative;height:calc(900vh + 100vh - var(--ls-hh));height:calc(900vh + 100svh - var(--ls-hh));background:var(--ls-paper)}
 #lesson-story .ls-stage{position:sticky;top:var(--ls-hh);height:calc(100vh - var(--ls-hh));height:calc(100svh - var(--ls-hh));overflow:hidden;background:var(--ls-paper)}
 #lesson-story canvas.ls-film{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:opacity,filter}
 #lesson-story .ls-grp{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform,opacity;opacity:0;

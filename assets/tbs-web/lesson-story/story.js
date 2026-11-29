@@ -281,8 +281,8 @@ function buildStory(mount){
   /* ---------- where the story starts on this page ----------
      The story used to open with its own title and BOOM (p 0 to .045). The home page opening shows those, so
      here it starts as the teacher's hand opens the laptop: S, this track's 0 to 1, maps onto the story's own
-     timeline P from P0. Every later beat keeps its timing. The track is 1150vh long (story.css): about one
-     screen of scrolling for each of the ten steps (owner 29.11.2026: shorter, so nobody is held up). */
+     timeline P from P0. Every later beat keeps its timing. The track is 900vh long (story.css): a little under
+     one screen of scrolling for each of the ten steps (owner 29.11.2026: not too long). */
   var P0=.0375;
 
   var VW=0,VH=0,TALL=false,U=1,OX=0,OY=0,DPR=1,HH=0,S=0,ST=0,lastNow=0,pinned=false,T0=performance.now();
