@@ -280,11 +280,11 @@ function buildStory(mount){
   /* ---------- where the story starts on this page ----------
      The story used to open with its own title and BOOM (p 0 to .045). The home page opening shows those, so
      here it starts as the teacher's hand opens the laptop: S, this track's 0 to 1, maps onto the story's own
-     timeline P from P0. Every later beat keeps its timing and its scroll length (2000vh per unit of P), so the
-     track is 2000vh x (1 - P0) = 1925vh long (story.css). */
+     timeline P from P0. Every later beat keeps its timing. The track is 1150vh long (story.css): about one
+     screen of scrolling for each of the ten steps (owner 29.11.2026: shorter, so nobody is held up). */
   var P0=.0375;
 
-  var VW=0,VH=0,TALL=false,U=1,OX=0,OY=0,DPR=1,HH=0,S=0,pinned=false,T0=performance.now();
+  var VW=0,VH=0,TALL=false,U=1,OX=0,OY=0,DPR=1,HH=0,S=0,ST=0,lastNow=0,pinned=false,T0=performance.now();
   var near=false, raf=0, dirty=true, lastS=-1, lastPin=null, animating=false, quiet=false, alive=true;
   function makeFilm(el){return {el:el,ctx:el.getContext("2d"),last:""}}
   var F1=makeFilm($("film")), F2=makeFilm($("film2"));
@@ -317,9 +317,11 @@ function buildStory(mount){
   }
   /* S from the track: the stage is pinned while the track's top is above the header's bottom
      and its bottom below the stage's bottom. */
-  function readProgress(){
+  /* ST is where the page is; S, what the story shows, follows it smoothly (see loop), so a mouse wheel's
+     steps and a quick flick read as one movement. snap makes S jump there at once. */
+  function readProgress(snap){
     var r=track.getBoundingClientRect(), raw=(HH-r.top)/Math.max(1,r.height-VH);
-    S=clamp(raw,0,1); pinned=raw>0&&raw<1;
+    ST=clamp(raw,0,1); pinned=raw>0&&raw<1; if(snap)S=ST;
   }
 
   /* a screen rectangle that ends above the caption of beat c */
@@ -565,14 +567,17 @@ function buildStory(mount){
   function loop(now){
     raf=requestAnimationFrame(loop);
     readProgress();
+    var dt=Math.min(64,Math.max(0,now-(lastNow||now))), d=ST-S; lastNow=now;
+    /* ease towards the page's position; a long jump (Skip, a link, a resize) is taken at once */
+    if(Math.abs(d)<.00005||Math.abs(d)>.09)S=ST;else S+=d*(1-Math.exp(-dt/90));
     if(dirty||animating||S!==lastS||pinned!==lastPin){dirty=false;lastS=S;lastPin=pinned;render(now)}
   }
   function startLoop(){ensureNear();if(!raf&&alive)raf=requestAnimationFrame(loop)}
-  function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}lastNow=0}
   /* Within 1.5 screens: size the stage, draw the first state, and load in the story's own order. */
   function ensureNear(){
     if(near||!alive)return; near=true;
-    measure(); readProgress(); render(performance.now());
+    measure(); readProgress(1); render(performance.now());
     load(VA,function(){load(VC,function(){load(VE)})});
     [].forEach.call(root.querySelectorAll("img[data-src]"),function(im){im.src=src(im.getAttribute("data-src"));im.removeAttribute("data-src")});
   }
@@ -583,7 +588,7 @@ function buildStory(mount){
   }
   /* If the template ever replaced the section, build the story again in the new mount. */
   function onScroll(){if(!root.isConnected)rebuild()}
-  function onResize(){if(near){measure();readProgress()}else updateHH()}
+  function onResize(){if(near){measure();readProgress(1)}else updateHH()}
 
   updateHH();
   var stopNear=whenNear(sectionOf(mount),ensureNear), io=null;
@@ -610,7 +615,7 @@ function buildStory(mount){
     setTimeout(function(){
       if(!alive)return;
       if(!near)ensureNear();
-      readProgress(); /* the loop may be stopped, so read where the story is now */
+      readProgress(1); /* the loop may be stopped, so read where the story is now */
       var P=P0+S*(1-P0);
       if(k>=0){if((!pinned||beatAt(P/.837,seg(P,.615,1))!==k)&&focusS[k]!=null)jumpTo(focusS[k],"instant")}
       else if(!pinned)jumpTo(.002,"instant");
