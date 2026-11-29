@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "madeFrom": "bs-multiplayer a120ec35",
+  "madeFrom": "bs-multiplayer ef77db50",
   "guides": [
     {
       "courseId": "btec-l3-extended-certificate",
@@ -1685,82 +1685,26 @@
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "cash-flow",
-      "topic": "Cash flow",
+      "topicId": "stakeholders-ethics",
+      "topic": "Stakeholders",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--cash-flow.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "break-even",
-      "topic": "Break-even",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--break-even.pdf"
+      "file": "sqa-national-5-business-management-c810-75--stakeholders.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
       "topicId": "pricing",
-      "topic": "Pricing",
+      "topic": "Marketing mix: price",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--pricing.pdf"
+      "file": "sqa-national-5-business-management-c810-75--marketing-mix-price.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
       "topicId": "promotion",
-      "topic": "Promotion",
+      "topic": "Marketing mix: promotion",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--promotion.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "stock",
-      "topic": "Stock",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--stock.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "revenue-costs-profit",
-      "topic": "Revenue, costs and profit",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--revenue-costs-and-profit.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "sources-of-finance",
-      "topic": "Sources of finance",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--sources-of-finance.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "market-share",
-      "topic": "Market share and segmentation",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--market-share-and-segmentation.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "production-capacity",
-      "topic": "Production and capacity",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--production-and-capacity.pdf"
-    },
-    {
-      "courseId": "sqa-n5-business-management",
-      "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "motivation",
-      "topic": "Motivation",
-      "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--motivation.pdf"
+      "file": "sqa-national-5-business-management-c810-75--marketing-mix-promotion.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
@@ -1773,26 +1717,42 @@
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "product-portfolio",
-      "topic": "Product portfolio",
+      "topicId": "motivation",
+      "topic": "Motivating and retaining",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--product-portfolio.pdf"
+      "file": "sqa-national-5-business-management-c810-75--motivating-and-retaining.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "stakeholders-ethics",
-      "topic": "Stakeholders and ethics",
+      "topicId": "sources-of-finance",
+      "topic": "Sources of finance",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--stakeholders-and-ethics.pdf"
+      "file": "sqa-national-5-business-management-c810-75--sources-of-finance.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
       "course": "SQA National 5 Business Management (C810 75)",
-      "topicId": "external-environment",
-      "topic": "External environment",
+      "topicId": "break-even",
+      "topic": "Break-even",
       "draft": false,
-      "file": "sqa-national-5-business-management-c810-75--external-environment.pdf"
+      "file": "sqa-national-5-business-management-c810-75--break-even.pdf"
+    },
+    {
+      "courseId": "sqa-n5-business-management",
+      "course": "SQA National 5 Business Management (C810 75)",
+      "topicId": "cash-flow",
+      "topic": "Cash budgeting",
+      "draft": false,
+      "file": "sqa-national-5-business-management-c810-75--cash-budgeting.pdf"
+    },
+    {
+      "courseId": "sqa-n5-business-management",
+      "course": "SQA National 5 Business Management (C810 75)",
+      "topicId": "revenue-costs-profit",
+      "topic": "Income statement",
+      "draft": false,
+      "file": "sqa-national-5-business-management-c810-75--income-statement.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
@@ -1805,66 +1765,50 @@
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "cash-flow",
-      "topic": "Cash flow",
+      "topicId": "stakeholders-ethics",
+      "topic": "Stakeholders",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--cash-flow.pdf"
+      "file": "sqa-higher-business-management-c810-76--stakeholders.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "pricing",
-      "topic": "Pricing",
+      "topicId": "organisational-structure",
+      "topic": "Structures",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--pricing.pdf"
+      "file": "sqa-higher-business-management-c810-76--structures.pdf"
+    },
+    {
+      "courseId": "sqa-higher-business-management",
+      "course": "SQA Higher Business Management (C810 76)",
+      "topicId": "product-portfolio",
+      "topic": "Product life cycle and portfolio",
+      "draft": false,
+      "file": "sqa-higher-business-management-c810-76--product-life-cycle-and-portfolio.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
       "topicId": "promotion",
-      "topic": "Promotion",
+      "topic": "Marketing mix: promotion",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--promotion.pdf"
+      "file": "sqa-higher-business-management-c810-76--marketing-mix-promotion.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
       "topicId": "stock",
-      "topic": "Stock",
+      "topic": "Inventory management",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--stock.pdf"
+      "file": "sqa-higher-business-management-c810-76--inventory-management.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "revenue-costs-profit",
-      "topic": "Revenue, costs and profit",
+      "topicId": "recruitment-training",
+      "topic": "Workforce planning and training",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--revenue-costs-and-profit.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "sources-of-finance",
-      "topic": "Sources of finance",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--sources-of-finance.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "financial-ratios",
-      "topic": "Financial ratios",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--financial-ratios.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "growth-scale",
-      "topic": "Growth and economies of scale",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--growth-and-economies-of-scale.pdf"
+      "file": "sqa-higher-business-management-c810-76--workforce-planning-and-training.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
@@ -1878,57 +1822,33 @@
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
       "topicId": "leadership",
-      "topic": "Leadership and management",
+      "topic": "Leadership styles",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--leadership-and-management.pdf"
+      "file": "sqa-higher-business-management-c810-76--leadership-styles.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "organisational-structure",
-      "topic": "Organisational structure",
+      "topicId": "sources-of-finance",
+      "topic": "Sources of finance",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--organisational-structure.pdf"
+      "file": "sqa-higher-business-management-c810-76--sources-of-finance.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "recruitment-training",
-      "topic": "Recruitment and training",
+      "topicId": "cash-flow",
+      "topic": "Cash budgeting",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--recruitment-and-training.pdf"
+      "file": "sqa-higher-business-management-c810-76--cash-budgeting.pdf"
     },
     {
       "courseId": "sqa-higher-business-management",
       "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "business-strategy",
-      "topic": "Business strategy",
+      "topicId": "revenue-costs-profit",
+      "topic": "Financial statements",
       "draft": false,
-      "file": "sqa-higher-business-management-c810-76--business-strategy.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "product-portfolio",
-      "topic": "Product portfolio",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--product-portfolio.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "stakeholders-ethics",
-      "topic": "Stakeholders and ethics",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--stakeholders-and-ethics.pdf"
-    },
-    {
-      "courseId": "sqa-higher-business-management",
-      "course": "SQA Higher Business Management (C810 76)",
-      "topicId": "external-environment",
-      "topic": "External environment",
-      "draft": false,
-      "file": "sqa-higher-business-management-c810-76--external-environment.pdf"
+      "file": "sqa-higher-business-management-c810-76--financial-statements.pdf"
     },
     {
       "courseId": "aqa-gcse-8132",
