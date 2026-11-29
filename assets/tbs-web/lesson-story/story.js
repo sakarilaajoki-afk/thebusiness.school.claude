@@ -33,7 +33,7 @@ var TRIAL="/trial/", DEMO="https://play.thebusiness.school/demo/group-classroom/
 var STEPS=[
   {n:"01 · Start a lesson",h:"I'm a Teacher. Pick the class, the topic and the length.",
    pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"],crop:[40,150,885,455],
-   links:[["Teacher Demo",DEMO],["Lesson map for your course",MAP,1]]},
+   links:[["Teacher Demo",DEMO],["Lesson map and year plan",MAP,1]]},
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
    pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"],crop:[270,0,1060,720]},
   {n:"03 · Firms",h:"The game makes firms of three or four and gives everyone a role.",
