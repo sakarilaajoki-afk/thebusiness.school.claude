@@ -14,8 +14,8 @@
    the story's own order (clip A, then C, then E) with the stills; the animation loop runs only while the
    section is on screen; scroll listeners are passive. Reduced motion gets a still version of the ten steps.
 
-   The group photos on white (g-left.jpg, g-top.jpg, g-right.jpg) were made with a free OpenArt plan for this
-   preview; they are to be remade in Canva Pro before the site goes live. */
+   The group photos on white (firm-left.jpg, firm-top.jpg, firm-right.jpg) are stills from clips made in the owner's
+   Canva Pro account, with the background lifted to white. */
 (function(){
 "use strict";
 
@@ -32,7 +32,7 @@ var STEPS=[
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
    pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"]},
   {n:"03 · Firms",h:"The game makes firms of three or four and gives everyone a role.",
-   pic:["g-left.jpg"],alt:["A firm of four students at two desks, each on their own laptop"],white:1},
+   pic:["firm-left.jpg"],alt:["A firm of four students at two desks, each on their own laptop"],white:1},
   {n:"04 · Pick your place",h:"Each firm votes where to open. Everyone votes. Most votes wins.",
    pic:["uk-g-reveal.jpg"],alt:["Pick your place: everyone in the firm has voted"]},
   {n:"05 · Decisions",h:"Staff, marketing, loans: every role has its own page. About three minutes, then decisions lock.",
@@ -99,9 +99,9 @@ function storyHTML(){
   '<div class="ls-stage" id="ls-stage">'+
     '<canvas class="ls-film" id="ls-film" aria-hidden="true"></canvas>'+
     '<canvas class="ls-film" id="ls-film2" aria-hidden="true"></canvas>'+
-    '<img class="ls-grp" id="ls-gL" data-src="g-left.jpg" width="634" height="590" alt="A firm of four students at two desks, each on their own laptop" decoding="async">'+
-    '<img class="ls-grp" id="ls-gT" data-src="g-top.jpg" width="634" height="555" alt="A second firm of four students talking it through" decoding="async">'+
-    '<img class="ls-grp" id="ls-gR" data-src="g-right.jpg" width="641" height="641" alt="A third firm of four students, each on their own laptop" decoding="async">'+
+    '<img class="ls-grp" id="ls-gL" data-src="firm-left.jpg" width="640" height="728" alt="A firm of four students at two desks, each on their own laptop" decoding="async">'+
+    '<img class="ls-grp" id="ls-gT" data-src="firm-top.jpg" width="640" height="684" alt="A second firm of four students talking it through" decoding="async">'+
+    '<img class="ls-grp" id="ls-gR" data-src="firm-right.jpg" width="640" height="742" alt="A third firm of four students, each on their own laptop" decoding="async">'+
     '<svg class="ls-links" id="ls-links" aria-hidden="true"></svg>'+
     '<div class="ls-layer" id="ls-marks" aria-hidden="true">'+
       '<div class="ls-bracket" id="ls-bL"></div><div class="ls-bracket" id="ls-bT"></div><div class="ls-bracket" id="ls-bR"></div>'+
@@ -214,13 +214,13 @@ function buildStory(mount){
   /* the wall display in clip C (frame pixels) and where the students sit (for the join ticks) */
   var QC=[[446.8,46],[802.2,46],[798.7,251],[450.3,251]], HC=[[410,400],[770,420],[497,338],[737,325],[517,300],[700,272],[545,290],[162,298],[25,282],[1083,298],[1218,325],[1250,288]];
 
-  /* ---------- the three firms on white (crop pixels) ---------- */
+  /* ---------- the three firms on white (photo pixels; f is the size the photo is shown at) ---------- */
   var G={
-    L:{el:$("gL"),w:634,h:590,heads:[[190,73],[426,73],[120,228],[495,228]],laps:[[208,233],[373,222],[240,280],[385,297]],
-       screen:[[253.3,225],[298.3,278.3],[276.7,320],[236,268.3]],toT:[470,165],toR:[600,330]},
-    T:{el:$("gT"),w:634,h:555,laps:[[262,228],[388,243],[244,300],[388,318]],toL:[200,385],toR:[440,385]},
-    R:{el:$("gR"),w:641,h:641,heads:[[183,93],[442,70],[166,254],[517,254]],laps:[[252,238],[382,244],[269,286],[380,283]],
-       screen:[[247.2,243.8],[306.2,283.0],[293.0,327.0],[231.3,291.3]],toT:[160,160],toL:[40,330]}
+    L:{el:$("gL"),w:640,h:728,f:.9,heads:[[165,65],[495,85],[100,215],[505,195]],tag:[320,40],
+       screen:[[204.5,214.5],[290.5,245.5],[275.5,324],[190.5,289]],toT:[540,120],toR:[615,400]},
+    T:{el:$("gT"),w:640,h:684,f:.9,tag:[320,40],lead:[118,95],toL:[130,520],toR:[510,520]},
+    R:{el:$("gR"),w:640,h:742,f:.9,heads:[[195,55],[488,65],[108,245],[510,290]],tag:[320,48],
+       screen:[[333.5,299.5],[430.5,248.5],[443.5,315.5],[349.5,367]],toT:[150,150],toL:[35,370]}
   };
   function centre(q){return [(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]}
   G.L.sc=centre(G.L.screen); G.R.sc=centre(G.R.screen);
@@ -235,20 +235,20 @@ function buildStory(mount){
     {p:.405, L:[800,470,1.15,1],T:[800,600,.55,0], R:[1860,520,.9,0]},
     {p:.425, L:[-260,520,.9,0], T:[800,600,.55,0], R:[800,470,.86,1]},
     {p:.515, L:[-260,520,.9,0], T:[800,600,.55,0], R:[800,470,.86,1]},
-    {p:.54,  L:[430,665,.78,1], T:[800,255,.78,1], R:[1170,665,.78,1]},
-    {p:1,    L:[430,665,.78,1], T:[800,255,.78,1], R:[1170,665,.78,1]}
+    {p:.54,  L:[415,650,.74,1], T:[800,262,.74,1], R:[1185,646,.74,1]},
+    {p:1,    L:[415,650,.74,1], T:[800,262,.74,1], R:[1185,646,.74,1]}
   ];
   var KT=[
-    {p:0,    L:[450,300,.88,0], T:[450,600,.6,0],  R:[450,900,.88,0]},
-    {p:.27,  L:[450,300,.88,0], T:[450,600,.6,0],  R:[450,900,.88,0]},
-    {p:.284, L:[450,285,.92,1], T:[450,600,.6,0],  R:[450,915,.92,1]},
-    {p:.296, L:[450,285,.92,1], T:[450,600,.6,0],  R:[450,915,.92,1]},
-    {p:.31,  L:[450,380,1.22,1],T:[450,600,.6,0],  R:[1320,880,.9,0]},
-    {p:.405, L:[450,380,1.22,1],T:[450,600,.6,0],  R:[1320,880,.9,0]},
-    {p:.425, L:[-420,320,.9,0], T:[450,600,.6,0],  R:[450,300,.9,1]},
-    {p:.515, L:[-420,320,.9,0], T:[450,600,.6,0],  R:[450,300,.9,1]},
-    {p:.54,  L:[232,830,.66,1], T:[450,330,.86,1], R:[668,830,.66,1]},
-    {p:1,    L:[232,830,.66,1], T:[450,330,.86,1], R:[668,830,.66,1]}
+    {p:0,    L:[450,330,.86,0], T:[450,600,.6,0],  R:[450,900,.86,0]},
+    {p:.27,  L:[450,330,.86,0], T:[450,600,.6,0],  R:[450,900,.86,0]},
+    {p:.284, L:[450,318,.9,1],  T:[450,600,.6,0],  R:[450,915,.9,1]},
+    {p:.296, L:[450,318,.9,1],  T:[450,600,.6,0],  R:[450,915,.9,1]},
+    {p:.31,  L:[450,430,1.25,1],T:[450,600,.6,0],  R:[1320,880,.9,0]},
+    {p:.405, L:[450,430,1.25,1],T:[450,600,.6,0],  R:[1320,880,.9,0]},
+    {p:.425, L:[-420,320,.9,0], T:[450,600,.6,0],  R:[450,300,.86,1]},
+    {p:.515, L:[-420,320,.9,0], T:[450,600,.6,0],  R:[450,300,.86,1]},
+    {p:.54,  L:[232,830,.66,1], T:[450,322,.86,1], R:[668,830,.66,1]},
+    {p:1,    L:[232,830,.66,1], T:[450,322,.86,1], R:[668,830,.66,1]}
   ];
   function frameAt(K,p,name){
     for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1]; if(p<=b.p){var t=ease((p-a.p)/Math.max(1e-6,b.p-a.p)); return a[name].map(function(v,j){return lerp(v,b[name][j],t)});}}
@@ -362,7 +362,7 @@ function buildStory(mount){
 
   /* place one firm photo: canvas point (x, y) gets crop point `anchor` */
   function placeGroup(g,x,y,s,o,anchor,blur){
-    var k=s*U, a=anchor||[g.w/2,g.h/2], tx=OX+x*U-a[0]*k, ty=OY+y*U-a[1]*k;
+    var k=s*U*g.f, a=anchor||[g.w/2,g.h/2], tx=OX+x*U-a[0]*k, ty=OY+y*U-a[1]*k;
     setT(g.el,"translate("+tx.toFixed(2)+"px,"+ty.toFixed(2)+"px) scale("+k.toFixed(5)+")");
     setF(g.el,blur>.05?"blur("+blur.toFixed(1)+"px)":"none");
     show(g.el,o); g.k=k;g.tx=tx;g.ty=ty;g.o=o;
@@ -374,7 +374,7 @@ function buildStory(mount){
   function placeCard(card,x,y,w,o){var k=w/1600;size(card,w+"px");at(card,x,y);size(card.__view,null,(900*k).toFixed(1)+"px");setT(card.__shot,"scale("+k.toFixed(5)+")");show(card,o);return {x:x,y:y,w:w,h:900*k+card.__bar}}
   /* a firm zooms in on one laptop: the screen point moves to the middle of the stage */
   function zoomGroup(g,base,anchor,z,blur,o){
-    var k3=base[2]*U, q=[OX+base[0]*U+(anchor[0]-g.w/2)*k3, OY+base[1]*U+(anchor[1]-g.h/2)*k3], tgt=[VW/2,TALL?VH*.36:VH/2];
+    var k3=base[2]*U*g.f, q=[OX+base[0]*U+(anchor[0]-g.w/2)*k3, OY+base[1]*U+(anchor[1]-g.h/2)*k3], tgt=[VW/2,TALL?VH*.36:VH/2];
     var cx=lerp(q[0],tgt[0],z), cy=lerp(q[1],tgt[1],z);
     placeGroup(g,(cx-OX)/U,(cy-OY)/U,base[2]*lerp(1,3.5,z),o,anchor,blur);
   }
@@ -465,11 +465,11 @@ function buildStory(mount){
     var rO=firmsO+win(p,.43,.44,.505,.515)+dealTag;
     var tO=win(p,.545,.555,.585,.598);
     bracket($("bL"),G.L,lO*G.L.o); bracket($("bR"),G.R,rO*G.R.o); bracket($("bT"),G.T,tO*G.T.o);
-    var a1=pt(G.L,[G.L.w/2,40]),a2=pt(G.R,[G.R.w/2,48]),a3=pt(G.T,[G.T.w/2,30]);
+    var a1=pt(G.L,G.L.tag),a2=pt(G.R,G.R.tag),a3=pt(G.T,G.T.tag);
     at(tL,a1[0],a1[1]-20); show(tL,lO*G.L.o); at(tR,a2[0],a2[1]-20); show(tR,rO*G.R.o); at($("tT"),a3[0],a3[1]-20); show($("tT"),tO*G.T.o);
     var roleO=win(p,.31,.315,.324,.329);
     var off=TALL?60:100*U*1.3, dirs=[-1,1,-1,1];
-    G.L.heads.forEach(function(h,i){var a=pt(G.L,h),b=[a[0]+dirs[i]*off,a[1]-(TALL?12:18)],chip=$("r"+i),cw=chipW[i];
+    G.L.heads.forEach(function(h,i){var a=pt(G.L,h),b=[a[0]+dirs[i]*off,a[1]+(TALL?(i<2?-40:48):-18)],chip=$("r"+i),cw=chipW[i]; /* on a phone: above the far heads, on the backs of the near ones */
       if(dirs[i]<0)b[0]=Math.max(b[0],cw+8);else b[0]=Math.min(b[0],VW-cw-8);at(chip,b[0],b[1]);show(chip,roleO);setLine(roleLines[i],a,b,roleO)});
     var sPlace=$("sPlace"), rect4=fitAbove(3), oPlace=win(p,.338,.348,.392,.4);
     if(oPlace>0)setT(sPlace,quadMatrix(mixQ(G.L.screen.map(function(c){return pt(G.L,c)}),rectQ(rect4),lP))); show(sPlace,oPlace);
@@ -481,11 +481,11 @@ function buildStory(mount){
     /* ---- 5. decisions: four role pages, one firm ---- */
     var decO=win(p,.428,.44,.508,.518), cards=CARDS.slice(0,4);
     var heads=G.R.heads.map(function(h){return pt(G.R,h)}), side=[0,1,0,1], cw2,ch2,boxes;
-    if(!TALL){cw2=Math.min(380,(VW-641*.86*U)/2-70);ch2=cw2*9/16+26;var gap=22,capT=Math.min(capTop[4]||VH,VH),room=capT-70-14;
+    if(!TALL){cw2=Math.min(380,(VW-G.R.w*G.R.f*.86*U)/2-70);ch2=cw2*9/16+26;var gap=22,capT=Math.min(capTop[4]||VH,VH),room=capT-70-14;
       if(2*ch2+gap>room){ch2=Math.max(90,(room-gap)/2);cw2=(ch2-26)*16/9} /* a short screen: the cards shrink to stay above the caption */
       var top0=Math.max(70,(capT-2*ch2-gap)/2);
       boxes=[[36,top0],[VW-36-cw2,top0],[36,top0+ch2+gap],[VW-36-cw2,top0+ch2+gap]]}
-    else{cw2=(VW-30)/2;var bh=CARDS[0].__bar||20;ch2=cw2*9/16+bh;var y0=OY+(300+641*.9/2)*U+8,room=Math.min(capTop[4]||VH,VH)-12-y0;
+    else{cw2=(VW-30)/2;var bh=CARDS[0].__bar||20;ch2=cw2*9/16+bh;var y0=OY+(300+G.R.h*G.R.f*.86/2)*U+8,room=Math.min(capTop[4]||VH,VH)-12-y0;
       if(2*ch2+8>room){ch2=Math.max(60,(room-8)/2);cw2=(ch2-bh)*16/9} /* a tablet: the cards shrink to stay above the caption */
       var x0=(VW-2*cw2-10)/2;boxes=[[x0,y0],[x0+cw2+10,y0],[x0,y0+ch2+8],[x0+cw2+10,y0+ch2+8]]}
     cards.forEach(function(cd,i){var o=decO*seg(p,.43+i*.004,.438+i*.004),b=placeCard(cd,boxes[i][0],boxes[i][1],cw2,o);
@@ -502,7 +502,7 @@ function buildStory(mount){
         setAttr(arcs[i],"stroke-dashoffset",(-tt*36).toFixed(1));var u=.18+.64*((tt*.2+i/3)%1),q2=onArc(pr[0],A.m,pr[1],u),it=$("i"+i);at(it,q2[0],q2[1]);show(it,dealO)});
     }else{for(i=0;i<3;i++){setAttr(arcs[i],"opacity","0");show($("i"+i),0)}}
     if(!TALL){var dO=win(p,.556,.566,.585,.598),dW=Math.min(440*U*1.05,440),dc=placeCard($("cDeal"),OX+30*U,OY+30*U,dW,dO);
-      setLine(leadDeal,[dc.x+dc.w,dc.y+dc.h*.6],pt(G.T,[90,200]),dO)}else{show($("cDeal"),0);setAttr(leadDeal,"opacity","0")}
+      setLine(leadDeal,[dc.x+dc.w,dc.y+dc.h*.6],pt(G.T,G.T.lead),dO)}else{show($("cDeal"),0);setAttr(leadDeal,"opacity","0")}
     toggle($("ff"),"ls-on",(p>.548&&p<.598)||(q>.12&&q<.26));
 
     /* ---- 7. topic task ---- */
