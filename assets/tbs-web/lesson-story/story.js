@@ -12,8 +12,9 @@
 
    Network: nothing is requested at page load. When the section comes within 1.5 screens the frames load in
    the story's own order (clip A, then C, then E) with the stills; the animation loop runs only while the
-   section is on screen; scroll listeners are passive. Phones and reduced motion get the light version: the ten
-   steps as cards in the page's own scroll.
+   section is on screen; scroll listeners are passive. A phone held upright gets the phone story (buildDeck): the
+   same pinned scroll, one big thing at a time. Reduced motion, and a phone on its side, get the light version:
+   the ten steps as cards in the page's own scroll.
 
    The group photos on white (firm-left.jpg, firm-top.jpg, firm-right.jpg) are stills from clips made in the owner's
    Canva Pro account, with the background lifted to white. */
@@ -74,32 +75,169 @@ function whenNear(el,fn){
   return function(){io.disconnect()};
 }
 
-/* ============================== the light version (phones, and reduced motion) ==============================
-   The ten steps as cards in the page's own scroll: no pinned stage, no frames, no blur. On a phone the pinned
-   story did too much per scroll (owner 29.11.2026), so small screens get this instead. With `animate` each card
+/* ============================== shared by the pinned story and the phone story ============================== */
+/* the laptop screen in the last frame of clip A (frame pixels, 1280 x 732) */
+var QA=[[369.0,159.2],[745.1,95.4],[751.5,361.7],[388.6,451.8]];
+/* ---------- rectangle-to-quad projection for CSS matrix3d ---------- */
+function adj(m){return [m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
+function mm(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var s=0;for(var k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
+function mv(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
+function basis(p){var m=[p[0][0],p[1][0],p[2][0],p[0][1],p[1][1],p[2][1],1,1,1];var v=mv(adj(m),[p[3][0],p[3][1],1]);return mm(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
+function quadMatrix(q){var s=basis([[0,0],[1600,0],[0,900],[1600,900]]),d=basis([q[0],q[1],q[3],q[2]]),t=mm(d,adj(s));for(var i=0;i<9;i++)t[i]=t[i]/t[8];
+  return "matrix3d("+[t[0],t[3],0,t[6],t[1],t[4],0,t[7],0,0,1,0,t[2],t[5],0,t[8]].map(function(n){return +n.toFixed(8)}).join(",")+")"}
+function mixQ(a,b,t){return a.map(function(c,i){return [lerp(c[0],b[i][0],t),lerp(c[1],b[i][1],t)]})}
+function rectQ(r){return [[r[0],r[1]],[r[0]+r[2],r[1]],[r[0]+r[2],r[1]+r[3]],[r[0],r[1]+r[3]]]}
+/* the site's sticky header, in pixels */
+function headerH(){
+  var h=document.querySelector("#tbs-home > header")||document.querySelector("body header");
+  if(!h)return 0;
+  var pos=getComputedStyle(h).position;
+  return pos==="sticky"||pos==="fixed"?Math.round(h.getBoundingClientRect().height):0;
+}
+
+/* ============================== the light version (reduced motion, and phones on their side) ==============================
+   The ten steps as cards in the page's own scroll: no pinned stage, no frames, no blur. With `animate` each card
    fades in once as it comes on screen; reduced motion gets the cards still. */
+/* one step's picture; a crop shows only that part of the screenshot and can be scaled about its middle */
+function picHTML(s,extra){
+  var c=s.crop, h='<div class="ls-pic'+(s.white?" ls-white":"")+(s.pair?" ls-pair":"")+(c?" ls-crop":"")+'"'+(c?' style="aspect-ratio:'+c[2]+'/'+c[3]+'"':"")+'>';
+  s.pic.forEach(function(p,i){
+    var size=s.pair?' width="900" height="1272"':s.white?' width="640" height="728"':' width="1600" height="900"';
+    var cut=c?' style="width:'+(160000/c[2]).toFixed(2)+'%;left:'+(-100*c[0]/c[2]).toFixed(2)+'%;top:'+(-100*c[1]/c[3]).toFixed(2)+'%;transform-origin:'+(100*(c[0]+c[2]/2)/1600).toFixed(2)+'% '+(100*(c[1]+c[3]/2)/900).toFixed(2)+'%"':"";
+    h+='<img data-src="'+p+'" alt="'+esc(s.alt[i])+'" decoding="async"'+size+cut+'>'});
+  return h+(extra||"")+'</div>';
+}
+function loadPics(root){[].forEach.call(root.querySelectorAll("img[data-src]"),function(im){im.src=src(im.getAttribute("data-src"));im.removeAttribute("data-src")})}
+var FINHTML='<div class="ls-fin"><div class="ls-t1">The Business School</div><div class="ls-t2">simulation</div><p>'+esc(END.h)+'</p>'+ENDCTA+'</div>';
+
 function buildStill(mount,animate){
   var root=document.createElement("div"), h='<div class="ls-static"><ol class="ls-steps">';
   root.className="ls-story ls-still"+(animate?" ls-anim":"");
-  STEPS.forEach(function(s){
-    var c=s.crop, box=c?' style="aspect-ratio:'+c[2]+'/'+c[3]+'"':"";
-    h+='<li class="ls-step"><div class="ls-pic'+(s.white?" ls-white":"")+(s.pair?" ls-pair":"")+(c?" ls-crop":"")+'"'+box+'>';
-    s.pic.forEach(function(p,i){
-      var size=s.pair?' width="900" height="1272"':s.white?' width="640" height="728"':' width="1600" height="900"';
-      var cut=c?' style="width:'+(160000/c[2]).toFixed(2)+'%;left:'+(-100*c[0]/c[2]).toFixed(2)+'%;top:'+(-100*c[1]/c[3]).toFixed(2)+'%"':"";
-      h+='<img data-src="'+p+'" alt="'+esc(s.alt[i])+'" decoding="async"'+size+cut+'>'});
-    h+='</div><div class="ls-txt"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+linksHTML(s)+'</div></li>';
-  });
-  h+='</ol><div class="ls-fin"><div class="ls-t1">The Business School</div><div class="ls-t2">simulation</div><p>'+esc(END.h)+'</p>'+ENDCTA+'</div></div>';
+  STEPS.forEach(function(s){h+='<li class="ls-step">'+picHTML(s)+'<div class="ls-txt"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+linksHTML(s)+'</div></li>'});
+  h+='</ol>'+FINHTML+'</div>';
   root.innerHTML=h;
   mount.appendChild(root);
-  var stop=whenNear(sectionOf(mount),function(){[].forEach.call(root.querySelectorAll("img[data-src]"),function(im){im.src=src(im.getAttribute("data-src"));im.removeAttribute("data-src")})});
+  var stop=whenNear(sectionOf(mount),function(){loadPics(root)});
   var io=null, cards=[].slice.call(root.querySelectorAll(".ls-step,.ls-fin"));
   if(animate&&"IntersectionObserver" in window){
     io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ls-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.08});
     cards.forEach(function(c){io.observe(c)});
   }else cards.forEach(function(c){c.classList.add("ls-in")});
   return {root:root,stop:function(){stop();if(io)io.disconnect();if(root.parentNode)root.parentNode.removeChild(root)}};
+}
+
+/* ============================== the phone story ==============================
+   Phones held upright (owner 29.11.2026: keep the scroll, but clear and without lag). The stage is pinned and
+   scrolling does one thing at a time: the laptop opens, the game's start page lights up on its screen, then each
+   of the ten steps rises as one big card over the last. Only transforms and opacity change, one small canvas is
+   redrawn when the laptop frame changes, and nothing runs between scroll events. */
+function buildDeck(mount){
+  var N=STEPS.length, A=1.55, TOTAL=A+N+.25, PER=64; /* in steps: the laptop's share and the whole track; PER is the scrolling for one step, in % of the screen */
+  var NF=30, FIRM=2, ROLES=[["Oliver","CEO","left:4%;top:3%"],["Amelia","Finance","right:4%;top:3%"],["Grace","Sales &amp; Marketing","left:3%;top:46%"],["Jack","Operations","right:3%;top:58%"]];
+  var easeOut=function(t){t=clamp(t,0,1);return 1-Math.pow(1-t,3)};
+  var root=document.createElement("div"), h;
+  root.className="ls-story ls-deck";
+  h='<div class="ls-dtrack"><div class="ls-dstage">'+
+    '<div class="ls-dlap" aria-hidden="true"><canvas class="ls-dfilm"></canvas>'+
+      '<div class="ls-dscreen"><img data-src="live-entry.jpg" alt="" decoding="async" width="1600" height="900"><div class="ls-dring"></div><div class="ls-dtap"></div></div></div>'+
+    '<ol class="ls-dcards">';
+  STEPS.forEach(function(s,i){
+    var chips=i===FIRM?ROLES.map(function(r){return '<span class="ls-drole" style="'+r[2]+'">'+r[0]+' · <i>'+r[1]+'</i></span>'}).join(""):"";
+    h+='<li class="ls-dcard">'+picHTML(s,chips)+'<div class="ls-txt"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+linksHTML(s)+'</div></li>'});
+  h+='<li class="ls-dcard ls-dend" id="ls-end">'+FINHTML+'</li></ol>'+
+    '<div class="ls-hud ls-on"><div class="ls-l"><span class="ls-live">Live</span></div><div class="ls-r"><span class="ls-beat"></span><a class="ls-skip" href="#ls-end">Skip</a></div></div>'+
+    '<div class="ls-prog ls-on" aria-hidden="true"></div>'+
+  '</div></div>';
+  root.innerHTML=h;
+  mount.appendChild(root);
+
+  var q1=function(c){return root.querySelector(c)}, qa=function(c){return [].slice.call(root.querySelectorAll(c))};
+  var track=q1(".ls-dtrack"), stage=q1(".ls-dstage"), lap=q1(".ls-dlap"), film=q1(".ls-dfilm"), ctx=film.getContext("2d"), screen=q1(".ls-dscreen"), ring=q1(".ls-dring"), tap=q1(".ls-dtap");
+  var cards=qa(".ls-dcard"), beat=q1(".ls-beat"), prog=q1(".ls-prog"), roles=qa(".ls-drole"), pair=qa(".ls-pair img");
+  var pics=cards.map(function(c){return [].slice.call(c.querySelectorAll(".ls-crop img"))});
+  var frames=[], VW=0, VH=0, HH=-1, DPR=1, fit=[], top=[], on=[], L={s:1,dx:0,dy:0,c:[0,0]}, lastF=-1, raf=0, alive=true, tapped=false, lastBeat=null;
+  var svh=window.CSS&&CSS.supports&&CSS.supports("height","1svh")?"svh":"vh";
+  track.style.height="calc("+(TOTAL*PER).toFixed(0)+svh+" + 100"+svh+" - var(--ls-hh))";
+
+  function measure(){
+    var hh=headerH(); if(hh!==HH){HH=hh;root.style.setProperty("--ls-hh",HH+"px")}
+    VW=stage.clientWidth; VH=stage.clientHeight;
+    DPR=Math.min(2,window.devicePixelRatio||1); film.width=Math.round(VW*DPR); film.height=Math.round(VH*DPR); lastF=-1;
+    /* the laptop across the phone's width, and its screen's four corners on the stage */
+    var s=VW*1.02/740, dx=VW/2-650*s, dy=VH*.36-370*s, q=QA.map(function(c){return [dx+c[0]*s,dy+c[1]*s]});
+    L={s:s,dx:dx,dy:dy,c:[(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]};
+    screen.style.transform=quadMatrix(q);
+    lap.style.transformOrigin=L.c[0].toFixed(1)+"px "+L.c[1].toFixed(1)+"px";
+    /* every card fits between the top bar and the bottom of the stage */
+    var room=VH-52-14;
+    cards.forEach(function(c,i){var ch=c.offsetHeight||1;fit[i]=Math.min(1,room/ch);top[i]=52+Math.max(0,room-ch*fit[i])*.42;on[i]=null});
+    schedule();
+  }
+  function ready(im){return im&&im.complete&&im.naturalWidth}
+  function draw(fi){
+    var im=frames[fi], d, g, y0, hF, f;
+    for(d=1;!ready(im)&&d<NF;d++)im=ready(frames[fi-d])?frames[fi-d]:frames[fi+d];
+    if(!ready(im))return false;
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle="#fff"; ctx.fillRect(0,0,VW,VH);
+    ctx.drawImage(im,L.dx,L.dy,1280*L.s,732*L.s);
+    y0=L.dy; hF=732*L.s; f=hF*.16; /* the clip's top and bottom edges soften into the white page */
+    g=ctx.createLinearGradient(0,y0,0,y0+f); g.addColorStop(0,"#fff"); g.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle=g; ctx.fillRect(0,y0-1,VW,f+1);
+    g=ctx.createLinearGradient(0,y0+hF,0,y0+hF-f); g.addColorStop(0,"#fff"); g.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle=g; ctx.fillRect(0,y0+hF-f,VW,f+1);
+    return true;
+  }
+  function render(){
+    raf=0; if(!alive)return;
+    var r=track.getBoundingClientRect();
+    if(r.bottom<-VH||r.top>2*VH)return; /* far from the screen */
+    var S=clamp((HH-r.top)/Math.max(1,r.height-VH),0,1), pos=S*TOTAL, i, j;
+    prog.style.transform="scaleX("+S.toFixed(4)+")";
+    /* the laptop opens, comes closer, the start page lights up, a tap on "I'm a Teacher" */
+    var lapO=1-seg(pos,A-.35,A-.02);
+    if(lapO>0){
+      var fi=Math.round(seg(pos,0,.76)*(NF-1)); if(fi!==lastF&&draw(fi))lastF=fi;
+      var z=ease(seg(pos,.55,.92)), go=pos>=.95;
+      lap.style.transform="translate3d("+((VW*.54-L.c[0])*z).toFixed(1)+"px,"+((VH*.34-L.c[1])*z).toFixed(1)+"px,0) scale("+(1+.5*z).toFixed(4)+")";
+      screen.style.opacity=seg(pos,.72,.84).toFixed(3);
+      ring.style.opacity=go?"1":"0";
+      if(go!==tapped){tapped=go;if(go){tap.classList.remove("ls-go");void tap.offsetWidth;tap.classList.add("ls-go")}}
+    }
+    lap.style.opacity=lapO.toFixed(3);
+    /* the cards: each rises from below, rests, then sinks a little as the next one covers it */
+    for(i=0;i<cards.length;i++){
+      var d=pos-(A+i), c=cards[i], last=i===cards.length-1;
+      if(d<=-.5||(!last&&d>=1)){if(on[i]!==0){on[i]=0;c.style.opacity="0";c.classList.remove("ls-on")}continue}
+      var rise=1-easeOut(seg(d,-.5,0)), cov=last?0:ease(seg(d,.5,1));
+      c.style.transform="translate3d(0,"+(top[i]+rise*(VH-top[i]+24)-14*cov).toFixed(1)+"px,0) scale("+(fit[i]*(1-.06*cov)).toFixed(4)+")";
+      c.style.opacity=(1-cov).toFixed(3);
+      if(on[i]!==1){on[i]=1;c.classList.add("ls-on")}
+      var k=1.1-.1*easeOut(seg(d,-.5,.15))+.03*seg(d,.15,1); /* the picture settles into its crop, then drifts closer */
+      for(j=0;j<pics[i].length;j++)pics[i][j].style.transform="scale("+k.toFixed(4)+")";
+      if(i===FIRM)for(j=0;j<roles.length;j++){var o=seg(d,-.34+j*.1,-.24+j*.1);roles[j].style.opacity=o.toFixed(3);roles[j].style.transform="translate3d(0,"+((1-o)*8).toFixed(1)+"px,0)"}
+      if(i===N-1&&pair.length===2){var e=1-easeOut(seg(d,-.4,.2));
+        pair[0].style.transform="translate3d("+(-26*e).toFixed(1)+"px,"+(18*e).toFixed(1)+"px,0) rotate("+(-4*e).toFixed(2)+"deg)";
+        pair[1].style.transform="translate3d("+(26*e).toFixed(1)+"px,"+(18*e).toFixed(1)+"px,0) rotate("+(4*e).toFixed(2)+"deg)"}
+    }
+    var b=Math.floor(pos-A+.3), txt=b>=0&&b<N?("0"+(b+1)).slice(-2)+" / "+N:"";
+    if(txt!==lastBeat){lastBeat=txt;beat.textContent=txt}
+  }
+  function schedule(){if(!raf&&alive)raf=requestAnimationFrame(render)}
+  /* where the page must be for step i to rest on the stage (i = N is the end) */
+  function scrollToStep(i){var r=track.getBoundingClientRect(),y=Math.round(window.pageYOffset+r.top-HH+(r.height-VH)*clamp((A+i+.08)/TOTAL,0,1));
+    try{window.scrollTo({top:y,behavior:"instant"})}catch(e){window.scrollTo(0,y)}} /* at once: a glide would flick through every card on the way */
+  function onSkip(e){e.preventDefault();scrollToStep(N)}
+  function onFocus(e){var c=e.target.closest&&e.target.closest(".ls-dcard");if(c&&!c.classList.contains("ls-on"))scrollToStep(cards.indexOf(c))} /* a link reached with the keyboard brings its card up */
+  var resizeRaf=0; function onResize(){if(!resizeRaf)resizeRaf=requestAnimationFrame(function(){resizeRaf=0;if(alive)measure()})}
+  q1(".ls-skip").addEventListener("click",onSkip);
+  root.addEventListener("focusin",onFocus);
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",onResize);
+  var stop=whenNear(sectionOf(mount),function(){
+    loadPics(root);
+    [].forEach.call(root.querySelectorAll(".ls-dcard img"),function(im){im.addEventListener("load",onResize)}); /* a card's height is known once its picture is in */
+    for(var i=0;i<NF;i++){var im=new Image();im.decoding="async";im.onload=function(){lastF=-1;schedule()};im.src=src("am/am"+("0"+(i+1)).slice(-2)+".jpg");frames[i]=im}
+  });
+  measure();
+  return {root:root,stop:function(){alive=false;stop();if(raf)cancelAnimationFrame(raf);if(resizeRaf)cancelAnimationFrame(resizeRaf);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",onResize);if(root.parentNode)root.parentNode.removeChild(root)}};
 }
 
 /* ============================== the story ============================== */
@@ -225,8 +363,8 @@ function buildStory(mount){
   var VA={n:79,dir:"a/a",w:1280,h:732,imgs:[]}, VE={n:6,dir:"f/f",w:1280,h:732,imgs:[]}, VC={n:53,dir:"c/c",w:1280,h:732,imgs:[]};
   function load(v,done){var left=v.n;for(var i=0;i<v.n;i++){var im=new Image();im.decoding="async";if(v===VA&&i===0)im.fetchPriority="high";im.onload=im.onerror=function(){dirty=true;if(--left===0&&done)done()};im.src=src(v.dir+pad(i+1)+".jpg");v.imgs[i]=im}}
   function frame(v,i){i=clamp(Math.round(i),0,v.n-1);for(var d=0;d<v.n;d++){var a=v.imgs[i-d],b=v.imgs[i+d];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}return null}
-  /* the laptop screen in the last frame of clip A, and the teacher's laptop screen seen from the front in clip E (frame pixels) */
   var QA=[[369.0,159.2],[745.1,95.4],[751.5,361.7],[388.6,451.8]];
+  /* the teacher's laptop screen seen from the front in clip E (frame pixels) */
   var QE=[[334.3,54.3],[941.9,54.3],[941.9,409.5],[334.3,409.5]];
   /* the wall display in clip C (frame pixels) and where the students sit (for the join ticks) */
   var QC=[[446.8,46],[802.2,46],[798.7,251],[450.3,251]], HC=[[410,400],[770,420],[497,338],[737,325],[517,300],[700,272],[545,290],[162,298],[25,282],[1083,298],[1218,325],[1250,288]];
@@ -272,15 +410,6 @@ function buildStory(mount){
     return K[K.length-1][name].slice();
   }
 
-  /* ---------- rectangle-to-quad projection for CSS matrix3d ---------- */
-  function adj(m){return [m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
-  function mm(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var s=0;for(var k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
-  function mv(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
-  function basis(p){var m=[p[0][0],p[1][0],p[2][0],p[0][1],p[1][1],p[2][1],1,1,1];var v=mv(adj(m),[p[3][0],p[3][1],1]);return mm(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
-  function quadMatrix(q){var s=basis([[0,0],[1600,0],[0,900],[1600,900]]),d=basis([q[0],q[1],q[3],q[2]]),t=mm(d,adj(s));for(var i=0;i<9;i++)t[i]=t[i]/t[8];
-    return "matrix3d("+[t[0],t[3],0,t[6],t[1],t[4],0,t[7],0,0,1,0,t[2],t[5],0,t[8]].map(function(n){return +n.toFixed(8)}).join(",")+")"}
-  function mixQ(a,b,t){return a.map(function(c,i){return [lerp(c[0],b[i][0],t),lerp(c[1],b[i][1],t)]})}
-  function rectQ(r){return [[r[0],r[1]],[r[0]+r[2],r[1]],[r[0]+r[2],r[1]+r[3]],[r[0],r[1]+r[3]]]}
 
   /* ---------- svg lines ---------- */
   function line(stroke,w,dash){var e=document.createElementNS(NS,"path");e.setAttribute("fill","none");e.setAttribute("stroke",stroke);e.setAttribute("stroke-width",w);if(dash)e.setAttribute("stroke-dasharray",dash);e.setAttribute("opacity","0");links.appendChild(e);return e}
@@ -312,12 +441,6 @@ function buildStory(mount){
   var endPri=$("end").querySelector("a");
   ["sStart","sTeach","sPod","sEnd"].forEach(function(id){setBS($(id),"none")});
 
-  function headerH(){
-    var h=document.querySelector("#tbs-home > header")||document.querySelector("body header");
-    if(!h)return 0;
-    var pos=getComputedStyle(h).position;
-    return pos==="sticky"||pos==="fixed"?Math.round(h.getBoundingClientRect().height):0;
-  }
   function updateHH(){var hh=headerH();if(hh!==HH){HH=hh;root.style.setProperty("--ls-hh",HH+"px")}}
   function measure(){
     updateHH();
@@ -650,7 +773,8 @@ function buildStory(mount){
 
 /* ============================== boot ============================== */
 var current=null, mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
-var mqSmall=window.matchMedia?window.matchMedia("(max-width: 759px), (max-height: 519px)"):null; /* phones, either way up */
+var mqDeck=window.matchMedia?window.matchMedia("(max-width: 759px) and (min-height: 520px)"):null; /* a phone held upright: the phone story */
+var mqLow=window.matchMedia?window.matchMedia("(max-height: 519px)"):null;                          /* a phone on its side: the light version */
 function rebuild(){if(current){current.stop();current=null}tries=0;wait()}
 function boot(){
   var mount=document.getElementById("ls-mount");
@@ -658,10 +782,10 @@ function boot(){
   if(current&&current.root.isConnected&&current.root.parentNode===mount)return;
   if(current){current.stop();current=null}
   var still=!!(mq&&mq.matches);
-  current=(still||(mqSmall&&mqSmall.matches))?buildStill(mount,!still):buildStory(mount);
+  current=still?buildStill(mount,false):(mqDeck&&mqDeck.matches)?buildDeck(mount):(mqLow&&mqLow.matches)?buildStill(mount,true):buildStory(mount);
 }
 var onMq=function(){if(current)rebuild()};
-[mq,mqSmall].forEach(function(m){if(m){if(m.addEventListener)m.addEventListener("change",onMq);else if(m.addListener)m.addListener(onMq)}});
+[mq,mqDeck,mqLow].forEach(function(m){if(m){if(m.addEventListener)m.addEventListener("change",onMq);else if(m.addListener)m.addListener(onMq)}});
 var tries=0;function wait(){if(document.getElementById("ls-mount")){boot();return}if(tries++<80)setTimeout(wait,150)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wait);else wait();
 })();

@@ -195,6 +195,30 @@
   #lesson-story .ls-txt h3{font-size:17px}
 }
 
+/* ---------- the phone story: a pinned stage, one big thing at a time (story.js buildDeck) ---------- */
+#lesson-story .ls-dtrack{position:relative;background:var(--ls-paper)}
+#lesson-story .ls-dstage{position:sticky;top:var(--ls-hh);height:calc(100vh - var(--ls-hh));height:calc(100svh - var(--ls-hh));overflow:hidden;background:var(--ls-paper)}
+#lesson-story .ls-dlap{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity}
+#lesson-story canvas.ls-dfilm{position:absolute;left:0;top:0;width:100%;height:100%}
+#lesson-story .ls-dscreen{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;opacity:0;overflow:hidden;background:#0b1220}
+#lesson-story .ls-dscreen img{display:block;width:1600px;height:900px;max-width:none}
+#lesson-story .ls-dring{position:absolute;left:229px;top:388px;width:373px;height:250px;border:7px solid #2dd4bf;opacity:0;transition:opacity .25s}
+#lesson-story .ls-dtap{position:absolute;left:415px;top:512px;width:0;height:0}
+#lesson-story .ls-dtap.ls-go::after{content:"";position:absolute;left:-80px;top:-80px;width:160px;height:160px;border-radius:50%!important;background:rgba(255,255,255,.6);animation:lsTap .6s ease-out both}
+@keyframes lsTap{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
+#lesson-story .ls-dcards{list-style:none;margin:0;padding:0}
+#lesson-story .ls-dcard{position:absolute;left:14px;right:14px;top:0;transform-origin:50% 0;opacity:0;pointer-events:none;background:#fff;border:1px solid var(--ls-line);border-top:2px solid var(--ls-teal);box-shadow:0 20px 44px -24px rgba(14,32,56,.5);will-change:transform,opacity}
+#lesson-story .ls-dcard.ls-on{pointer-events:auto}
+#lesson-story .ls-deck .ls-txt h3{font-size:18px}
+#lesson-story .ls-deck .ls-beat:not(:empty){display:inline-block}
+#lesson-story .ls-deck .ls-pic.ls-white{aspect-ratio:1/1}
+#lesson-story .ls-deck .ls-pic.ls-white img{position:absolute;left:12.2%;top:14%;width:75.6%;height:86%}
+#lesson-story .ls-drole{position:absolute;white-space:nowrap;font-family:var(--ls-mono);font-size:10px;font-weight:600;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;background:var(--ls-ink);color:#fff;padding:5px 8px 4px;opacity:0}
+#lesson-story .ls-drole i{font-style:normal;color:var(--ls-mint)}
+#lesson-story .ls-dend .ls-fin{margin:0;padding:38px 16px 34px}
+#lesson-story .ls-deck .ls-hud{z-index:5;transition:none}
+#lesson-story .ls-deck .ls-prog{z-index:6;transition:none}
+
 @media (prefers-reduced-motion:reduce){
   #lesson-story .ls-caret,#lesson-story .ls-live::before,#lesson-story .ls-ring.ls-on{animation:none}
   #lesson-story .ls-cap,#lesson-story .ls-ping,#lesson-story .ls-ff,#lesson-story .ls-hud,#lesson-story .ls-prog{transition:none}
