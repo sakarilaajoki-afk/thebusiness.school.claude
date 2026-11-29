@@ -28,9 +28,9 @@ var TRIAL="/trial/", DEMO="https://play.thebusiness.school/demo/group-classroom/
    game (bs-multiplayer); the carousel's nine steps are folded in, so nothing it said is lost. */
 var STEPS=[
   {n:"01 · Start a lesson",h:"I'm a Teacher. Pick the class, the topic and the length.",
-   pic:["uk-g-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"]},
+   pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"]},
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
-   pic:["uk-g-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"]},
+   pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"]},
   {n:"03 · Firms",h:"The game makes firms of three or four and gives everyone a role.",
    pic:["g-left.jpg"],alt:["A firm of four students at two desks, each on their own laptop"],white:1},
   {n:"04 · Pick your place",h:"Each firm votes where to open. Everyone votes. Most votes wins.",
@@ -44,7 +44,7 @@ var STEPS=[
   {n:"08 · Teacher",h:"You follow every firm, live, from one screen. Pause and Stop are one click away.",
    pic:["live-teacher.jpg"],alt:["The teacher's live view: the task and each firm's answer, with Pause lesson and Stop lesson"]},
   {n:"09 · Results",h:"Six final questions, then the final standings go up on the board.",
-   pic:["uk-g-podium.jpg"],alt:["The final standings on the board"]},
+   pic:["live-podium.jpg"],alt:["The final standings on the board"]},
   {n:"10 · Reports",h:"Every student downloads their own report. You download the class pack.",
    pic:["report-student-2.jpg","report-class-2.jpg"],alt:["A student's own report","The class report"],pair:1}
 ];
@@ -127,14 +127,14 @@ function storyHTML(){
     /* the teacher's laptop: start page, set up, then the lobby on the board */
     '<div class="ls-scr" id="ls-sStart" aria-hidden="true">'+
       shot("sEntry","live-entry.jpg",P+'id="ls-eCard" style="left:229px;top:388px;width:373px;height:250px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
-      shot("sSetup","uk-g-setup.jpg",
-        P+'id="ls-uTopic" style="left:212px;top:353px;width:600px;height:60px;font:500 21px/60px var(--ls-f);padding-left:21px;opacity:0">Cash flow</div>'+
-        P+'id="ls-uBtn" style="left:210px;top:716px;width:670px;height:66px;background:#0e8a7c;color:#fff;font:700 21px/66px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
-      shot("sLobby","uk-g-lobby.jpg",
-        P+'id="ls-lCount" style="left:278px;top:258px;width:240px;height:32px;background:#fafafa;color:#6b7280;font:400 19px/32px var(--ls-f);padding-left:5px">0 students joined</div>'+
+      shot("sSetup","live-setup.jpg",
+        P+'id="ls-uTopic" style="left:60px;top:342px;width:415px;height:82px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>'+
+        P+'id="ls-uBtn" style="left:63px;top:800px;width:837px;height:81px;background:#0e8a7c;color:#fff;font:700 23px/81px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
+      shot("sLobby","live-lobby.jpg",
+        P+'id="ls-lCount" style="left:376px;top:183px;width:230px;height:26px;background:#fafafa;color:#6b7280;font:400 14px/26px var(--ls-f);padding-left:4px">0 students joined</div>'+
         '<div id="ls-lChips"></div>'+
-        P+'id="ls-lFoot" style="left:80px;top:688px;width:1440px;height:212px;background:#fafafa"></div>'+
-        P+'id="ls-lPress" style="left:96px;top:746px;width:1408px;height:101px;background:rgba(0,0,0,.18);opacity:0"></div>',"opacity:0")+
+        P+'id="ls-lFoot" style="left:290px;top:596px;width:1030px;height:150px;background:#fafafa"></div>'+
+        P+'id="ls-lPress" style="left:312px;top:617px;width:978px;height:71px;background:rgba(0,0,0,.18);opacity:0"></div>',"opacity:0")+
       '<div class="ls-cursor" id="ls-cur"><svg viewBox="0 0 22 28"><path d="M2 2 L2 23 L7.5 17.5 L11.5 26 L15 24.5 L11 16 L19 16 Z" fill="#0f172a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>'+
     '</div>'+
     /* Pick your place, on one student's laptop */
@@ -165,8 +165,8 @@ function storyHTML(){
     /* the teacher's live view */
     '<div class="ls-scr" id="ls-sTeach" aria-hidden="true">'+shot("","live-teacher.jpg")+'</div>'+
     /* the lesson's end: the podium on the board, the reports, the teacher's laptop */
-    '<div class="ls-scr" id="ls-sPod" aria-hidden="true">'+shot("","uk-g-podium.jpg",'<div class="ls-ring" id="ls-podRing" style="left:1268px;top:28px;width:167px;height:68px"></div>')+'</div>'+
-    '<div class="ls-scr" id="ls-sEnd" aria-hidden="true">'+shot("","uk-g-podium.jpg")+'</div>'+
+    '<div class="ls-scr" id="ls-sPod" aria-hidden="true">'+shot("","live-podium.jpg",'<div class="ls-ring" id="ls-podRing" style="left:1268px;top:28px;width:167px;height:68px"></div>')+'</div>'+
+    '<div class="ls-scr" id="ls-sEnd" aria-hidden="true">'+shot("","live-podium.jpg")+'</div>'+
     '<div class="ls-sheet" id="ls-rep1" aria-hidden="true"><img data-src="report-student-2.jpg" alt="" decoding="async"></div>'+
     '<div class="ls-sheet" id="ls-rep2" aria-hidden="true"><img data-src="report-class-2.jpg" alt="" decoding="async"></div>'+
     '<div class="ls-sheetLab" id="ls-lab1" aria-hidden="true">Every student · <b>Download my report</b></div>'+
@@ -274,8 +274,9 @@ function buildStory(mount){
   /* ---------- ticks for the twelve students as they join ---------- */
   var PING=[["L",0],["L",1],["L",2],["L",3],["T",0],["T",1],["T",2],["T",3],["R",0],["R",1],["R",2],["R",3]].map(function(a){var e=document.createElement("div");e.className="ls-ping";e.textContent="✓";$("pings").appendChild(e);return {g:a[0],i:a[1],el:e}});
   /* lobby chips: the real chip boxes, hidden until each student joins */
-  var CHIPS=[[97,316,251],[363,316,281],[659,316,225],[899,316,233],[1148,316,233],[97,400,232],[344,400,247],[607,400,216],[838,400,237],[1090,400,237],[97,484,253],[365,484,216]];
-  CHIPS.forEach(function(c){var d=document.createElement("div");d.className="ls-p";d.style.cssText="left:"+(c[0]-3)+"px;top:"+(c[1]-3)+"px;width:"+(c[2]+6)+"px;height:75px;background:#fafafa";$("lChips").appendChild(d);c.el=d});
+  /* one cover for each of the 24 names on the lobby screen (screen pixels: left, top, width) */
+  var CHIPS=[[296,223,178],[474,223,191],[665,223,164],[829,223,182],[1011,223,176],[293,283,179],[472,283,170],[642,283,197],[839,283,202],[1041,283,164],[293,343,191],[484,343,192],[676,343,177],[853,343,175],[1028,343,180],[295,403,173],[468,403,186],[654,403,174],[828,403,179],[1007,403,180],[293,463,184],[477,463,185],[662,463,181],[843,463,179]];
+  CHIPS.forEach(function(c){var d=document.createElement("div");d.className="ls-p";d.style.cssText="left:"+c[0]+"px;top:"+c[1]+"px;width:"+c[2]+"px;height:56px;background:#fafafa";$("lChips").appendChild(d);c.el=d});
 
   /* ---------- where the story starts on this page ----------
      The story used to open with its own title and BOOM (p 0 to .045). The home page opening shows those, so
@@ -380,7 +381,7 @@ function buildStory(mount){
   var lastCap=-2;
 
   /* the cursor's path on the teacher's screen (1600 x 900 pixels) */
-  var CUR=[[.128,1250,820],[.138,415,512],[.146,415,512],[.153,560,383],[.16,560,383],[.168,545,749],[.18,545,749]];
+  var CUR=[[.128,1250,820],[.138,415,512],[.146,415,512],[.153,268,385],[.16,268,385],[.168,480,842],[.18,480,842]];
   function cursorAt(p){for(var i=0;i<CUR.length-1;i++){var a=CUR[i],b=CUR[i+1];if(p<=b[0]){var t=ease((p-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}return [CUR[CUR.length-1][1],CUR[CUR.length-1][2]]}
   var clicked={};
   function click(name,p,t0){var cur=$("cur");if(p>=t0&&p<t0+.004&&!clicked[name]){clicked[name]=1;cur.classList.remove("ls-click");void cur.offsetWidth;cur.classList.add("ls-click")}if(p<t0-.002)clicked[name]=0}
@@ -430,10 +431,10 @@ function buildStory(mount){
     show($("eCard"),seg(p,.139,.142)); var toSetup=seg(p,.145,.15); show($("sSetup"),toSetup); show($("sEntry"),1-toSetup*.999);
     show($("uTopic"),seg(p,.158,.161)); show($("uBtn"),win(p,.173,.175,.18,.182));
     show($("sLobby"),seg(p,.178,.186));
-    var joined=Math.floor(seg(p,.196,.252)*12+.0001);
+    var joined=Math.floor(seg(p,.196,.252)*24+.0001);
     setText($("lCount"),joined+(joined===1?" student joined":" students joined"));
     CHIPS.forEach(function(ch,i){show(ch.el,i<joined?0:1)});
-    show($("lFoot"),joined>=12?1-seg(p,.252,.256):1); show($("lPress"),win(p,.257,.258,.261,.262));
+    show($("lFoot"),joined>=24?1-seg(p,.252,.256):1); show($("lPress"),win(p,.257,.258,.261,.262));
 
     /* ---- firms: base positions, and the two zooms ---- */
     var sL=frameAt(K,p,"L"), sT=frameAt(K,p,"T"), sR=frameAt(K,p,"R");
@@ -450,7 +451,7 @@ function buildStory(mount){
       var gg=q>0?goneT:1;
       placeGroup(G.L,sL[0],sL[1],sL[2],sL[3]*gg); placeGroup(G.T,sT[0],sT[1],sT[2],sT[3]*gg); placeGroup(G.R,sR[0],sR[1],sR[2],sR[3]*gg);
     }
-    PING.forEach(function(pg,i){var h=HC[i%HC.length],a=clipPt(rC,h);at(pg.el,a[0],a[1]);toggle(pg.el,"ls-on",i<joined&&i<HC.length&&p>.19&&p<.264)});
+    PING.forEach(function(pg,i){var h=HC[i%HC.length],a=clipPt(rC,h);at(pg.el,a[0],a[1]);toggle(pg.el,"ls-on",i*2<joined&&i<HC.length&&p>.19&&p<.264)});
 
     /* ---- 3-4. firms, roles, Pick your place ---- */
     var firmsO=win(p,.285,.292,.298,.306);

@@ -8,7 +8,7 @@
 
    Site rules this file answers on purpose:
    - theme.css squares every corner with !important; the story keeps two round things that copy the game
-     (the pressed "Open firm setup" button and the click ripple), so they get their radius back below.
+     (the pressed "Start Session" button and the click ripple), so they get their radius back below.
    - index.html sets letter-spacing on every #tbs-home h2 and h3 with !important; the story's headings keep
      their own spacing below.
    - theme.css turns inline styles with letter-spacing and uppercase into mono labels; story.js never writes
@@ -99,7 +99,7 @@
 #lesson-story .ls-cursor svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 #lesson-story .ls-cursor.ls-click::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:4px solid var(--ls-teal);border-radius:50%!important;animation:lsClick .5s ease-out forwards}
 @keyframes lsClick{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
-#lesson-story #ls-lPress{border-radius:22px!important} /* the game's rounded "Open firm setup" button, pressed */
+#lesson-story #ls-lPress{border-radius:11px!important} /* the game's rounded "Start Session" button, pressed */
 #lesson-story .ls-caret{display:inline-block;width:3px;height:30px;margin-left:3px;vertical-align:-5px;background:#0f172a;animation:lsBlink 1s steps(1) infinite}
 @keyframes lsBlink{50%{opacity:0}}
 #lesson-story .ls-res{position:absolute;left:1226px;top:163px;width:335px;height:668px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:34px 28px;text-align:center;opacity:0}
