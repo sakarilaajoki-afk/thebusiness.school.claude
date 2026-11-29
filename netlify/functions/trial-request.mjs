@@ -67,7 +67,9 @@ export const ROLES = ["Teacher", "Head of Business", "Curriculum lead", "School 
    order; a test keeps the selects the same. Required on this form (owner
    25.11.2026, "pakollisiksi"): an empty or unknown answer is a field to check.
    The Netlify Forms hook (older forms, the fallback) still sends "" when none. */
-export const BUSINESS_TEACHERS = ["1", "2–3", "4–6", "7–10", "more than 10"];
+/* Owner 29.11.2026: the exact number, as the licence is priced by the number of Business
+   teachers. Was the ranges 2–3, 4–6, 7–10 and more than 10. */
+export const BUSINESS_TEACHERS = ["1", "2", "3", "4", "5", "6 or more"];
 export const BUSINESS_STUDENTS = ["under 30", "30–100", "100–300", "more than 300"];
 /* "How did you hear about us?" (owner 25.11.2026), required on this form. */
 export const HEARD_FROM = ["Google search", "An email from us", "LinkedIn", "Facebook", "Pearson website", "An AI assistant (ChatGPT, Claude, Gemini)", "A colleague", "A conference or event", "Other"];
