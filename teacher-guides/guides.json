@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "madeFrom": "bs-multiplayer 102ee812",
+  "madeFrom": "bs-multiplayer a120ec35",
   "guides": [
     {
       "courseId": "btec-l3-extended-certificate",
@@ -1423,320 +1423,256 @@
       "course": "CCEA GCSE Business Studies",
       "topicId": "no-topic",
       "topic": "No topic",
-      "draft": true,
+      "draft": false,
       "file": "ccea-gcse-business-studies--no-topic.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
-      "topicId": "cash-flow",
-      "topic": "Cash flow",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--cash-flow.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "break-even",
-      "topic": "Break-even",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--break-even.pdf"
+      "topicId": "stakeholders-ethics",
+      "topic": "Business aims and stakeholders",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--business-aims-and-stakeholders.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
       "topicId": "pricing",
-      "topic": "Pricing",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--pricing.pdf"
+      "topic": "Marketing mix: price",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--marketing-mix-price.pdf"
+    },
+    {
+      "courseId": "ccea-gcse",
+      "course": "CCEA GCSE Business Studies",
+      "topicId": "product-portfolio",
+      "topic": "Marketing mix: product",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--marketing-mix-product.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
       "topicId": "promotion",
-      "topic": "Promotion",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--promotion.pdf"
+      "topic": "Marketing mix: promotion",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--marketing-mix-promotion.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
       "topicId": "stock",
-      "topic": "Stock",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--stock.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "revenue-costs-profit",
-      "topic": "Revenue, costs and profit",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--revenue-costs-and-profit.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "sources-of-finance",
-      "topic": "Sources of finance",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--sources-of-finance.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "investment-appraisal",
-      "topic": "Investment appraisal",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--investment-appraisal.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "financial-ratios",
-      "topic": "Financial ratios",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--financial-ratios.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "market-share",
-      "topic": "Market share and segmentation",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--market-share-and-segmentation.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "production-capacity",
-      "topic": "Production and capacity",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--production-and-capacity.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "growth-scale",
-      "topic": "Growth and economies of scale",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--growth-and-economies-of-scale.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "motivation",
-      "topic": "Motivation",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--motivation.pdf"
-    },
-    {
-      "courseId": "ccea-gcse",
-      "course": "CCEA GCSE Business Studies",
-      "topicId": "organisational-structure",
-      "topic": "Organisational structure",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--organisational-structure.pdf"
+      "topic": "Inventory control",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--inventory-control.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
       "topicId": "recruitment-training",
       "topic": "Recruitment and training",
-      "draft": true,
+      "draft": false,
       "file": "ccea-gcse-business-studies--recruitment-and-training.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
-      "topicId": "product-portfolio",
-      "topic": "Product portfolio",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--product-portfolio.pdf"
+      "topicId": "motivation",
+      "topic": "Motivation",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--motivation.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
-      "topicId": "stakeholders-ethics",
-      "topic": "Stakeholders and ethics",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--stakeholders-and-ethics.pdf"
+      "topicId": "growth-scale",
+      "topic": "Business growth",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--business-growth.pdf"
     },
     {
       "courseId": "ccea-gcse",
       "course": "CCEA GCSE Business Studies",
-      "topicId": "external-environment",
-      "topic": "External environment",
-      "draft": true,
-      "file": "ccea-gcse-business-studies--external-environment.pdf"
+      "topicId": "sources-of-finance",
+      "topic": "Sources of finance",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--sources-of-finance.pdf"
+    },
+    {
+      "courseId": "ccea-gcse",
+      "course": "CCEA GCSE Business Studies",
+      "topicId": "cash-flow",
+      "topic": "Cash flow forecasts",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--cash-flow-forecasts.pdf"
+    },
+    {
+      "courseId": "ccea-gcse",
+      "course": "CCEA GCSE Business Studies",
+      "topicId": "revenue-costs-profit",
+      "topic": "Financial statements",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--financial-statements.pdf"
+    },
+    {
+      "courseId": "ccea-gcse",
+      "course": "CCEA GCSE Business Studies",
+      "topicId": "financial-ratios",
+      "topic": "Ratios",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--ratios.pdf"
+    },
+    {
+      "courseId": "ccea-gcse",
+      "course": "CCEA GCSE Business Studies",
+      "topicId": "break-even",
+      "topic": "Break-even",
+      "draft": false,
+      "file": "ccea-gcse-business-studies--break-even.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
       "topicId": "no-topic",
       "topic": "No topic",
-      "draft": true,
+      "draft": false,
       "file": "ccea-a-level-business-studies--no-topic.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "cash-flow",
-      "topic": "Cash flow",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--cash-flow.pdf"
+      "topicId": "stakeholders-ethics",
+      "topic": "Stakeholder groups",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--stakeholder-groups.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "break-even",
-      "topic": "Break-even",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--break-even.pdf"
+      "topicId": "organisational-structure",
+      "topic": "Organisational design",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--organisational-design.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "pricing",
-      "topic": "Pricing",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--pricing.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "promotion",
-      "topic": "Promotion",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--promotion.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "stock",
-      "topic": "Stock",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--stock.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "revenue-costs-profit",
-      "topic": "Revenue, costs and profit",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--revenue-costs-and-profit.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "sources-of-finance",
-      "topic": "Sources of finance",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--sources-of-finance.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "investment-appraisal",
-      "topic": "Investment appraisal",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--investment-appraisal.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "financial-ratios",
-      "topic": "Financial ratios",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--financial-ratios.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "market-share",
-      "topic": "Market share and segmentation",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--market-share-and-segmentation.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "production-capacity",
-      "topic": "Production and capacity",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--production-and-capacity.pdf"
-    },
-    {
-      "courseId": "ccea-a-level",
-      "course": "CCEA A level Business Studies",
-      "topicId": "growth-scale",
-      "topic": "Growth and economies of scale",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--growth-and-economies-of-scale.pdf"
+      "topicId": "recruitment-training",
+      "topic": "Investing in people",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--investing-in-people.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
       "topicId": "motivation",
       "topic": "Motivation",
-      "draft": true,
+      "draft": false,
       "file": "ccea-a-level-business-studies--motivation.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
       "topicId": "leadership",
-      "topic": "Leadership and management",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--leadership-and-management.pdf"
+      "topic": "Management and leadership",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--management-and-leadership.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "organisational-structure",
-      "topic": "Organisational structure",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--organisational-structure.pdf"
+      "topicId": "market-share",
+      "topic": "Market share, growth and size",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--market-share-growth-and-size.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "recruitment-training",
-      "topic": "Recruitment and training",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--recruitment-and-training.pdf"
+      "topicId": "pricing",
+      "topic": "Marketing mix: price",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--marketing-mix-price.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "business-strategy",
-      "topic": "Business strategy",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--business-strategy.pdf"
+      "topicId": "promotion",
+      "topic": "Marketing mix: promotion",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--marketing-mix-promotion.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "sources-of-finance",
+      "topic": "Sources of finance",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--sources-of-finance.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "break-even",
+      "topic": "Break-even analysis",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--break-even-analysis.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "cash-flow",
+      "topic": "Cash flow",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--cash-flow.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "revenue-costs-profit",
+      "topic": "Financial statements",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--financial-statements.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "financial-ratios",
+      "topic": "Ratio analysis",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--ratio-analysis.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "growth-scale",
+      "topic": "Economies and diseconomies of scale",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--economies-and-diseconomies-of-scale.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
       "topicId": "product-portfolio",
-      "topic": "Product portfolio",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--product-portfolio.pdf"
+      "topic": "Product life cycle and Boston matrix",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--product-life-cycle-and-boston-matrix.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
-      "topicId": "stakeholders-ethics",
-      "topic": "Stakeholders and ethics",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--stakeholders-and-ethics.pdf"
+      "topicId": "business-strategy",
+      "topic": "Business strategy and planning",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--business-strategy-and-planning.pdf"
     },
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
       "topicId": "external-environment",
-      "topic": "External environment",
-      "draft": true,
-      "file": "ccea-a-level-business-studies--external-environment.pdf"
+      "topic": "Government policies",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--government-policies.pdf"
     },
     {
       "courseId": "sqa-n5-business-management",
