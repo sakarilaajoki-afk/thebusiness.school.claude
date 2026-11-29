@@ -42,11 +42,11 @@ var STEPS=[
   {n:"07 · Topic task",h:"Every round, the same task lands on every screen. One shared answer. Right answers pay the firm.",
    pic:["uk-g-topic-card.jpg"],alt:["A Cash flow task: one answer for the firm and who has agreed"],links:1},
   {n:"08 · Teacher",h:"You follow every firm, live, from one screen. Pause and Stop are one click away.",
-   pic:["uk-g-teacher.jpg"],alt:["The teacher's live view of every firm, with Pause lesson and Stop session"]},
+   pic:["live-teacher.jpg"],alt:["The teacher's live view: the task and each firm's answer, with Pause lesson and Stop lesson"]},
   {n:"09 · Results",h:"Six final questions, then the final standings go up on the board.",
    pic:["uk-g-podium.jpg"],alt:["The final standings on the board"]},
   {n:"10 · Reports",h:"Every student downloads their own report. You download the class pack.",
-   pic:["report-student.jpg","report-class.jpg"],alt:["A student's own report","The class report"],pair:1}
+   pic:["report-student-2.jpg","report-class-2.jpg"],alt:["A student's own report","The class report"],pair:1}
 ];
 var END={n:"The Business School",h:"Bring your Business lessons to life."};
 
@@ -126,7 +126,7 @@ function storyHTML(){
     card("cDeal","Ironside Machinery · Mia's screen","Deal","uk-g-deal.jpg","")+
     /* the teacher's laptop: start page, set up, then the lobby on the board */
     '<div class="ls-scr" id="ls-sStart" aria-hidden="true">'+
-      shot("sEntry","uk-g-entry.jpg",P+'id="ls-eCard" style="left:190px;top:341px;width:396px;height:278px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
+      shot("sEntry","live-entry.jpg",P+'id="ls-eCard" style="left:229px;top:388px;width:373px;height:250px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
       shot("sSetup","uk-g-setup.jpg",
         P+'id="ls-uTopic" style="left:212px;top:353px;width:600px;height:60px;font:500 21px/60px var(--ls-f);padding-left:21px;opacity:0">Cash flow</div>'+
         P+'id="ls-uBtn" style="left:210px;top:716px;width:670px;height:66px;background:#0e8a7c;color:#fff;font:700 21px/66px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
@@ -163,12 +163,12 @@ function storyHTML(){
         '</div>')+
     '</div>'+
     /* the teacher's live view */
-    '<div class="ls-scr" id="ls-sTeach" aria-hidden="true">'+shot("","uk-g-teacher.jpg")+'</div>'+
+    '<div class="ls-scr" id="ls-sTeach" aria-hidden="true">'+shot("","live-teacher.jpg")+'</div>'+
     /* the lesson's end: the podium on the board, the reports, the teacher's laptop */
     '<div class="ls-scr" id="ls-sPod" aria-hidden="true">'+shot("","uk-g-podium.jpg",'<div class="ls-ring" id="ls-podRing" style="left:1268px;top:28px;width:167px;height:68px"></div>')+'</div>'+
     '<div class="ls-scr" id="ls-sEnd" aria-hidden="true">'+shot("","uk-g-podium.jpg")+'</div>'+
-    '<div class="ls-sheet" id="ls-rep1" aria-hidden="true"><img data-src="report-student.jpg" alt="" decoding="async"></div>'+
-    '<div class="ls-sheet" id="ls-rep2" aria-hidden="true"><img data-src="report-class.jpg" alt="" decoding="async"></div>'+
+    '<div class="ls-sheet" id="ls-rep1" aria-hidden="true"><img data-src="report-student-2.jpg" alt="" decoding="async"></div>'+
+    '<div class="ls-sheet" id="ls-rep2" aria-hidden="true"><img data-src="report-class-2.jpg" alt="" decoding="async"></div>'+
     '<div class="ls-sheetLab" id="ls-lab1" aria-hidden="true">Every student · <b>Download my report</b></div>'+
     '<div class="ls-sheetLab" id="ls-lab2" aria-hidden="true">Teacher · <b>Class report</b></div>'+
     '<div class="ls-endT" id="ls-endT" aria-hidden="true"><div class="ls-t1">The Business School</div><div class="ls-t2">simulation</div></div>'+
@@ -205,12 +205,12 @@ function buildStory(mount){
 
   /* ---------- the three clips, as frames scrubbed by scroll ---------- */
   function pad(n){return ("00"+n).slice(-3)}
-  var VA={n:79,dir:"a/a",w:1280,h:732,imgs:[]}, VE={n:6,dir:"e/e",w:1280,h:732,imgs:[]}, VC={n:53,dir:"c/c",w:1280,h:732,imgs:[]};
+  var VA={n:79,dir:"a/a",w:1280,h:732,imgs:[]}, VE={n:6,dir:"f/f",w:1280,h:732,imgs:[]}, VC={n:53,dir:"c/c",w:1280,h:732,imgs:[]};
   function load(v,done){var left=v.n;for(var i=0;i<v.n;i++){var im=new Image();im.decoding="async";if(v===VA&&i===0)im.fetchPriority="high";im.onload=im.onerror=function(){dirty=true;if(--left===0&&done)done()};im.src=src(v.dir+pad(i+1)+".jpg");v.imgs[i]=im}}
   function frame(v,i){i=clamp(Math.round(i),0,v.n-1);for(var d=0;d<v.n;d++){var a=v.imgs[i-d],b=v.imgs[i+d];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}return null}
-  /* the laptop screen in the last frame of clip A, and the teacher's screen in clip E (frame pixels) */
+  /* the laptop screen in the last frame of clip A, and the teacher's laptop screen seen from the front in clip E (frame pixels) */
   var QA=[[369.0,159.2],[745.1,95.4],[751.5,361.7],[388.6,451.8]];
-  var QE=[[288.6,168.3],[866.9,141.8],[921.4,520.4],[344.5,616.6]];
+  var QE=[[334.3,54.3],[941.9,54.3],[941.9,409.5],[334.3,409.5]];
   /* the wall display in clip C (frame pixels) and where the students sit (for the join ticks) */
   var QC=[[446.8,46],[802.2,46],[798.7,251],[450.3,251]], HC=[[410,400],[770,420],[497,338],[737,325],[517,300],[700,272],[545,290],[162,298],[25,282],[1083,298],[1218,325],[1250,288]];
 
@@ -378,7 +378,7 @@ function buildStory(mount){
   var lastCap=-2;
 
   /* the cursor's path on the teacher's screen (1600 x 900 pixels) */
-  var CUR=[[.128,1250,820],[.138,388,470],[.146,388,470],[.153,560,383],[.16,560,383],[.168,545,749],[.18,545,749]];
+  var CUR=[[.128,1250,820],[.138,415,512],[.146,415,512],[.153,560,383],[.16,560,383],[.168,545,749],[.18,545,749]];
   function cursorAt(p){for(var i=0;i<CUR.length-1;i++){var a=CUR[i],b=CUR[i+1];if(p<=b[0]){var t=ease((p-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}return [CUR[CUR.length-1][1],CUR[CUR.length-1][2]]}
   var clicked={};
   function click(name,p,t0){var cur=$("cur");if(p>=t0&&p<t0+.004&&!clicked[name]){clicked[name]=1;cur.classList.remove("ls-click");void cur.offsetWidth;cur.classList.add("ls-click")}if(p<t0-.002)clicked[name]=0}
@@ -403,7 +403,7 @@ function buildStory(mount){
     var cOn=seg(p,.182,.194)*(1-seg(p,.262,.276)), zC=ease(seg(p,.196,.24));
     var rC=clipRect(VC,"C",lerp(1,TALL?1.08:1.32,zC),null);
     if(zC>0&&!TALL){var c0=clipRect(VC,"C",1), dc0=clipPt(c0,centre(QC));rC=clipRect(VC,"C",lerp(1,1.32,zC),dc0,[(VW/2-dc0[0])*zC,(VH*.44-dc0[1])*zC])}
-    /* the end of the lesson: over the teacher's shoulder (F2), the board (F1), the laptop closing (F1) */
+    /* the end of the lesson: the teacher's laptop from the front (F2), the board (F1), the laptop closing (F1) */
     var d2On=seg(q,.26,.31)*(1-seg(q,.47,.5));
     var zE=ease(seg(q,.34,.42)), e0=clipRect(VE,"B",1), sce=clipPt(e0,centre(QE)), swe=(QE[1][0]-QE[0][0])*e0.s;
     var KE=Math.max(1,(TALL?VW*.92:Math.min(VW*.62,(VH-210)*1.3))/swe), goalE=[VW/2,TALL?VH*.4:VH*.46];
@@ -514,7 +514,7 @@ function buildStory(mount){
     show($("pRes"),seg(p,.717,.722)); setText($("pBack"),"Back to Do now · "+Math.max(1,6-Math.floor(seg(p,.722,.735)*5.999)));
 
     /* ---- 8. the teacher's live view, on the teacher's own laptop ---- */
-    var sTeach=$("sTeach"), oTeach=win(q,.33,.37,.46,.49);
+    var sTeach=$("sTeach"), oTeach=win(q,.285,.31,.46,.49);
     if(oTeach>0)setT(sTeach,quadMatrix(QE.map(function(c){return clipPt(rE,c)}))); show(sTeach,oTeach);
 
     /* ---- 9. results on the board ---- */
