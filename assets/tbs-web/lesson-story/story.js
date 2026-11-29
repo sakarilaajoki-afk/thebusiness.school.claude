@@ -12,7 +12,8 @@
 
    Network: nothing is requested at page load. When the section comes within 1.5 screens the frames load in
    the story's own order (clip A, then C, then E) with the stills; the animation loop runs only while the
-   section is on screen; scroll listeners are passive. Reduced motion gets a still version of the ten steps.
+   section is on screen; scroll listeners are passive. Phones and reduced motion get the light version: the ten
+   steps as cards in the page's own scroll.
 
    The group photos on white (firm-left.jpg, firm-top.jpg, firm-right.jpg) are stills from clips made in the owner's
    Canva Pro account, with the background lifted to white. */
@@ -22,36 +23,40 @@
 var V="20261128";                                  /* bump when an image changes: /assets is cached for a year */
 var IMG="/assets/tbs-web/lesson-story/img/";
 function src(name){return IMG+name+"?v="+V}
-var TRIAL="/trial/", DEMO="https://play.thebusiness.school/demo/group-classroom/";
+var TRIAL="/trial/", DEMO="https://play.thebusiness.school/demo/group-classroom/", MAP="/lesson-map/", GUIDES="/teacher-guides/", TASKS="/topic-tasks/";
 
-/* The ten steps, shared by the story's captions and the still version. Game facts are checked against the
-   game (bs-multiplayer); the carousel's nine steps are folded in, so nothing it said is lost. */
+/* The ten steps, shared by the story's captions and the light version. Game facts are checked against the
+   game (bs-multiplayer); the carousel's nine steps are folded in, so nothing it said is lost.
+   crop: the part of the 1600 x 900 screenshot the light version shows [x, y, width, height], so it can be read on a phone.
+   links: [label, address, 1 when it leads to a PDF]. */
 var STEPS=[
   {n:"01 · Start a lesson",h:"I'm a Teacher. Pick the class, the topic and the length.",
-   pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"]},
+   pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"],crop:[40,150,885,455],
+   links:[["Teacher Demo",DEMO],["Lesson map for your course",MAP,1]]},
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
-   pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"]},
+   pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"],crop:[270,0,1060,720]},
   {n:"03 · Firms",h:"The game makes firms of three or four and gives everyone a role.",
    pic:["firm-left.jpg"],alt:["A firm of four students at two desks, each on their own laptop"],white:1},
   {n:"04 · Pick your place",h:"Each firm votes where to open. Everyone votes. Most votes wins.",
-   pic:["uk-g-reveal.jpg"],alt:["Pick your place: everyone in the firm has voted"]},
+   pic:["uk-g-reveal.jpg"],alt:["Pick your place: everyone in the firm has voted"],crop:[850,235,700,610]},
   {n:"05 · Decisions",h:"Staff, marketing, loans: every role has its own page. About three minutes, then decisions lock.",
-   pic:["uk-g-staff.jpg"],alt:["The CEO's Staff page in Round 1"]},
+   pic:["uk-g-staff.jpg"],alt:["The CEO's Staff page in Round 1"],crop:[376,155,604,495]},
   {n:"06 · Deals",h:"Everyone deals, face to face and on screen: buy, set a price, negotiate. In a B2B deal, one firm sells three or four vehicles to another at a price they agree.",
-   pic:["uk-g-deal.jpg"],alt:["A deal on a student's screen: the classmate's price and the student's own offer"]},
+   pic:["uk-g-deal.jpg"],alt:["A deal on a student's screen: the classmate's price and the student's own offer"],crop:[400,225,750,650]},
   {n:"07 · Topic task",h:"Every round, the same task lands on every screen. One shared answer. Right answers pay the firm.",
-   pic:["uk-g-topic-card.jpg"],alt:["A Cash flow task: one answer for the firm and who has agreed"],links:1},
+   pic:["uk-g-topic-card.jpg"],alt:["A Cash flow task: one answer for the firm and who has agreed"],crop:[392,100,810,740],
+   links:[["Topic tasks",TASKS],["Teacher guide for each lesson",GUIDES,1]]},
   {n:"08 · Teacher",h:"You follow every firm, live, from one screen. Pause and Stop are one click away.",
-   pic:["live-teacher.jpg"],alt:["The teacher's live view: the task and each firm's answer, with Pause lesson and Stop lesson"]},
+   pic:["live-teacher.jpg"],alt:["The teacher's live view: the task and each firm's answer"],crop:[37,566,789,250]},
   {n:"09 · Results",h:"Six final questions, then the final standings go up on the board.",
-   pic:["live-podium.jpg"],alt:["The final standings on the board"]},
+   pic:["live-podium.jpg"],alt:["The final standings on the board"],crop:[160,155,1280,540]},
   {n:"10 · Reports",h:"Every student downloads their own report. You download the class pack.",
    pic:["report-student-2.jpg","report-class-2.jpg"],alt:["A student's own report","The class report"],pair:1}
 ];
 var END={n:"The Business School",h:"Bring your Business lessons to life."};
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-var LINKS7='<div class="ls-cta ls-small"><a href="/lesson-map/">Lesson map for your course</a><a href="/teacher-guides/">Download the topic PDFs</a></div>';
+function linksHTML(s){return s.links?'<div class="ls-cta ls-small">'+s.links.map(function(l){return '<a href="'+l[1]+'">'+(l[2]?'<span class="ls-pdf">PDF</span> ':"")+esc(l[0])+'</a>'}).join("")+'</div>':""}
 var ENDCTA='<div class="ls-cta"><a class="ls-pri" href="'+TRIAL+'">Request a trial</a><a href="'+DEMO+'">Try the Teacher Demo</a></div>';
 
 var clamp=function(v,a,b){return v<a?a:v>b?b:v}, lerp=function(a,b,t){return a+(b-a)*t};
@@ -69,26 +74,38 @@ function whenNear(el,fn){
   return function(){io.disconnect()};
 }
 
-/* ============================== the still version (reduced motion) ============================== */
-function buildStill(mount){
+/* ============================== the light version (phones, and reduced motion) ==============================
+   The ten steps as cards in the page's own scroll: no pinned stage, no frames, no blur. On a phone the pinned
+   story did too much per scroll (owner 29.11.2026), so small screens get this instead. With `animate` each card
+   fades in once as it comes on screen; reduced motion gets the cards still. */
+function buildStill(mount,animate){
   var root=document.createElement("div"), h='<div class="ls-static"><ol class="ls-steps">';
-  root.className="ls-story ls-still";
+  root.className="ls-story ls-still"+(animate?" ls-anim":"");
   STEPS.forEach(function(s){
-    h+='<li class="ls-step"><div class="ls-pic'+(s.white?" ls-white":"")+(s.pair?" ls-pair":"")+'">';
-    s.pic.forEach(function(p,i){h+='<img data-src="'+p+'" alt="'+esc(s.alt[i])+'" decoding="async"'+(s.pair?' width="900" height="1272"':p.indexOf("g-")===0?"":' width="1600" height="900"')+'>'});
-    h+='</div><div class="ls-txt"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+(s.links?LINKS7:"")+'</div></li>';
+    var c=s.crop, box=c?' style="aspect-ratio:'+c[2]+'/'+c[3]+'"':"";
+    h+='<li class="ls-step"><div class="ls-pic'+(s.white?" ls-white":"")+(s.pair?" ls-pair":"")+(c?" ls-crop":"")+'"'+box+'>';
+    s.pic.forEach(function(p,i){
+      var size=s.pair?' width="900" height="1272"':s.white?' width="640" height="728"':' width="1600" height="900"';
+      var cut=c?' style="width:'+(160000/c[2]).toFixed(2)+'%;left:'+(-100*c[0]/c[2]).toFixed(2)+'%;top:'+(-100*c[1]/c[3]).toFixed(2)+'%"':"";
+      h+='<img data-src="'+p+'" alt="'+esc(s.alt[i])+'" decoding="async"'+size+cut+'>'});
+    h+='</div><div class="ls-txt"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+linksHTML(s)+'</div></li>';
   });
   h+='</ol><div class="ls-fin"><div class="ls-t1">The Business School</div><div class="ls-t2">simulation</div><p>'+esc(END.h)+'</p>'+ENDCTA+'</div></div>';
   root.innerHTML=h;
   mount.appendChild(root);
   var stop=whenNear(sectionOf(mount),function(){[].forEach.call(root.querySelectorAll("img[data-src]"),function(im){im.src=src(im.getAttribute("data-src"));im.removeAttribute("data-src")})});
-  return {root:root,stop:function(){stop();if(root.parentNode)root.parentNode.removeChild(root)}};
+  var io=null, cards=[].slice.call(root.querySelectorAll(".ls-step,.ls-fin"));
+  if(animate&&"IntersectionObserver" in window){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ls-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.08});
+    cards.forEach(function(c){io.observe(c)});
+  }else cards.forEach(function(c){c.classList.add("ls-in")});
+  return {root:root,stop:function(){stop();if(io)io.disconnect();if(root.parentNode)root.parentNode.removeChild(root)}};
 }
 
 /* ============================== the story ============================== */
 function storyHTML(){
   var caps="";
-  STEPS.forEach(function(s){caps+='<div class="ls-cap"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+(s.links?LINKS7:"")+'</div>'});
+  STEPS.forEach(function(s){caps+='<div class="ls-cap"><div class="ls-n">'+esc(s.n)+'</div><h3>'+esc(s.h)+'</h3>'+linksHTML(s)+'</div>'});
   caps+='<div class="ls-cap ls-end" id="ls-end"><div class="ls-n">'+esc(END.n)+'</div><h3>'+esc(END.h)+'</h3>'+ENDCTA+'</div>';
   caps=caps.replace(/<a /g,'<a tabindex="-1" '); /* a caption's links can be tabbed to while it is on screen (render) */
   function shot(id,file,extra,style){return '<div class="ls-shot"'+(id?' id="ls-'+id+'"':"")+(style?' style="'+style+'"':"")+'><img data-src="'+file+'" alt="" decoding="async">'+(extra||"")+'</div>'}
@@ -633,15 +650,18 @@ function buildStory(mount){
 
 /* ============================== boot ============================== */
 var current=null, mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+var mqSmall=window.matchMedia?window.matchMedia("(max-width: 759px), (max-height: 519px)"):null; /* phones, either way up */
 function rebuild(){if(current){current.stop();current=null}tries=0;wait()}
 function boot(){
   var mount=document.getElementById("ls-mount");
   if(!mount)return;
   if(current&&current.root.isConnected&&current.root.parentNode===mount)return;
   if(current){current.stop();current=null}
-  current=(mq&&mq.matches)?buildStill(mount):buildStory(mount);
+  var still=!!(mq&&mq.matches);
+  current=(still||(mqSmall&&mqSmall.matches))?buildStill(mount,!still):buildStory(mount);
 }
-if(mq){var onMq=function(){if(current)rebuild()};if(mq.addEventListener)mq.addEventListener("change",onMq);else if(mq.addListener)mq.addListener(onMq)}
+var onMq=function(){if(current)rebuild()};
+[mq,mqSmall].forEach(function(m){if(m){if(m.addEventListener)m.addEventListener("change",onMq);else if(m.addListener)m.addListener(onMq)}});
 var tries=0;function wait(){if(document.getElementById("ls-mount")){boot();return}if(tries++<80)setTimeout(wait,150)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wait);else wait();
 })();
