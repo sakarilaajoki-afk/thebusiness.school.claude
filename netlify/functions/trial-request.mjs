@@ -49,6 +49,8 @@ export const COURSES = [
   "WJEC A level Business",
   "CCEA GCSE Business Studies",
   "CCEA A level Business Studies",
+  "SQA National 5 Business Management",
+  "SQA Higher Business Management",
   "Cambridge IGCSE Business",
   "Cambridge International A level Business (9609)",
   "BTEC Tech Award in Enterprise",
