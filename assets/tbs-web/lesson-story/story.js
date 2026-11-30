@@ -35,7 +35,7 @@ var STEPS=[
    pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"],crop:[40,150,885,455],
    links:[["Teacher Demo",DEMO],["Lesson map and year plan",MAP,1]]},
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
-   pic:["live-lobby.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"],crop:[270,0,1060,720]},
+   pic:["live-lobby-white.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"],crop:[256,24,1088,735]},
   {n:"03 · Firms",h:"The game makes firms of three or four and gives everyone a role.",
    pic:["firm-left.jpg"],alt:["A firm of four students at two desks, each on their own laptop"],white:1},
   {n:"04 · Pick your place",h:"Each firm votes where to open. Everyone votes. Most votes wins.",
@@ -285,11 +285,11 @@ function storyHTML(){
       shot("sSetup","live-setup.jpg",
         P+'id="ls-uTopic" style="left:60px;top:342px;width:415px;height:82px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>'+
         P+'id="ls-uBtn" style="left:63px;top:800px;width:837px;height:81px;background:#0e8a7c;color:#fff;font:700 23px/81px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
-      shot("sLobby","live-lobby.jpg",
-        P+'id="ls-lCount" style="left:376px;top:183px;width:230px;height:26px;background:#fafafa;color:#6b7280;font:400 14px/26px var(--ls-f);padding-left:4px">0 students joined</div>'+
+      shot("sLobby","live-lobby-white.jpg",
+        P+'id="ls-lCount" style="left:436px;top:181px;width:200px;height:26px;background:#fff;color:#6c757d;font:400 13px/26px var(--ls-f);padding-left:4px">0 students joined</div>'+
         '<div id="ls-lChips"></div>'+
-        P+'id="ls-lFoot" style="left:290px;top:596px;width:1030px;height:150px;background:#fafafa"></div>'+
-        P+'id="ls-lPress" style="left:312px;top:617px;width:978px;height:71px;background:rgba(0,0,0,.18);opacity:0"></div>',"opacity:0")+
+        P+'id="ls-lFoot" style="left:300px;top:605px;width:1000px;height:147px;background:#fff"></div>'+
+        P+'id="ls-lPress" style="left:304px;top:641px;width:992px;height:74px;background:rgba(0,0,0,.18);opacity:0"></div>',"opacity:0")+
       '<div class="ls-cursor" id="ls-cur"><svg viewBox="0 0 22 28"><path d="M2 2 L2 23 L7.5 17.5 L11.5 26 L15 24.5 L11 16 L19 16 Z" fill="#0f172a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>'+
     '</div>'+
     /* Pick your place, on one student's laptop */
@@ -421,8 +421,8 @@ function buildStory(mount){
   var PING=[["L",0],["L",1],["L",2],["L",3],["T",0],["T",1],["T",2],["T",3],["R",0],["R",1],["R",2],["R",3]].map(function(a){var e=document.createElement("div");e.className="ls-ping";e.textContent="✓";$("pings").appendChild(e);return {g:a[0],i:a[1],el:e}});
   /* lobby chips: the real chip boxes, hidden until each student joins */
   /* one cover for each of the 24 names on the lobby screen (screen pixels: left, top, width) */
-  var CHIPS=[[296,223,178],[474,223,191],[665,223,164],[829,223,182],[1011,223,176],[293,283,179],[472,283,170],[642,283,197],[839,283,202],[1041,283,164],[293,343,191],[484,343,192],[676,343,177],[853,343,175],[1028,343,180],[295,403,173],[468,403,186],[654,403,174],[828,403,179],[1007,403,180],[293,463,184],[477,463,185],[662,463,181],[843,463,179]];
-  CHIPS.forEach(function(c){var d=document.createElement("div");d.className="ls-p";d.style.cssText="left:"+c[0]+"px;top:"+c[1]+"px;width:"+c[2]+"px;height:56px;background:#fafafa";$("lChips").appendChild(d);c.el=d});
+  var CHIPS=[[314,226.7,192.8],[508.8,226.7,192.8],[703.6,226.7,192.8],[898.4,226.7,192.8],[1093.2,226.7,192.8],[314,265.9,192.8],[508.8,265.9,192.8],[703.6,265.9,192.8],[898.4,265.9,192.8],[1093.2,265.9,192.8],[314,305.2,192.8],[508.8,305.2,192.8],[703.6,305.2,192.8],[898.4,305.2,192.8],[1093.2,305.2,192.8],[314,344.4,192.8],[508.8,344.4,192.8],[703.6,344.4,192.8],[898.4,344.4,192.8],[1093.2,344.4,192.8],[314,383.7,192.8],[508.8,383.7,192.8],[703.6,383.7,192.8],[898.4,383.7,192.8]];
+  CHIPS.forEach(function(c){var d=document.createElement("div");d.className="ls-p";d.style.cssText="left:"+c[0]+"px;top:"+c[1]+"px;width:"+c[2]+"px;height:41px;background:#f4f6f9";$("lChips").appendChild(d);c.el=d});
 
   /* ---------- where the story starts on this page ----------
      The story used to open with its own title and BOOM (p 0 to .045). The home page opening shows those, so
