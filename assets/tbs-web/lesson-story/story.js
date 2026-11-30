@@ -32,7 +32,7 @@ var TRIAL="/trial/", DEMO="https://play.thebusiness.school/demo/group-classroom/
    links: [label, address, 1 when it leads to a PDF]. */
 var STEPS=[
   {n:"01 · Start a lesson",h:"I'm a Teacher. Pick the class, the topic and the length.",
-   pic:["live-setup.jpg"],alt:["The game's set-up page: class, topic and lesson length"],crop:[40,150,885,455],
+   pic:["live-setup-white.jpg"],alt:["The game's set-up page: class, topic and lesson length"],crop:[195,152,700,362],
    links:[["Teacher Demo",DEMO],["Lesson map and year plan",MAP,1]]},
   {n:"02 · Students join",h:"They type the PIN from the board on their own laptop or tablet.",
    pic:["live-lobby-white.jpg"],alt:["The lobby on the board: the Game PIN and the students who have joined"],crop:[256,24,1088,735]},
@@ -282,9 +282,9 @@ function storyHTML(){
     /* the teacher's laptop: start page, set up, then the lobby on the board */
     '<div class="ls-scr" id="ls-sStart" aria-hidden="true">'+
       shot("sEntry","live-entry-white.jpg",P+'id="ls-eCard" style="left:229px;top:410px;width:373px;height:250px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
-      shot("sSetup","live-setup.jpg",
-        P+'id="ls-uTopic" style="left:60px;top:342px;width:415px;height:82px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>'+
-        P+'id="ls-uBtn" style="left:63px;top:800px;width:837px;height:81px;background:#0e8a7c;color:#fff;font:700 23px/81px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
+      shot("sSetup","live-setup-white.jpg",
+        P+'id="ls-uTopic" style="left:206px;top:299px;width:337px;height:72px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>'+
+        P+'id="ls-uBtn" style="left:210px;top:670px;width:670px;height:66px;background:#0e8a7c;color:#fff;font:700 17px/66px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
       shot("sLobby","live-lobby-white.jpg",
         P+'id="ls-lCount" style="left:436px;top:181px;width:200px;height:26px;background:#fff;color:#6c757d;font:400 13px/26px var(--ls-f);padding-left:4px">0 students joined</div>'+
         '<div id="ls-lChips"></div>'+
@@ -521,7 +521,7 @@ function buildStory(mount){
   var lastCap=-2;
 
   /* the cursor's path on the teacher's screen (1600 x 900 pixels) */
-  var CUR=[[.128,1250,820],[.138,415,512],[.146,415,512],[.153,268,385],[.16,268,385],[.168,480,842],[.18,480,842]];
+  var CUR=[[.128,1250,820],[.138,415,535],[.146,415,535],[.153,374,336],[.16,374,336],[.168,545,704],[.18,545,704]];
   function cursorAt(p){for(var i=0;i<CUR.length-1;i++){var a=CUR[i],b=CUR[i+1];if(p<=b[0]){var t=ease((p-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}return [CUR[CUR.length-1][1],CUR[CUR.length-1][2]]}
   var clicked={};
   function click(name,p,t0){var cur=$("cur");if(p>=t0&&p<t0+.004&&!clicked[name]){clicked[name]=1;cur.classList.remove("ls-click");void cur.offsetWidth;cur.classList.add("ls-click")}if(p<t0-.002)clicked[name]=0}
