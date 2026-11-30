@@ -139,7 +139,7 @@ function buildDeck(mount){
   root.className="ls-story ls-deck";
   h='<div class="ls-dtrack"><div class="ls-dstage">'+
     '<div class="ls-dlap" aria-hidden="true"><canvas class="ls-dfilm"></canvas>'+
-      '<div class="ls-dscreen"><img data-src="live-entry.jpg" alt="" decoding="async" width="1600" height="900"><div class="ls-dring"></div><div class="ls-dtap"></div></div></div>'+
+      '<div class="ls-dscreen"><img data-src="live-entry-white.jpg" alt="" decoding="async" width="1600" height="900"><div class="ls-dring"></div><div class="ls-dtap"></div></div></div>'+
     '<ol class="ls-dcards">';
   STEPS.forEach(function(s,i){
     var chips=i===FIRM?ROLES.map(function(r){return '<span class="ls-drole" style="'+r[2]+'">'+r[0]+' · <i>'+r[1]+'</i></span>'}).join(""):"";
@@ -281,7 +281,7 @@ function storyHTML(){
     card("cDeal","Ironside Machinery · Mia's screen","Deal","uk-g-deal.jpg","")+
     /* the teacher's laptop: start page, set up, then the lobby on the board */
     '<div class="ls-scr" id="ls-sStart" aria-hidden="true">'+
-      shot("sEntry","live-entry.jpg",P+'id="ls-eCard" style="left:229px;top:388px;width:373px;height:250px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
+      shot("sEntry","live-entry-white.jpg",P+'id="ls-eCard" style="left:229px;top:410px;width:373px;height:250px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>')+
       shot("sSetup","live-setup.jpg",
         P+'id="ls-uTopic" style="left:60px;top:342px;width:415px;height:82px;background:transparent;border:4px solid #0e8a7c;opacity:0"></div>'+
         P+'id="ls-uBtn" style="left:63px;top:800px;width:837px;height:81px;background:#0e8a7c;color:#fff;font:700 23px/81px var(--ls-f);text-align:center;opacity:0">Create session &amp; show PIN →</div>',"opacity:0")+
