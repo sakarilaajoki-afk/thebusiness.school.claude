@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "madeFrom": "bs-multiplayer b6e2bc09",
+  "madeFrom": "bs-multiplayer 95892a7e",
   "lessons": [
     {
       "courseId": "btec-l3-extended-certificate",
@@ -3445,6 +3445,26 @@
     {
       "courseId": "ccea-a-level",
       "course": "CCEA A level Business Studies",
+      "topicId": "investment-appraisal",
+      "topic": "Investment appraisal",
+      "lesson": 1,
+      "title": "Payback",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--investment-appraisal--lesson-1.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "investment-appraisal",
+      "topic": "Investment appraisal",
+      "lesson": 2,
+      "title": "Net present value",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--investment-appraisal--lesson-2.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
       "topicId": "external-environment",
       "topic": "Government policies",
       "lesson": 1,
@@ -3598,7 +3618,7 @@
       "topicId": "break-even",
       "topic": "Break-even",
       "lesson": 2,
-      "title": "Margin of safety",
+      "title": "Charts and changes",
       "draft": false,
       "file": "sqa-national-5-business-management-c810-75--break-even--lesson-2.pdf"
     },

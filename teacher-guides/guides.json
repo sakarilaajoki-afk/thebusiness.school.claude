@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "madeFrom": "bs-multiplayer ef77db50",
+  "madeFrom": "bs-multiplayer 95892a7e",
   "guides": [
     {
       "courseId": "btec-l3-extended-certificate",
@@ -1665,6 +1665,14 @@
       "topic": "Business strategy and planning",
       "draft": false,
       "file": "ccea-a-level-business-studies--business-strategy-and-planning.pdf"
+    },
+    {
+      "courseId": "ccea-a-level",
+      "course": "CCEA A level Business Studies",
+      "topicId": "investment-appraisal",
+      "topic": "Investment appraisal",
+      "draft": false,
+      "file": "ccea-a-level-business-studies--investment-appraisal.pdf"
     },
     {
       "courseId": "ccea-a-level",
