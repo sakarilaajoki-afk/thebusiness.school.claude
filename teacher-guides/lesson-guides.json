@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "madeFrom": "bs-multiplayer 95892a7e",
+  "madeFrom": "bs-multiplayer 7deb8d0c",
   "lessons": [
     {
       "courseId": "btec-l3-extended-certificate",
@@ -88,7 +88,7 @@
       "topicId": "promotion",
       "topic": "Promotion",
       "lesson": 2,
-      "title": "Measuring promotion",
+      "title": "Branding and social media",
       "draft": false,
       "file": "pearson-btec-level-3-national-extended-certificate-in-business-601-7159-5--promotion--lesson-2.pdf"
     },
@@ -188,7 +188,7 @@
       "topicId": "organisational-structure",
       "topic": "Organisational structure",
       "lesson": 2,
-      "title": "Delegation and control",
+      "title": "Functional areas",
       "draft": false,
       "file": "pearson-btec-level-3-national-extended-certificate-in-business-601-7159-5--organisational-structure--lesson-2.pdf"
     },
@@ -318,7 +318,7 @@
       "topicId": "promotion",
       "topic": "Promotion",
       "lesson": 2,
-      "title": "Measuring promotion",
+      "title": "Branding and social media",
       "draft": false,
       "file": "ocr-a-level-business-h436--promotion--lesson-2.pdf"
     },
@@ -778,7 +778,7 @@
       "topicId": "break-even",
       "topic": "Break-even",
       "lesson": 2,
-      "title": "Margin of safety",
+      "title": "Charts and changes",
       "draft": false,
       "file": "wjec-eduqas-gcse-9-1-in-business-c510qs--break-even--lesson-2.pdf"
     },
@@ -1048,7 +1048,7 @@
       "topicId": "revenue-costs-profit",
       "topic": "Revenue and costs",
       "lesson": 2,
-      "title": "Types of profit",
+      "title": "Gross and net profit",
       "draft": false,
       "file": "wjec-eduqas-gce-a-level-in-business-a510qs--revenue-and-costs--lesson-2.pdf"
     },
@@ -1308,7 +1308,7 @@
       "topicId": "stock",
       "topic": "Stock control",
       "lesson": 1,
-      "title": "Inventory control",
+      "title": "Stock control",
       "draft": false,
       "file": "wjec-eduqas-gce-a-level-in-business-a510qs--stock-control--lesson-1.pdf"
     },
@@ -1358,7 +1358,7 @@
       "topicId": "business-strategy",
       "topic": "Strategy",
       "lesson": 2,
-      "title": "Strategic positioning",
+      "title": "SWOT and five forces",
       "draft": false,
       "file": "wjec-eduqas-gce-a-level-in-business-a510qs--strategy--lesson-2.pdf"
     },
@@ -1428,7 +1428,7 @@
       "topicId": "stock",
       "topic": "Stock control",
       "lesson": 1,
-      "title": "Stock levels",
+      "title": "Logistics and stock",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--stock-control--lesson-1.pdf"
     },
@@ -1438,7 +1438,7 @@
       "topicId": "stock",
       "topic": "Stock control",
       "lesson": 2,
-      "title": "Just in time",
+      "title": "Procurement",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--stock-control--lesson-2.pdf"
     },
@@ -1478,7 +1478,7 @@
       "topicId": "break-even",
       "topic": "Break-even",
       "lesson": 2,
-      "title": "Margin of safety",
+      "title": "Using contribution",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--break-even--lesson-2.pdf"
     },
@@ -1498,7 +1498,7 @@
       "topicId": "growth-scale",
       "topic": "Business growth",
       "lesson": 2,
-      "title": "Economies of scale",
+      "title": "Growth and unit costs",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--business-growth--lesson-2.pdf"
     },
@@ -1518,7 +1518,7 @@
       "topicId": "external-environment",
       "topic": "Economic factors",
       "lesson": 2,
-      "title": "Law and trade",
+      "title": "Legal factors",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--economic-factors--lesson-2.pdf"
     },
@@ -1618,7 +1618,7 @@
       "topicId": "product-portfolio",
       "topic": "Marketing mix: product",
       "lesson": 1,
-      "title": "Product life cycle",
+      "title": "Product portfolio",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--marketing-mix-product--lesson-1.pdf"
     },
@@ -1628,7 +1628,7 @@
       "topicId": "product-portfolio",
       "topic": "Marketing mix: product",
       "lesson": 2,
-      "title": "Extending the range",
+      "title": "Brands and innovation",
       "draft": false,
       "file": "wjec-gcse-business-c00-4967-2--marketing-mix-product--lesson-2.pdf"
     },
@@ -1768,7 +1768,7 @@
       "topicId": "revenue-costs-profit",
       "topic": "Revenue and costs",
       "lesson": 2,
-      "title": "Types of profit",
+      "title": "Gross and net profit",
       "draft": false,
       "file": "wjec-gce-a-level-in-business-1510qs--revenue-and-costs--lesson-2.pdf"
     },
@@ -2028,7 +2028,7 @@
       "topicId": "stock",
       "topic": "Stock control",
       "lesson": 1,
-      "title": "Inventory control",
+      "title": "Stock control",
       "draft": false,
       "file": "wjec-gce-a-level-in-business-1510qs--stock-control--lesson-1.pdf"
     },
@@ -2078,7 +2078,7 @@
       "topicId": "business-strategy",
       "topic": "Strategy",
       "lesson": 2,
-      "title": "Strategic positioning",
+      "title": "SWOT and five forces",
       "draft": false,
       "file": "wjec-gce-a-level-in-business-1510qs--strategy--lesson-2.pdf"
     },
@@ -2288,7 +2288,7 @@
       "topicId": "promotion",
       "topic": "Promotion methods",
       "lesson": 1,
-      "title": "Promotional mix",
+      "title": "Promotion methods",
       "draft": false,
       "file": "cambridge-international-a-level-business-9609--promotion-methods--lesson-1.pdf"
     },
@@ -2468,7 +2468,7 @@
       "topicId": "business-strategy",
       "topic": "Business strategy",
       "lesson": 2,
-      "title": "Strategic positioning",
+      "title": "SWOT and five forces",
       "draft": false,
       "file": "cambridge-international-a-level-business-9609--business-strategy--lesson-2.pdf"
     },
@@ -2538,7 +2538,7 @@
       "topicId": "growth-scale",
       "topic": "Business growth",
       "lesson": 1,
-      "title": "Economies of scale",
+      "title": "Internal growth",
       "draft": false,
       "file": "cambridge-international-as-level-business-9609--business-growth--lesson-1.pdf"
     },
@@ -2548,7 +2548,7 @@
       "topicId": "growth-scale",
       "topic": "Business growth",
       "lesson": 2,
-      "title": "Methods of growth",
+      "title": "Mergers and takeovers",
       "draft": false,
       "file": "cambridge-international-as-level-business-9609--business-growth--lesson-2.pdf"
     },
@@ -2698,7 +2698,7 @@
       "topicId": "promotion",
       "topic": "Promotion methods",
       "lesson": 1,
-      "title": "Promotional mix",
+      "title": "Promotion methods",
       "draft": false,
       "file": "cambridge-international-as-level-business-9609--promotion-methods--lesson-1.pdf"
     },
@@ -2748,7 +2748,7 @@
       "topicId": "stock",
       "topic": "Inventory management",
       "lesson": 2,
-      "title": "Lean and JIT",
+      "title": "Just in time",
       "draft": false,
       "file": "cambridge-international-as-level-business-9609--inventory-management--lesson-2.pdf"
     },
@@ -2818,7 +2818,7 @@
       "topicId": "revenue-costs-profit",
       "topic": "Costs",
       "lesson": 2,
-      "title": "Types of profit",
+      "title": "Using cost information",
       "draft": false,
       "file": "cambridge-international-as-level-business-9609--costs--lesson-2.pdf"
     },
@@ -2918,7 +2918,7 @@
       "topicId": "promotion",
       "topic": "Marketing mix: promotion",
       "lesson": 2,
-      "title": "Promotion mix",
+      "title": "Choosing promotion",
       "draft": false,
       "file": "ccea-gcse-business-studies--marketing-mix-promotion--lesson-2.pdf"
     },
@@ -2928,7 +2928,7 @@
       "topicId": "stock",
       "topic": "Inventory control",
       "lesson": 1,
-      "title": "Stock levels",
+      "title": "Inventory methods",
       "draft": false,
       "file": "ccea-gcse-business-studies--inventory-control--lesson-1.pdf"
     },
@@ -3078,7 +3078,7 @@
       "topicId": "financial-ratios",
       "topic": "Ratios",
       "lesson": 1,
-      "title": "Profit margins",
+      "title": "Profit percentages",
       "draft": false,
       "file": "ccea-gcse-business-studies--ratios--lesson-1.pdf"
     },
@@ -3148,7 +3148,7 @@
       "topicId": "organisational-structure",
       "topic": "Organisational design",
       "lesson": 2,
-      "title": "Delegation and control",
+      "title": "Centralisation and span",
       "draft": false,
       "file": "ccea-a-level-business-studies--organisational-design--lesson-2.pdf"
     },
@@ -3158,7 +3158,7 @@
       "topicId": "recruitment-training",
       "topic": "Investing in people",
       "lesson": 1,
-      "title": "Workforce planning",
+      "title": "Recruitment and selection",
       "draft": false,
       "file": "ccea-a-level-business-studies--investing-in-people--lesson-1.pdf"
     },
@@ -3258,7 +3258,7 @@
       "topicId": "promotion",
       "topic": "Marketing mix: promotion",
       "lesson": 1,
-      "title": "Promotional mix",
+      "title": "Promotion methods",
       "draft": false,
       "file": "ccea-a-level-business-studies--marketing-mix-promotion--lesson-1.pdf"
     },
@@ -3358,7 +3358,7 @@
       "topicId": "revenue-costs-profit",
       "topic": "Financial statements",
       "lesson": 2,
-      "title": "Types of profit",
+      "title": "Gross and net profit",
       "draft": false,
       "file": "ccea-a-level-business-studies--financial-statements--lesson-2.pdf"
     },
@@ -3538,7 +3538,7 @@
       "topicId": "promotion",
       "topic": "Marketing mix: promotion",
       "lesson": 2,
-      "title": "Promotion mix",
+      "title": "Choosing promotion",
       "draft": false,
       "file": "sqa-national-5-business-management-c810-75--marketing-mix-promotion--lesson-2.pdf"
     },
@@ -3588,7 +3588,7 @@
       "topicId": "sources-of-finance",
       "topic": "Sources of finance",
       "lesson": 1,
-      "title": "Internal and external",
+      "title": "Finding the money",
       "draft": false,
       "file": "sqa-national-5-business-management-c810-75--sources-of-finance--lesson-1.pdf"
     },
@@ -3638,7 +3638,7 @@
       "topicId": "cash-flow",
       "topic": "Cash budgeting",
       "lesson": 2,
-      "title": "Cash-flow forecast",
+      "title": "Cash budget",
       "draft": false,
       "file": "sqa-national-5-business-management-c810-75--cash-budgeting--lesson-2.pdf"
     },
@@ -3738,7 +3738,7 @@
       "topicId": "promotion",
       "topic": "Marketing mix: promotion",
       "lesson": 1,
-      "title": "Promotional mix",
+      "title": "Promotion methods",
       "draft": false,
       "file": "sqa-higher-business-management-c810-76--marketing-mix-promotion--lesson-1.pdf"
     },
@@ -3768,7 +3768,7 @@
       "topicId": "stock",
       "topic": "Inventory management",
       "lesson": 2,
-      "title": "Lean and JIT",
+      "title": "Just-in-time",
       "draft": false,
       "file": "sqa-higher-business-management-c810-76--inventory-management--lesson-2.pdf"
     },
@@ -3898,7 +3898,7 @@
       "topicId": "revenue-costs-profit",
       "topic": "Financial statements",
       "lesson": 2,
-      "title": "Types of profit",
+      "title": "The income statement",
       "draft": false,
       "file": "sqa-higher-business-management-c810-76--financial-statements--lesson-2.pdf"
     },
@@ -4368,7 +4368,7 @@
       "topicId": "promotion",
       "topic": "Marketing mix: promotion",
       "lesson": 2,
-      "title": "Measuring promotion",
+      "title": "Branding and social media",
       "draft": false,
       "file": "aqa-a-level-business-7132--marketing-mix-promotion--lesson-2.pdf"
     },
@@ -4668,7 +4668,7 @@
       "topicId": "leadership",
       "topic": "Leadership and management",
       "lesson": 1,
-      "title": "Managers and leaders",
+      "title": "Leadership styles",
       "draft": false,
       "file": "aqa-a-level-business-7138--leadership-and-management--lesson-1.pdf"
     },
@@ -5458,7 +5458,7 @@
       "topicId": "promotion",
       "topic": "Branding and promotion",
       "lesson": 2,
-      "title": "Measuring promotion",
+      "title": "Branding and social media",
       "draft": false,
       "file": "pearson-edexcel-level-3-advanced-gce-in-business-9bs0--branding-and-promotion--lesson-2.pdf"
     },
@@ -5868,7 +5868,7 @@
       "topicId": "promotion",
       "topic": "Branding and promotion",
       "lesson": 2,
-      "title": "Measuring promotion",
+      "title": "Branding and social media",
       "draft": false,
       "file": "pearson-edexcel-international-advanced-level-in-business-xbs11-ybs11--branding-and-promotion--lesson-2.pdf"
     },
@@ -6298,7 +6298,7 @@
       "topicId": "break-even",
       "topic": "Break-even",
       "lesson": 2,
-      "title": "Margin of safety",
+      "title": "Charts and changes",
       "draft": false,
       "file": "pearson-edexcel-international-gcse-in-business-4bs1--break-even--lesson-2.pdf"
     },
@@ -6398,7 +6398,7 @@
       "topicId": "growth-scale",
       "topic": "Business growth",
       "lesson": 1,
-      "title": "Methods of growth",
+      "title": "Limits of growth",
       "draft": false,
       "file": "pearson-edexcel-international-gcse-in-business-4bs1--business-growth--lesson-1.pdf"
     },
@@ -6498,7 +6498,7 @@
       "topicId": "stock",
       "topic": "Working with suppliers",
       "lesson": 1,
-      "title": "Stock levels",
+      "title": "Lean production",
       "draft": false,
       "file": "pearson-edexcel-international-gcse-in-business-4bs1--working-with-suppliers--lesson-1.pdf"
     },
@@ -6778,7 +6778,7 @@
       "topicId": "product-portfolio",
       "topic": "Product portfolio",
       "lesson": 2,
-      "title": "Extending the range",
+      "title": "Maturity and decline",
       "draft": false,
       "file": "pearson-btec-level-1-level-2-tech-award-in-enterprise-603-7063-4--product-portfolio--lesson-2.pdf"
     },
@@ -6798,7 +6798,7 @@
       "topicId": "external-environment",
       "topic": "External environment",
       "lesson": 2,
-      "title": "Law and trade",
+      "title": "Government and trends",
       "draft": false,
       "file": "pearson-btec-level-1-level-2-tech-award-in-enterprise-603-7063-4--external-environment--lesson-2.pdf"
     },
@@ -6848,7 +6848,7 @@
       "topicId": "break-even",
       "topic": "Break-even",
       "lesson": 2,
-      "title": "Margin of safety",
+      "title": "Using break-even",
       "draft": false,
       "file": "ocr-gcse-9-1-in-business-j204--break-even--lesson-2.pdf"
     },
@@ -7068,7 +7068,7 @@
       "topicId": "product-portfolio",
       "topic": "Product portfolio",
       "lesson": 2,
-      "title": "Extending the range",
+      "title": "Maturity and decline",
       "draft": false,
       "file": "ocr-gcse-9-1-in-business-j204--product-portfolio--lesson-2.pdf"
     },
@@ -7178,7 +7178,7 @@
       "topicId": "promotion",
       "topic": "Promotion",
       "lesson": 2,
-      "title": "Promotion mix",
+      "title": "Choosing promotion",
       "draft": false,
       "file": "cambridge-igcse-business-0450-0264--promotion--lesson-2.pdf"
     },
@@ -7188,7 +7188,7 @@
       "topicId": "stock",
       "topic": "Stock",
       "lesson": 1,
-      "title": "Stock levels",
+      "title": "Lean production",
       "draft": false,
       "file": "cambridge-igcse-business-0450-0264--stock--lesson-1.pdf"
     },
