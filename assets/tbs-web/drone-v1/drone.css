@@ -1,0 +1,32 @@
+/* The drone story (owner 1.12.2026): the class film from the Meta ad, moved by scrolling. */
+.dr{position:relative;height:calc(var(--steps,9) * 78vh + 100vh)}
+.dr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.dr-in{width:100%;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:44px;align-items:center}
+.dr-kick{margin:0 0 14px;color:#0a6b73;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.dr-texts{position:relative;min-height:250px}
+.dr-t{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.dr-t.on{opacity:1;transform:none;pointer-events:auto}
+.dr-t h3{margin:0;color:#0e2038;font:700 clamp(30px,3.6vw,48px)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.dr-t p{margin:14px 0 0;color:#40506e;font-size:18px;line-height:1.5}
+.dr-t .dr-cta{display:inline-block;margin-top:22px;padding:14px 22px;border-radius:6px;background:#0a6b73;color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.dr-t .dr-cta:hover{background:#085a61}
+.dr-card{position:relative;aspect-ratio:1000/550;border-radius:14px;overflow:hidden;background:#dfe5ec url('/assets/tbs-web/drone-v1/f/d060.webp') center/cover;box-shadow:0 30px 70px -40px rgba(14,32,56,.55),0 2px 10px rgba(14,32,56,.08)}
+.dr-card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dr-ins{position:absolute;right:2.4%;top:4%;border-radius:10px;overflow:hidden;background:#fff center/contain no-repeat;box-shadow:0 18px 40px -16px rgba(14,32,56,.5);opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dr-ins.on{opacity:1;transform:none}
+.dr-full{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;background:#fff;overflow:hidden}
+.dr-full.on{opacity:1}
+.dr-full.pod{background:#0e2038 url('/assets/tbs-web/drone-v1/podium2.webp') center/cover}
+.dr-full img{display:block;width:100%;height:auto;will-change:transform}
+.dr-bar{position:absolute;left:0;bottom:0;height:3px;background:#0a6b73;width:0}
+@media(max-width:899px){
+  .dr{height:calc(var(--steps,9) * 70vh + 100vh)}
+  .dr-in{grid-template-columns:1fr;gap:22px;padding:0 16px;align-content:center}
+  .dr-texts{min-height:clamp(150px,24vh,210px)}
+  .dr-t h3{font-size:clamp(28px,8vw,40px)}
+  .dr-t p{font-size:16px;margin-top:10px}
+  .dr-t .dr-cta{margin-top:14px}
+  .dr-card{order:2;border-radius:10px}
+  .dr-ins{border-radius:7px}
+}
+@media(prefers-reduced-motion:reduce){.dr-t,.dr-ins,.dr-full{transition:none}}

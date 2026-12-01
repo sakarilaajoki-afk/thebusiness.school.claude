@@ -424,6 +424,33 @@
 </sc-if>
 
 <!-- HOW A LESSON WORKS (proposal, owner 26.11.2026): four steps, the teacher stays in charge -->
+<link rel="stylesheet" href="/assets/tbs-web/drone-v1/drone.css">
+<section class="dr" aria-label="One lesson, from above">
+  <div class="dr-stage">
+    <div class="dr-in">
+      <div>
+        <p class="dr-kick">One lesson, from above</p>
+        <div class="dr-texts">
+        <div class="dr-t on"><h3>Your class runs<br>rival firms in one lesson.</h3></div>
+        <div class="dr-t"><h3>They join<br>with one PIN.</h3><p>The game splits the class into firms.</p></div>
+        <div class="dr-t"><h3>Firms trade and<br>make decisions.</h3></div>
+        <div class="dr-t"><h3>They compete all lesson<br>and learn by doing.</h3></div>
+        <div class="dr-t"><h3>Between deals:<br>tasks on your topic.</h3><p>Pick your course in the game: it sets the level and the topics.</p></div>
+        <div class="dr-t"><h3>You see every<br>firm’s answers live.</h3></div>
+        <div class="dr-t"><h3>At the end, everyone<br>sees which firm won.</h3></div>
+        <div class="dr-t"><h3>Each student<br>gets a report.</h3><p>You get the class report.</p></div>
+        <div class="dr-t"><h3>Two free lessons.</h3><p>For your class, with your topic.</p><a class="dr-cta" href="/trial/">Request a trial</a></div>
+        </div>
+      </div>
+      <div class="dr-card">
+        <canvas aria-hidden="true"></canvas>
+        <div class="dr-full pod"></div>
+        <div class="dr-full rep"><img class="rp" data-src="/assets/tbs-web/drone-v1/pupilfull.webp" alt="A student's report"><img class="rc" data-src="/assets/tbs-web/drone-v1/classfull.webp" alt="The class report"></div>
+        <div class="dr-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section style="background:#f6f8fb;border-bottom:1px solid #e3e9f1">
   <div style="max-width:1160px;margin:0 auto;padding:56px 24px">
     <h2 style="text-align:center;font-size:clamp(28px,3.2vw,40px);color:#0e2038;margin:0 0 8px">You press Start. The game runs the lesson.</h2>
@@ -1141,5 +1168,6 @@ class Component extends DCLogic {
 </script>
 <script>(function(){function o(){if(location.hash==="#feedback"){var d=document.getElementById("feedback");if(d){d.open=true;d.scrollIntoView();}}}window.addEventListener("hashchange",o);window.addEventListener("load",o);})();</script>
 <script src="/assets/tbs-web/howto.js?v=20261122b"></script>
+<script src="/assets/tbs-web/drone-v1/drone.js"></script>
 </body>
 </html>
