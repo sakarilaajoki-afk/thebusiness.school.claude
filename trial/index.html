@@ -252,7 +252,7 @@
       });
       show(document.getElementById('trial-result'));
       /* Meta's Lead event, once, only for a new trial key and only with cookie consent. */
-      if (window.tbsConsent) window.tbsConsent.lead(out.key);
+      if (window.tbsConsent) window.tbsConsent.trial({ key: out.key, email: email, name: form.elements.name.value, school: form.elements.school.value, role: form.elements.role.value, course: form.elements.course.value });
     }
     function showNote(title, text) {
       document.getElementById('note-title').textContent = title;
