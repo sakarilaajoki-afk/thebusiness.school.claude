@@ -18,7 +18,7 @@
     { f: [16.8, 21.8], w: 1.2, ins: ['deal', 400, 202] },             // firms trade
     { f: [22.2, 26.2], w: 1 },                                        // they compete
     { f: [26.6, 29.6], w: 1.1, ins: ['task', 380, 357] },             // topic tasks
-    { f: [30.2, 34.6], w: 1.3 },                                      // the teacher sees it live
+    { f: [30.2, 34.6], w: 1.3, full: 'dash', at: .2 },                                      // the teacher sees it live
     { f: [34.8, 36.4], w: 1.2, full: 'q', at: .05 },                  // final questions on the topic
     { f: [36.6, 39.3], w: 1.1 },                                      // the winner on the board
     { f: [39.6, 42.4], w: 1.5, full: 'rep', at: .3 },                 // reports
@@ -97,6 +97,7 @@
     if (pod) pod.classList.toggle('on', s.full === 'pod' && u >= s.at);
     var repOn = s.full === 'rep' && u >= (s.at || 0); rep.classList.toggle('on', repOn);
     var qc = root.querySelector('.dr-full.q'), mc = root.querySelector('.dr-full.map');
+    var dc = root.querySelector('.dr-full.dash'); if (dc) dc.classList.toggle('on', s.full === 'dash' && u >= s.at);
     if (qc) qc.classList.toggle('on', s.full === 'q' && u >= s.at);
     if (mc) { var mOn = s.full === 'map' && u >= s.at; mc.classList.toggle('on', mOn); var mi = mc.querySelector('img');
       if (mOn && mi.naturalHeight) { var mh = mc.clientWidth / mi.naturalWidth * mi.naturalHeight; mi.style.transform = 'translateY(' + (-(mh - mc.clientHeight) * io(seg(u, .2, 1))) + 'px)'; } }

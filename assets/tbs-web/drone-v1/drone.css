@@ -69,6 +69,6 @@
 @media(max-width:899px){
   .dr-card{left:16px!important;right:16px!important;width:auto;top:54%!important;bottom:auto!important;transform:none;border-radius:10px}
   .dr-in{padding-top:64px}
-  .dr-site{left:16px;right:16px;bottom:12px}
+  .dr-site{display:none}
   .dr-site span{display:none}
 }
