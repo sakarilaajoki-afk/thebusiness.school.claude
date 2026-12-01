@@ -61,6 +61,7 @@
   </style>
   <link rel="stylesheet" href="/assets/tbs-web/buttons.css?v=20261101">
   <link rel="stylesheet" href="/assets/tbs-web/theme.css?v=20261101">
+<script src="/consent.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -158,6 +159,7 @@
         }
         function fill(out) {
           document.getElementById('key-value').textContent = out.key;
+          if (window.tbsConsent) window.tbsConsent.lead(out.key);
           title.textContent = 'Your trial licence is ready';
           lead.hidden = true;
           step.hidden = true;

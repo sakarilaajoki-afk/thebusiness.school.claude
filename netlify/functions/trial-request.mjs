@@ -27,7 +27,7 @@
 
    Nothing is logged but the outcome; never the key.
 */
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 
 const GAME = "https://play.thebusiness.school/api/trial-licence";
 const TIMEOUT_MS = 9000;
@@ -121,6 +121,51 @@ export function clientIp(headers = {}) {
   return /^[0-9a-fA-F:.]{3,64}$/.test(ip) ? ip : "";
 }
 
+/* utm_source, utm_medium, utm_campaign from the ad link (trial/index.html fills
+   them from consent.js). Sent on to the game with the request; the game keeps
+   only the fields it knows, so storing them in trial_requests is a game change. */
+export function utmOf(data) {
+  const out = {};
+  for (const name of ["utm_source", "utm_medium", "utm_campaign"]) { const v = clean(data[name], 100); if (v) out[name] = v; }
+  return out;
+}
+
+/* Meta Conversions API (owner 1.12.2026): the same Lead the browser sends, from
+   the server, so visitors with an ad blocker or Safari's limits are counted.
+   Off until META_CAPI_TOKEN is set in Netlify. Never the key: the event id is
+   the same hash of the key as consent.js makes, so Meta counts the Lead once;
+   the email goes only as a SHA-256 hash. A failure never touches the teacher's
+   answer. */
+export const META_PIXEL = "1699931568509672";
+export function leadEventId(key) { return createHash("sha256").update("tbs-lead:" + key).digest("hex"); }
+function cookie(headers, name) {
+  const m = String(headers.cookie || headers.Cookie || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
+  return m ? m[1].slice(0, 300) : "";
+}
+export function metaLead({ key, email, headers = {}, now = Date.now() }) {
+  const user_data = { em: [createHash("sha256").update(String(email).trim().toLowerCase()).digest("hex")] };
+  const ip = clientIp(headers), ua = clean(headers["user-agent"] || headers["User-Agent"], 400);
+  if (ip) user_data.client_ip_address = ip;
+  if (ua) user_data.client_user_agent = ua;
+  const fbp = cookie(headers, "_fbp"), fbc = cookie(headers, "_fbc");
+  if (fbp) user_data.fbp = fbp;
+  if (fbc) user_data.fbc = fbc;
+  return { data: [{ event_name: "Lead", event_time: Math.floor(now / 1000), event_id: leadEventId(key), action_source: "website",
+    event_source_url: "https://thebusiness.school/trial/", user_data, custom_data: { content_name: "trial_licence" } }] };
+}
+async function sendMetaLead(args) {
+  const token = process.env.META_CAPI_TOKEN;
+  if (!token) return;
+  try {
+    const response = await fetchFn(`https://graph.facebook.com/v21.0/${META_PIXEL}/events?access_token=${encodeURIComponent(token)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(metaLead(args)), signal: AbortSignal.timeout(2500),
+    });
+    console.log(`trial request: meta lead ${response.status}`);
+  } catch (error) {
+    console.log(`trial request: meta lead not sent: ${error && error.name}`);
+  }
+}
+
 let fetchFn = fetch;
 export function setFetch(fn) { fetchFn = fn || fetch; }
 
@@ -142,6 +187,7 @@ export const handler = async (event) => {
     instant: true,
     ip: clientIp(event.headers || {}),
     ...form,
+    ...utmOf(data),
   };
   let answer;
   try {
@@ -163,6 +209,7 @@ export const handler = async (event) => {
   const outcome = String((answer && answer.outcome) || "");
   console.log(`trial request: ${outcome || "unknown"}`);
   if (outcome === "new" && /^TBS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(answer.key || "") && /^\d{4}-\d{2}-\d{2}$/.test(answer.expires_at || "")) {
+    await sendMetaLead({ key: answer.key, email: form.email, headers: event.headers || {} });
     return respond(200, { ok: true, outcome, key: answer.key, lessons: Number(answer.lessons) || 2, expires: answer.expires_at, emailed: !!answer.emailed });
   }
   if (outcome === "existing" || outcome === "email_only") return respond(200, { ok: true, outcome, emailed: !!answer.emailed });
