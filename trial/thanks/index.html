@@ -159,7 +159,7 @@
         }
         function fill(out) {
           document.getElementById('key-value').textContent = out.key;
-          if (window.tbsConsent) window.tbsConsent.lead(out.key);
+          if (window.tbsConsent) window.tbsConsent.trial({ key: out.key, email: held.email });
           title.textContent = 'Your trial licence is ready';
           lead.hidden = true;
           step.hidden = true;
