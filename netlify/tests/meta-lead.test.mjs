@@ -34,7 +34,7 @@ test("with the token: one Lead, the key never in it, the email only as a hash", 
   const calls = mock(NEW);
   const res = await send();
   assert.equal(JSON.parse(res.body).key, KEY, "the teacher still gets the key");
-  const meta = calls.filter((c) => c.url.startsWith("https://graph.facebook.com/v21.0/1699931568509672/events"));
+  const meta = calls.filter((c) => c.url.startsWith("https://graph.facebook.com/v21.0/1142662585246416/events"));
   assert.equal(meta.length, 1);
   const raw = JSON.stringify(meta[0].body);
   assert.ok(!raw.includes(KEY) && !raw.includes("Kate") && !raw.includes("Cirencester"));
@@ -81,7 +81,7 @@ test("utm_ fields go on to the game, cleaned", async () => {
 
 test("consent.js: the pixel only after Accept, the same event id, on every page but /get/", () => {
   const js = readFileSync(new URL("../../consent.js", import.meta.url), "utf8");
-  assert.ok(js.includes("'1699931568509672'") && js.includes("'tbs-lead:' + key"));
+  assert.ok(js.includes("'1142662585246416'") && js.includes("'tbs-lead:' + key"));
   assert.match(js, /if \(choice === 'yes'\) pixel\(\);/);
   assert.ok(js.includes(">Accept<") && js.includes(">Decline<"));
   const root = new URL("../../", import.meta.url).pathname, missing = [];
