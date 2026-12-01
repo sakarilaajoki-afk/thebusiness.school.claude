@@ -51,6 +51,7 @@
   </style>
 <link rel="stylesheet" href="/assets/tbs-web/buttons.css?v=20261101">
 <link rel="stylesheet" href="/assets/tbs-web/theme.css?v=20261101">
+<script src="/consent.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -125,6 +126,9 @@
           <input type="hidden" name="source" value="trial-page">
           <input type="hidden" name="claim" id="claim" value="">
           <input type="hidden" name="handled" id="handled" value="">
+          <input type="hidden" name="utm_source" id="utm-source" value="">
+          <input type="hidden" name="utm_medium" id="utm-medium" value="">
+          <input type="hidden" name="utm_campaign" id="utm-campaign" value="">
           <p class="honeypot"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <h2 id="application-title">Request a trial or a licence</h2>
@@ -206,6 +210,11 @@
     } catch (_) {}
     form.querySelectorAll('input[name="request_type"]').forEach(function (input) { input.addEventListener('change', applyWant); });
     applyWant();
+    /* Which ad the visitor came from, if any (consent.js keeps the landing URL's utm_ for this visit). */
+    try {
+      const utm = (window.tbsConsent && window.tbsConsent.utm()) || {};
+      ['source', 'medium', 'campaign'].forEach(function (n) { if (utm['utm_' + n]) document.getElementById('utm-' + n).value = utm['utm_' + n]; });
+    } catch (_) {}
 
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function longDate(iso) { const p = String(iso).split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
@@ -228,6 +237,8 @@
         }, function () {});
       });
       show(document.getElementById('trial-result'));
+      /* Meta's Lead event, once, only for a new trial key and only with cookie consent. */
+      if (window.tbsConsent) window.tbsConsent.lead(out.key);
     }
     function showNote(title, text) {
       document.getElementById('note-title').textContent = title;

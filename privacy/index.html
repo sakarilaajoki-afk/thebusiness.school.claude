@@ -73,6 +73,7 @@ main li{margin-bottom:7px}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/consent.js"></script>
 </head>
 <body>
 <header class="hd">
@@ -137,17 +138,23 @@ main li{margin-bottom:7px}
 
     <h2>What we do not do</h2>
     <ul>
-      <li>No advertising trackers and no selling of personal data, to anyone, ever.</li>
+      <li>No selling of personal data, to anyone, ever.</li>
+      <li>No advertising cookies unless you accept them (see Cookies below).</li>
       <li>Students never sign up on this website. They join a session at play.thebusiness.school with a PIN and a first name or nickname.</li>
       <li>No marketing emails unless you explicitly asked for them.</li>
     </ul>
 
+    <h2 id="cookies">Cookies and the Meta pixel</h2>
+    <p>We advertise on Facebook and Instagram. If you press Accept on the cookie notice, this website loads the Meta pixel, which sets marketing cookies and tells Meta (Meta Platforms Ireland Ltd) which pages you visit here, so we can see which of our ads bring teachers to the site. If you press Decline, or make no choice, the pixel does not load and nothing is sent to Meta from your browser.</p>
+    <p>When a trial licence is made, our server tells Meta that a trial request came from the website. It sends your email address only as a one-way hash, plus your IP address and browser type, so Meta can match it to an ad you saw. It never sends your licence key, your name or your school. If you would rather we did not, email support@thebusiness.school.</p>
+    <p>If you arrive from an ad link, the trial form also keeps which ad campaign it was (the utm_ part of the link) with your request.</p>
+    <p><button type="button" onclick="window.tbsConsent &amp;&amp; window.tbsConsent.reset()" style="padding:10px 16px;border-radius:10px;border:1px solid #0e2038;background:#fff;color:#0e2038;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Change your cookie choice</button></p>
     <h2>Your rights</h2>
     <p>You can ask us at any time to show, correct or delete the personal data we hold about you. Email <a href="mailto:support@thebusiness.school">support@thebusiness.school</a> and we will act on it. If you are unhappy with how we handle your data you can complain to the UK Information Commissioner's Office (we are registered under ICO ZC133810) or to the Finnish Data Protection Ombudsman.</p>
 
     <h2>Where data lives</h2>
     <p>The website is hosted by Netlify. Form submissions are stored in Netlify's systems. Purchase records are held by the checkout provider. Trial request, enquiry and resource feedback form data is kept for up to 24 months. The class report and student reports are deleted after 30 days, and the teacher can delete them sooner. A live session's working data is removed when the session expires.</p>
-    <p class="meta">TBS Education Ltd Oy, company number 3614159-3, ICO registration ZC133810. Contact: support@thebusiness.school. Last updated October 2026.</p>
+    <p class="meta">TBS Education Ltd Oy, company number 3614159-3, ICO registration ZC133810. Contact: support@thebusiness.school. Last updated December 2026.</p>
 
   </div>
 </main>
