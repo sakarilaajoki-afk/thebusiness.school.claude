@@ -25,7 +25,17 @@
     .lesson-lines{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:660px}
     .lesson-lines li{display:flex;align-items:center;gap:14px;font:600 clamp(22px,2.3vw,28px)/1.2 Fraunces,Georgia,serif;color:#fff}
     .lesson-lines svg{flex:0 0 auto;width:26px;height:26px;color:var(--mint)}
-    .again{margin-top:24px}
+    /* Top block before the Meta ads (owner 1.12.2026): what it is, when to use it, then the form */
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+    .hero h1{margin:10px 0 12px}
+    .uses{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px}
+    .uses li{padding:14px 16px;border:1px solid rgba(229,238,244,.22);border-top:2px solid var(--mint);background:rgba(10,20,38,.35)}
+    .uses b{display:block;color:#fff;font:600 18px/1.25 Inter,system-ui,sans-serif}
+    .uses span{display:block;margin-top:4px;color:#c8d9e7;font-size:15px;line-height:1.4}
+    .after-trial{margin-top:16px;font-size:15px;color:#c8d9e7}
+    .hero-cta{display:inline-block;width:auto;margin-top:18px;padding:15px 28px;font-size:17px;text-align:center;text-decoration:none}
+    .hero-grid.top{grid-template-columns:minmax(0,1fr) minmax(320px,440px);align-items:start;gap:48px}.uses{grid-template-columns:1fr;max-width:560px}.side .testimonial{margin-top:18px}.side .testimonial blockquote{font-size:19px}
+    @media(max-width:760px){.hero-grid.top{grid-template-columns:1fr;gap:24px}.uses{grid-template-columns:1fr;gap:8px}.uses li{padding:10px 14px}.hero h1{font-size:clamp(30px,8.4vw,40px);line-height:1.08}.hero .wrap{padding-top:26px;padding-bottom:30px}.hero-cta{display:block}}
     .want-option b{display:block}
     .want-option span{display:block}
     /* The short trial form (owner 19.11.2026): the key on this page at once. */
@@ -87,26 +97,19 @@
 
   <main class="map-page">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
+      <div class="wrap hero-grid top">
         <div>
-          <p class="eyebrow">Free trial · live classroom simulation</p>
-          <h1 id="hero-title">Try it free with your class: two lessons.</h1>
-          <p class="hero-copy">The free trial is the live group simulation. Pupils run rival firms in one lesson. They join with a PIN. Nothing to install.</p>
-          <ul class="lesson-lines" aria-label="What the lesson includes">
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Topic tasks for your exam topic</li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A teacher dashboard, live</li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2 to 40 students</li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>35 to 75 minutes</li>
-          </ul>
-          <p class="hero-copy again">With a school licence, use it again and again: lesson by lesson as you teach a topic, as a revision lesson, or whenever students learn best by doing.</p>
-          <a class="more-link" href="/topic-tasks/">See how it works <span aria-hidden="true">→</span></a>
-          <figure class="testimonial">
-            <blockquote>“The pupils really enjoyed this today.”</blockquote>
-            <figcaption>Lyn Pryde · Gulf English School, Kuwait</figcaption>
-          </figure>
-          <a class="more-link" href="/#feedback">Read all teacher feedback <span aria-hidden="true">→</span></a>
-          <p class="hero-copy" style="margin-top:22px;font-size:15px;opacity:.85">Listed on Pearson&rsquo;s Business delivery support pages: <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/gcse-business-delivery-support.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">GCSE</a>, <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/gce-business-delivery-support.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">A level</a>, <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/international-gcse-business-delivery-support-page.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">International GCSE</a> and <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/ial-business-delivery-support-page.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">International A level</a>.</p>
+        <p class="eyebrow">Free trial · live classroom simulation</p>
+        <h1 id="hero-title">Try it with your class: two lessons, no cost.</h1>
+        <p class="hero-copy">Pupils run rival firms for one lesson and solve tasks on the topic you are teaching. They join with a PIN, nothing to install.</p>
+        <ul class="uses" aria-label="When teachers use it">
+          <li><b>Start a new topic</b><span>Pupils meet the idea by using it.</span></li>
+          <li><b>Revision before mocks and exams</b><span>The whole topic in one lesson.</span></li>
+          <li><b>Every week through a unit</b><span>Each lesson has its own tasks.</span></li>
+        </ul>
+        <p class="hero-copy after-trial">After the trial, a school licence covers every Business teacher, unlimited lessons, for a full year.</p>
         </div>
+        <div class="side">
         <figure class="film">
           <video controls playsinline preload="none" poster="/assets/tbs-web/motor-film-v29-poster.jpg?v=20261113b" aria-label="Short film of the live Motor Trade classroom simulation">
             <source src="/assets/tbs-web/motor-film-v38-720p.mp4?v=20261130" type="video/mp4" media="(max-width: 900px)">
@@ -115,6 +118,18 @@
           </video>
           <figcaption>A short look at the live classroom simulation</figcaption>
         </figure>
+          <figure class="testimonial">
+            <blockquote>“The pupils really enjoyed this today.”</blockquote>
+            <figcaption>Lyn Pryde · Gulf English School, Kuwait</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>“As a Business teacher, I cannot recommend this enough…”</blockquote>
+            <figcaption>Gabriela Oana Ursache · Bucharest Beirut International School</figcaption>
+          </figure>
+          <a class="more-link" href="/#feedback">Read all teacher feedback <span aria-hidden="true">→</span></a>
+          <a class="more-link" href="/topic-tasks/" style="margin-left:18px">See how it works <span aria-hidden="true">→</span></a>
+          <p class="hero-copy" style="margin-top:22px;font-size:15px;opacity:.85">Listed on Pearson&rsquo;s Business delivery support pages: <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/gcse-business-delivery-support.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">GCSE</a>, <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/gce-business-delivery-support.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">A level</a>, <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/international-gcse-business-delivery-support-page.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">International GCSE</a> and <a href="https://qualifications.pearson.com/en/news-policy/subject-updates/business/ial-business-delivery-support-page.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">International A level</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -173,7 +188,6 @@
         <div class="result" id="trial-note" tabindex="-1" hidden>
           <h2 id="note-title"></h2>
           <p class="note" id="note-text"></p>
-          <p class="quote">Want it for your whole school? Ask us for a quote: <a href="mailto:support@thebusiness.school">support@thebusiness.school</a></p>
         </div>
 
         <div class="followup" id="followup"><h2>What happens next?</h2><p>Your licence key appears here as soon as you send the form. It comes by email too, from <a href="mailto:support@thebusiness.school">support@thebusiness.school</a>. You can also join our <a href="https://www.facebook.com/groups/1244817211171667/" target="_blank" rel="noopener noreferrer">Facebook group for Business teachers</a>.</p></div>
@@ -238,7 +252,7 @@
       });
       show(document.getElementById('trial-result'));
       /* Meta's Lead event, once, only for a new trial key and only with cookie consent. */
-      if (window.tbsConsent) window.tbsConsent.lead(out.key);
+      if (window.tbsConsent) window.tbsConsent.trial({ key: out.key, email: email, name: form.elements.name.value, school: form.elements.school.value, role: form.elements.role.value, course: form.elements.course.value });
     }
     function showNote(title, text) {
       document.getElementById('note-title').textContent = title;

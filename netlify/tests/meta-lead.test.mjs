@@ -82,7 +82,7 @@ test("utm_ fields go on to the game, cleaned", async () => {
 test("consent.js: the pixel only after Accept, the same event id, on every page but /get/", () => {
   const js = readFileSync(new URL("../../consent.js", import.meta.url), "utf8");
   assert.ok(js.includes("'1142662585246416'") && js.includes("'tbs-lead:' + key"));
-  assert.match(js, /if \(choice === 'yes'\) pixel\(\);/);
+  assert.match(js, /if \(choice === 'yes'\) load\(\);/); assert.ok(js.includes("posthog.init(PH_KEY") && js.indexOf('posthog.init') > js.indexOf('function load()'), 'PostHog only inside load(), after Accept');
   assert.ok(js.includes(">Accept<") && js.includes(">Decline<"));
   const root = new URL("../../", import.meta.url).pathname, missing = [];
   (function walk(dir) {
@@ -98,5 +98,5 @@ test("consent.js: the pixel only after Accept, the same event id, on every page 
     for (const f of readdirSync(root + "get/" + dir)) if (f.endsWith(".html")) assert.ok(!readFileSync(root + "get/" + dir + "/" + f, "utf8").includes("consent.js"), "private link " + dir);
   }
   const trial = readFileSync(new URL("../../trial/index.html", import.meta.url), "utf8");
-  assert.ok(trial.includes("window.tbsConsent.lead(out.key)") && trial.includes('name="utm_campaign"'));
+  assert.ok(trial.includes("window.tbsConsent.trial({ key: out.key, email: email") && trial.includes('name="utm_campaign"'));
 });
