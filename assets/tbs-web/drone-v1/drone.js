@@ -17,11 +17,13 @@
     { f: [12.8, 16.4], w: 1 },                                        // the class splits into firms
     { f: [16.8, 21.8], w: 1.2, ins: ['deal', 400, 202] },             // firms trade
     { f: [22.2, 26.2], w: 1 },                                        // they compete
-    { f: [26.6, 29.6], w: 1.1, ins: ['task', 380, 357] },             // tasks on your topic
+    { f: [26.6, 29.6], w: 1.1, ins: ['task', 380, 357] },             // topic tasks
     { f: [30.2, 34.6], w: 1.3 },                                      // the teacher sees it live
-    { f: [35.2, 39.3], w: 1.2 },                                      // the winner on the board
+    { f: [34.8, 36.4], w: 1.2, full: 'q', at: .05 },                  // final questions on the topic
+    { f: [36.6, 39.3], w: 1.1 },                                      // the winner on the board
     { f: [39.6, 42.4], w: 1.5, full: 'rep', at: .3 },                 // reports
-    { f: [42.6, 47], w: 1 }                                           // two free lessons
+    { f: [42.6, 44.8], w: 1.4, full: 'map', at: .05 },                // lesson by lesson: the lesson map
+    { f: [44.8, 47], w: 1 }                                           // two free lessons
   ];
   var texts = root.querySelectorAll('.dr-t'), card = root.querySelector('.dr-card'), cv = card.querySelector('canvas'), cx = cv.getContext('2d');
   var bar = root.querySelector('.dr-bar'), pod = root.querySelector('.dr-full.pod'), rep = root.querySelector('.dr-full.rep');
@@ -57,7 +59,7 @@
       }
     }
     pump();
-    [repP, repC].forEach(function (im) { if (!im.src) im.src = im.getAttribute('data-src'); });
+    root.querySelectorAll('img[data-src]').forEach(function (im) { if (!im.src) im.src = im.getAttribute('data-src'); });
   }
   function near(i) { for (var d = 0; d < N; d++) { if (FR[i - d]) return i - d; if (FR[i + d]) return i + d; } return -1; }
 
@@ -94,6 +96,10 @@
     }
     if (pod) pod.classList.toggle('on', s.full === 'pod' && u >= s.at);
     var repOn = s.full === 'rep' && u >= (s.at || 0); rep.classList.toggle('on', repOn);
+    var qc = root.querySelector('.dr-full.q'), mc = root.querySelector('.dr-full.map');
+    if (qc) qc.classList.toggle('on', s.full === 'q' && u >= s.at);
+    if (mc) { var mOn = s.full === 'map' && u >= s.at; mc.classList.toggle('on', mOn); var mi = mc.querySelector('img');
+      if (mOn && mi.naturalHeight) { var mh = mc.clientWidth / mi.naturalWidth * mi.naturalHeight; mi.style.transform = 'translateY(' + (-(mh - mc.clientHeight) * io(seg(u, .2, 1))) + 'px)'; } }
     if (repOn) {
       /* the pupil's report scrolls past, then the class report */
       var cw = card.clientWidth, ch = card.clientHeight, w = seg(u, s.at || 0, 1);
