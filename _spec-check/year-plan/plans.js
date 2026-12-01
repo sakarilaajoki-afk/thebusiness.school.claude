@@ -242,16 +242,6 @@ r24 | 1`,
 6 | ${range(1, 3, 6)}`,
   },
   {
-    id: 'cambridge-igcse-0450', order: 'Order: Cambridge syllabus order',
-    areas: `
-1 | ${range(1, 5, 1)}
-2 | ${range(1, 4, 2)}
-3 | ${range(1, 4, 3)}
-4 | ${range(1, 4, 4)}
-5 | ${range(1, 5, 5)}
-6 | ${range(1, 3, 6)}`,
-  },
-  {
     id: 'ib-business-hl', order: 'Order: IB guide order',
     areas: `
 Unit 1 | ${range(1, 6, 1)}
@@ -268,5 +258,30 @@ Unit 2 | ${range(1, 5, 2)}
 Unit 3 | ${range(1, 8, 3)}
 Unit 4 | ${range(1, 5, 4)}
 Unit 5 | ${range(1, 5, 5)}`,
+  },
+  /* 1.12.2026, the courses added to the Class menu: specification order, each row of the map 1 */
+  { id: 'eduqas-gcse-c510qs', order: 'Order: Eduqas specification order' },
+  { id: 'wjec-gcse-wales', order: 'Order: WJEC specification order' },
+  { id: 'ccea-gcse', order: 'Order: CCEA specification order' },
+  { id: 'sqa-national-5', order: 'Order: SQA course specification order' },
+  { id: 'eduqas-a-level-a510qs', order: 'Order: Eduqas specification order' },
+  { id: 'wjec-a-level-wales', order: 'Order: WJEC specification order' },
+  { id: 'ccea-a-level', order: 'Order: CCEA specification order' },
+  { id: 'sqa-higher', order: 'Order: SQA course specification order' },
+  { id: 'cambridge-as-9609', order: 'Order: Cambridge syllabus order' },
+  {
+    id: 'cambridge-a-level-9609', order: 'Order: Cambridge syllabus order, AS topics in Year 1',
+    areas: `
+1 | 1
+2 | 1
+3 | 1
+4 | 1
+5 | 1
+# Year 2
+6 | 1
+7 | 1
+8 | 1
+9 | 1
+10 | 1`,
   },
 ];

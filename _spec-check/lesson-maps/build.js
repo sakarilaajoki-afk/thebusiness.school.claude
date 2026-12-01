@@ -21,6 +21,9 @@ const MIN_SCALE = Number(arg('--min-scale', '0.85'));
 if (!fs.existsSync(path.join(GAME, 'lib/motor-topic-cards.js'))) { console.error('--game <checkout of the game> is required'); process.exit(2); }
 const Cards = require(path.join(GAME, 'lib/motor-topic-cards.js'));
 const MAPS = require('./maps.js');
+const stamp = require('./stamp.js');
+const BUILT = path.join(__dirname, 'built.json');
+const built = fs.existsSync(BUILT) ? JSON.parse(fs.readFileSync(BUILT, 'utf8')) : {};
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 
@@ -40,7 +43,7 @@ function parse(map) {
       if (!m) throw new Error(`${map.id}: bad entry "${e}"`);
       const [, ecode, topic, nums] = m;
       if (!topics.has(topic)) throw new Error(`${map.id}: ${topic} is not a topic of ${board.id}`);
-      const all = Cards.lessonChoices(topic, board.level);
+      const all = Cards.lessonChoices(topic, board.level, board.id);
       const pick = nums ? nums.split('+').map(Number) : all.map((l) => l.lesson);
       const lessons = pick.map((n) => {
         const l = all.find((x) => x.lesson === n);
@@ -53,15 +56,18 @@ function parse(map) {
     rows.push({ code, title, entries });
   }
   /* every topic and lesson the board offers is on its map, once */
-  for (const [t] of topics) for (const l of Cards.lessonChoices(t, board.level)) {
+  for (const [t] of topics) for (const l of Cards.lessonChoices(t, board.level, board.id)) {
     if (!used.has(`${t}:${l.lesson}`)) throw new Error(`${map.id}: ${t} lesson ${l.lesson} is not on the map`);
   }
   return { board, rows, topics: topics.size, lessons: used.size, none: rows.filter((r) => r.entries && !r.entries.length).length };
 }
 
 function html(map, data, scale, stacked) {
+  /* a course without section numbers has no code column: the header and group rows span two columns */
+  const nocode = !data.rows.some((r) => r.code);
+  const span = nocode ? 2 : 3;
   const body = data.rows.map((r) => {
-    if (r.group) return `<tr class="grp"><th colspan="3">${esc(r.group)}</th></tr>`;
+    if (r.group) return `<tr class="grp"><th colspan="${span}">${esc(r.group)}</th></tr>`;
     const right = r.entries.length ? r.entries.map((e) => `<div class="tp"><div class="tn"><span class="ar"></span>${e.code ? `<span class="ec">${esc(e.code)}</span>` : ''}<span class="tl"><b>${esc(e.name)}</b>${e.lessons.map((l) => `<span class="l"><span class="n">${l.lesson}</span>${esc(l.title)}</span>`).join('')}</span></div></div>`).join('')
       : '<span class="none">No game lesson</span>';
     return `<tr class="${r.entries.length ? '' : 'off'}"><td class="c">${esc(r.code)}</td><td class="t">${esc(r.title)}</td><td class="g">${right}</td></tr>`;
@@ -84,6 +90,7 @@ tr.grp th{background:#16233f;color:#fff;font-size:14.5px;font-weight:700;text-al
 td{border-bottom:1px solid #d6dce6;vertical-align:middle;padding:4px 0;font-size:13.5px}
 td.c{width:52px;padding-left:12px;color:#5d6b82;font-weight:700;font-size:13px;white-space:nowrap}
 body.nocode td.c{display:none}
+body.nocode thead th:first-child{padding-left:12px}
 body.nocode td.t{width:300px;padding-left:12px}
 td.t{width:205px;padding-right:12px;font-weight:600;line-height:1.25}
 td.g{padding-left:14px;border-left:0;position:relative}
@@ -105,11 +112,11 @@ body.stacked .tl .l{display:inline-block;margin-top:1px}
 .n{display:inline-block;min-width:14px;height:14px;border-radius:7px;background:#e3f1f1;color:#0a6b73;font-weight:700;font-size:10px;line-height:14px;text-align:center;margin-right:4px;transform:translateY(-1px)}
 .none{display:inline-block;background:#eef1f5;border:1px dashed #9aa5b8;color:#4a5568;font-weight:600;font-size:12.5px;padding:2px 9px;border-radius:4px}
 .foot{position:absolute;left:44px;right:44px;bottom:30px;display:flex;justify-content:space-between;font-size:12.5px;color:#40506e;font-weight:600}
-</style></head><body class="${data.rows.some((r) => r.code) ? '' : 'nocode'} ${stacked ? 'stacked' : ''}"><div class="page"><div class="in">
+</style></head><body class="${nocode ? 'nocode' : ''} ${stacked ? 'stacked' : ''}"><div class="page"><div class="in">
 <div class="kick">UK Motor Trade</div>
 <h1>Lesson map: ${esc(map.title)}</h1>
 <p class="sub"><span class="ar"></span>A game topic. Play it whole, or one numbered lesson.<br><span class="none">No game lesson</span> The game does not teach this part.</p>
-<table><thead><tr><th colspan="2">${esc(map.head)}</th><th style="padding-left:14px">Game lessons</th></tr></thead><tbody>${body}</tbody></table>
+<table><thead><tr><th${nocode ? '' : ' colspan="2"'}>${esc(map.head)}</th><th style="padding-left:14px">Game lessons</th></tr></thead><tbody>${body}</tbody></table>
 </div><div class="foot"><span>${esc(map.foot)}</span><span>play.thebusiness.school</span></div></div></body></html>`;
 }
 
@@ -137,8 +144,11 @@ body.stacked .tl .l{display:inline-block;margin-top:1px}
     const base = path.join(OUT, `lessonmap-${map.id}`);
     await page.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, pageRanges: '1' });
     await page.screenshot({ path: `${base}.jpg`, type: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: 794, height: 1123 } });
+    built[map.id] = stamp(Cards, map);
     report.push(`${map.id}: ${data.topics} topics, ${data.lessons} lessons, ${data.none} areas with no game lesson, scale ${scale}${stacked ? ', lessons under each topic' : ', lessons beside each topic'}`);
   }
   await browser.close();
+  for (const k of Object.keys(built)) if (!MAPS.some((m) => m.id === k)) delete built[k];
+  fs.writeFileSync(BUILT, JSON.stringify(built, null, 1) + '\n');
   console.log(report.join('\n'));
 })().catch((e) => { console.error(e.message || e); process.exit(1); });

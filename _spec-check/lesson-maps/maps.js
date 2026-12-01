@@ -244,24 +244,13 @@ F | Complete statements of comprehensive income and financial position and evalu
 7 | Strategy, risk and managing change | 7.2 business-strategy, 7.4 investment-appraisal, 7.7 stakeholders-ethics:2`,
   },
   {
-    id: 'cambridge-igcse-0264', board: 'cambridge-igcse-0264', title: 'Cambridge IGCSE Business 0264',
-    head: 'Syllabus topic', foot: 'Topic numbers follow the Cambridge syllabus.',
+    id: 'cambridge-igcse-0264', board: 'cambridge-igcse-0264', title: 'Cambridge IGCSE Business 0450 / 0264',
+    head: 'Syllabus topic', foot: 'Topic numbers follow the Cambridge 0264 syllabus (exams from 2027).',
     rows: `
 1 | Understanding business activity | 1.3 growth-scale:1, 1.5 stakeholders-ethics
 2 | People in business | 2.1 recruitment-training, 2.2 leadership, 2.2 organisational-structure, 2.4 motivation
 3 | Marketing | 3.1 market-share, 3.3 pricing, 3.3 promotion, 3.3 product-portfolio
 4 | Operations management | 4.1 stock, 4.1 production-capacity, 4.4 growth-scale:2, 4.4 break-even
-5 | Financial information and decisions | 5.1 sources-of-finance, 5.2 cash-flow, 5.3 revenue-costs-profit, 5.5 financial-ratios
-6 | External influences on business activity | 6.1 external-environment`,
-  },
-  {
-    id: 'cambridge-igcse-0450', board: 'cambridge-igcse-0264', title: 'Cambridge IGCSE Business Studies 0450',
-    head: 'Syllabus topic', foot: 'Topic numbers follow the Cambridge syllabus.',
-    rows: `
-1 | Understanding business activity | 1.3 growth-scale, 1.5 stakeholders-ethics
-2 | People in business | 2.1 motivation, 2.2 leadership, 2.2 organisational-structure, 2.3 recruitment-training
-3 | Marketing | 3.1 market-share, 3.3 pricing, 3.3 promotion, 3.3 product-portfolio
-4 | Operations management | 4.1 stock, 4.1 production-capacity, 4.2 break-even
 5 | Financial information and decisions | 5.1 sources-of-finance, 5.2 cash-flow, 5.3 revenue-costs-profit, 5.5 financial-ratios
 6 | External influences on business activity | 6.1 external-environment`,
   },
@@ -284,5 +273,260 @@ Unit 2 | Human resource management | 2.1 recruitment-training, 2.2 organisationa
 Unit 3 | Finance and accounts | 3.2 sources-of-finance, 3.3 revenue-costs-profit:1, 3.4 revenue-costs-profit:2, 3.5 financial-ratios, 3.7 cash-flow, 3.8 investment-appraisal
 Unit 4 | Marketing | 4.1 market-share, 4.5 pricing, 4.5 promotion, 4.5 product-portfolio
 Unit 5 | Operations management | 5.5 break-even`,
+  },
+  /* 1.12.2026: the courses added to the Class menu 27-29.11.2026, rows from their
+     specifications (read 1.12.2026, the same sections as scripts/curriculum-lesson-codes.json).
+     Eduqas, WJEC A level, CCEA and SQA do not number their sections: rows name them. */
+  {
+    id: 'eduqas-gcse-c510qs', board: 'eduqas-gcse-c510qs', title: 'Eduqas GCSE Business C510QS',
+    head: 'Specification content', foot: 'Content names follow the Eduqas specification.',
+    rows: `
+# Business activity
+ | The nature of business activity | market-share:1
+ | Enterprise, planning and ownership | -
+ | Business aims and objectives | stakeholders-ethics:1
+ | Business growth | growth-scale
+ | Business location and site | -
+# Influences on business
+ | Technological influence | -
+ | Ethical and environmental influence | stakeholders-ethics:2
+ | Economic influence | external-environment:1
+ | Globalisation and legislation | external-environment:2
+# Business operations
+ | Methods of production and quality | -
+ | Supply chain | stock
+ | Sales process and customer service | -
+# Finance
+ | Sources of finance | sources-of-finance
+ | Revenue and costs | revenue-costs-profit:1, break-even, investment-appraisal
+ | Profit and loss accounts | revenue-costs-profit:2, financial-ratios:1
+ | Cash-flow | cash-flow
+ | Financial performance | financial-ratios:2
+# Marketing
+ | Identifying and understanding customers | market-share:2
+ | Market research | -
+ | The marketing mix | product-portfolio, pricing, promotion
+# Human resources
+ | Recruitment and training | recruitment-training
+ | Motivation | motivation
+ | Organisational structures | organisational-structure`,
+  },
+  {
+    id: 'wjec-gcse-wales', board: 'wjec-gcse-wales', title: 'WJEC GCSE Business (Wales)',
+    head: 'Specification topic', foot: 'Topic numbers follow the WJEC specification.',
+    rows: `
+# Unit 1: Introduction to the Business World
+1.1 | Business fundamentals | market-share:1
+1.2 | Careers and business | -
+1.3 | Different scales of business activity | -
+1.4 | Stakeholders | stakeholders-ethics:1
+1.5 | Business ownership and models | -
+1.6 | The supply chain | stock
+1.7 | Revenue, costs and break-even | revenue-costs-profit:1, break-even
+1.8 | Location and site | -
+# Unit 2: Key Business Considerations
+2.1 | Business in society | stakeholders-ethics:2
+2.2 | Investigating business response to challenges | -
+# Unit 3: Business Strategies for Success
+3.1 | Business growth | growth-scale
+3.2 | External factors | external-environment
+3.3 | Financial strategies for success | sources-of-finance, revenue-costs-profit:2, cash-flow, financial-ratios
+3.4 | Marketing strategies for success | market-share:2, product-portfolio, pricing, promotion
+3.5 | Human resources strategies for success | recruitment-training, motivation
+3.6 | Methods of production | -
+# Unit 4: Business Creation
+4.1 | Entrepreneurial activity | -
+4.2 | Preparing for entrepreneurial opportunities | -`,
+  },
+  {
+    id: 'ccea-gcse', board: 'ccea-gcse', title: 'CCEA GCSE Business Studies',
+    head: 'Specification content', foot: 'Content names follow the CCEA specification.',
+    rows: `
+# Unit 1: Starting a Business
+ | Creating a business: entrepreneurs, ownership, location | -
+ | Business aims and objectives | stakeholders-ethics:2
+ | Stakeholders | stakeholders-ethics:1
+ | Marketing mix: price, product, promotion | pricing, product-portfolio, promotion
+ | Market research, place, competition, e-business | -
+ | Methods of manufacturing | stock
+ | Quality assurance, health and safety | -
+# Unit 2: Developing a Business
+ | Recruitment, selection and training | recruitment-training
+ | Motivation | motivation
+ | Business growth | growth-scale
+ | Sources of finance | sources-of-finance
+ | Cash flow forecasts | cash-flow
+ | Financial statements | revenue-costs-profit
+ | Ratios | financial-ratios
+ | Break-even | break-even
+# Unit 3: Planning a Business
+ | Controlled assessment | -`,
+  },
+  {
+    id: 'sqa-national-5', board: 'sqa-national-5', title: 'SQA National 5 Business Management',
+    head: 'Course topic', foot: 'Topic names follow the SQA course specification C810 75.',
+    rows: `
+# Understanding business
+ | Business in society, organisations, objectives | -
+ | External and internal factors | -
+ | Stakeholders | stakeholders-ethics:1
+# Management of marketing
+ | Customers and market research | -
+ | Price | pricing
+ | Promotion | promotion
+ | Product and place | -
+# Management of operations
+ | Suppliers, inventory, production, quality | -
+ | Ethical and environmental | stakeholders-ethics:2
+# Management of people
+ | Recruitment, selection and training | recruitment-training
+ | Motivating and retaining | motivation
+ | Legislation | -
+# Management of finance
+ | Sources of finance | sources-of-finance
+ | Break-even | break-even, revenue-costs-profit:1
+ | Cash budgeting | cash-flow
+ | Income statement | revenue-costs-profit:2`,
+  },
+  {
+    id: 'eduqas-a-level-a510qs', board: 'eduqas-a-level-a510qs', title: 'Eduqas A Level Business A510QS',
+    head: 'Specification content', foot: 'Content names follow the Eduqas specification.',
+    rows: `
+# Component 1: Business Opportunities and Functions
+ | Enterprise | stakeholders-ethics:1
+ | Business plans, structure and location | -
+ | Markets | market-share, pricing:2
+ | Market research | -
+ | Business finance | sources-of-finance
+ | Business revenue and costs | revenue-costs-profit:1, break-even
+ | Marketing mix | product-portfolio, pricing:1, promotion
+ | Finance: cash flow, income statement, ratios | cash-flow, revenue-costs-profit:2, financial-ratios:1
+ | People in organisations | recruitment-training, motivation, leadership, organisational-structure
+ | Operations management | production-capacity, stock, growth-scale:1
+# Component 2: Business Analysis and Strategy
+ | Data and market analysis | -
+ | Analysing financial performance | financial-ratios:2
+ | Strategy and implementation | business-strategy, growth-scale:2
+ | Decision-making and investment appraisal | investment-appraisal
+# Component 3: Business in a Changing World
+ | Change and risk | -
+ | PEST factors | external-environment:1
+ | Ethical, legal and environmental | stakeholders-ethics:2
+ | International trade and globalisation | external-environment:2`,
+  },
+  {
+    id: 'wjec-a-level-wales', board: 'wjec-a-level-wales', title: 'WJEC A Level Business (Wales)',
+    head: 'Specification content', foot: 'Content names follow the WJEC specification.',
+    rows: `
+# Unit 1: Business Opportunities
+ | Enterprise | stakeholders-ethics:1
+ | Business plans, structure and location | -
+ | Markets | market-share, pricing:2
+ | Market research | -
+ | Business finance | sources-of-finance
+ | Business revenue and costs | revenue-costs-profit:1, break-even
+# Unit 2: Business Functions
+ | Marketing mix | product-portfolio, pricing:1, promotion
+ | Finance: cash flow, income statement, ratios | cash-flow, revenue-costs-profit:2, financial-ratios:1
+ | People in organisations | recruitment-training, motivation, leadership, organisational-structure
+ | Operations management | production-capacity, stock, growth-scale:1
+# Unit 3: Business Analysis and Strategy
+ | Data and market analysis | -
+ | Analysing financial performance | financial-ratios:2
+ | Strategy and implementation | business-strategy, growth-scale:2
+ | Decision-making and investment appraisal | investment-appraisal
+# Unit 4: Business in a Changing World
+ | Change and risk | -
+ | PEST factors | external-environment:1
+ | Ethical, legal and environmental | stakeholders-ethics:2
+ | International trade and globalisation | external-environment:2`,
+  },
+  {
+    id: 'ccea-a-level', board: 'ccea-a-level', title: 'CCEA A level Business Studies',
+    head: 'Specification content', foot: 'Content names follow the CCEA specification.',
+    rows: `
+# Unit AS 1: Introduction to Business
+ | Enterprise and forms of business | -
+ | Stakeholder groups | stakeholders-ethics:1
+ | Markets, demand and quality | -
+ | Organisational design | organisational-structure
+ | Investing in people | recruitment-training
+ | Motivation | motivation
+ | Management and leadership | leadership
+# Unit AS 2: Growing the Business
+ | Market share, growth, size; segmentation | market-share
+ | Marketing mix, elasticity, product life cycle | pricing, promotion, product-portfolio:1
+ | Sources of finance | sources-of-finance
+ | Break-even, contribution, margin of safety | break-even
+ | Cash flow | cash-flow
+ | Budgeting | -
+ | Financial statements | revenue-costs-profit
+# Unit A2 1: Strategic Decision Making
+ | Objectives, culture and communication | -
+ | Economies and diseconomies of scale | growth-scale:1
+ | Business strategy and planning | business-strategy, product-portfolio:2
+ | Ratio analysis | financial-ratios
+ | Investment appraisal | investment-appraisal
+# Unit A2 2: The Competitive Business Environment
+ | Government policies | external-environment:1
+ | Globalisation | external-environment:2
+ | Business ethics and CSR | stakeholders-ethics:2
+ | Monopolies, mergers and takeovers | growth-scale:2
+ | Change | -`,
+  },
+  {
+    id: 'sqa-higher', board: 'sqa-higher', title: 'SQA Higher Business Management',
+    head: 'Course topic', foot: 'Topic names follow the SQA course specification C810 76.',
+    rows: `
+# Understanding business
+ | Organisations, objectives, growth | -
+ | External and internal factors | -
+ | Stakeholders | stakeholders-ethics:1
+ | Structures | organisational-structure
+ | Decision making | -
+# Management of marketing
+ | Customers and market research | -
+ | Product | product-portfolio
+ | Price and place | -
+ | Promotion | promotion
+# Management of operations
+ | Inventory management | stock
+ | Production methods and quality | -
+ | Ethical and environmental | stakeholders-ethics:2
+# Management of people
+ | Workforce planning, training and development | recruitment-training
+ | Motivation and leadership | motivation, leadership
+ | Employee relations and legislation | -
+# Management of finance
+ | Sources of finance | sources-of-finance
+ | Cash budgeting | cash-flow
+ | Financial statements and ratios | revenue-costs-profit`,
+  },
+  {
+    id: 'cambridge-as-9609', board: 'cambridge-as-9609', title: 'Cambridge International AS Level Business 9609',
+    head: 'Syllabus topic', foot: 'Topic numbers follow the Cambridge 9609 syllabus.',
+    rows: `
+1 | Business and its environment | 1.3 growth-scale, 1.4 stakeholders-ethics:2, 1.5 stakeholders-ethics:1
+2 | Human resource management | 2.1 recruitment-training, 2.2 motivation, 2.3 leadership
+3 | Marketing | 3.1 market-share, 3.1 pricing:2, 3.3 pricing:1, 3.3 promotion, 3.3 product-portfolio
+4 | Operations management | 4.1 production-capacity:1, 4.2 stock, 4.3 production-capacity:2
+5 | Finance and accounting | 5.1 cash-flow:2, 5.2 sources-of-finance, 5.3 cash-flow:1+3, 5.4 revenue-costs-profit, 5.4 break-even`,
+  },
+  {
+    id: 'cambridge-a-level-9609', board: 'cambridge-a-level-9609', title: 'Cambridge International A Level Business 9609',
+    head: 'Syllabus topic', foot: 'Topic numbers follow the Cambridge 9609 syllabus.',
+    rows: `
+# AS Level
+1 | Business and its environment | 1.3 growth-scale:2, 1.4 stakeholders-ethics:2, 1.5 stakeholders-ethics:1
+2 | Human resource management | 2.1 recruitment-training, 2.2 motivation
+3 | Marketing | 3.1 market-share, 3.1 pricing:2, 3.3 pricing:1, 3.3 promotion, 3.3 product-portfolio
+4 | Operations management | 4.1 production-capacity:1, 4.2 stock, 4.3 production-capacity:2
+5 | Finance and accounting | 5.1 cash-flow:2, 5.2 sources-of-finance, 5.3 cash-flow:1+3, 5.4 revenue-costs-profit:1, 5.4 break-even
+# A Level
+6 | Business and its environment | 6.1 external-environment, 6.2 business-strategy
+7 | Human resource management | 7.1 organisational-structure, 7.3 leadership
+8 | Marketing | -
+9 | Operations management | 9.1 growth-scale:1
+10 | Finance and accounting | 10.1 revenue-costs-profit:2, 10.2 financial-ratios, 10.3 investment-appraisal`,
   },
 ];
