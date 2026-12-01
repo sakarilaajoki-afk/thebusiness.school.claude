@@ -26,6 +26,9 @@ if (!fs.existsSync(path.join(GAME, 'lib/motor-topic-cards.js'))) { console.error
 const Cards = require(path.join(GAME, 'lib/motor-topic-cards.js'));
 const MAPS = require('../lesson-maps/maps.js');
 const PLANS = require('./plans.js');
+const stamp = require('../lesson-maps/stamp.js');
+const BUILT = path.join(__dirname, 'built.json');
+const built = fs.existsSync(BUILT) ? JSON.parse(fs.readFileSync(BUILT, 'utf8')) : {};
 
 /* Teaching weeks per month (about 38 a year, holidays out). Year 2 teaches
    to March; April to June is revision and exams. */
@@ -50,7 +53,7 @@ function mapRows(map) {
       if (!m) throw new Error(`${map.id}: bad entry "${e}"`);
       const [, ecode, topic, nums] = m;
       if (!topics.has(topic)) throw new Error(`${map.id}: ${topic} is not a topic of ${board.id}`);
-      const all = Cards.lessonChoices(topic, board.level);
+      const all = Cards.lessonChoices(topic, board.level, board.id);
       const pick = nums ? nums.split('+').map(Number) : all.map((l) => l.lesson);
       const lessons = pick.map((n) => { const l = all.find((x) => x.lesson === n); if (!l) throw new Error(`${map.id}: ${topic} has no lesson ${n}`); return l; });
       return { code: ecode || '', topic, name: topics.get(topic), lessons };
@@ -123,11 +126,11 @@ function place(plan, data) {
   /* every topic and lesson the board offers is on the plan, once */
   const count = new Map();
   for (const mo of months) for (const tp of mo.topics) for (const l of tp.lessons) { const k = `${tp.topic}:${l.lesson}`; count.set(k, (count.get(k) || 0) + 1); }
-  for (const [tid] of data.topics) for (const l of Cards.lessonChoices(tid, data.board.level)) {
+  for (const [tid] of data.topics) for (const l of Cards.lessonChoices(tid, data.board.level, data.board.id)) {
     const n = count.get(`${tid}:${l.lesson}`) || 0;
     if (n !== 1) throw new Error(`${plan.id}: ${tid} lesson ${l.lesson} is on the plan ${n} times`);
   }
-  if (count.size !== [...data.topics.keys()].reduce((s, tid) => s + Cards.lessonChoices(tid, data.board.level).length, 0)) throw new Error(`${plan.id}: a lesson the course does not offer`);
+  if (count.size !== [...data.topics.keys()].reduce((s, tid) => s + Cards.lessonChoices(tid, data.board.level, data.board.id).length, 0)) throw new Error(`${plan.id}: a lesson the course does not offer`);
   return { months, lessons: count.size, topics: data.topics.size };
 }
 
@@ -212,8 +215,11 @@ h1{font-size:26px;line-height:1.15;font-weight:700;margin:6px 0 4px;letter-spaci
     const base = path.join(OUT, `yearplan-${plan.id}`);
     await page.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, pageRanges: '1' });
     await page.screenshot({ path: `${base}.jpg`, type: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: 794, height: 1123 } });
+    built[plan.id] = stamp(Cards, map, plan);
     report.push(`${plan.id}: ${res.topics} topics, ${res.lessons} lessons, scale ${scale}`);
   }
   await browser.close();
+  for (const k of Object.keys(built)) if (!PLANS.some((p) => p.id === k)) delete built[k];
+  fs.writeFileSync(BUILT, JSON.stringify(built, null, 1) + '\n');
   console.log(report.join('\n'));
 })().catch((e) => { console.error(e.message || e); process.exit(1); });

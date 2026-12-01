@@ -198,6 +198,13 @@
   status = 404
   force = true
 
+# The site's build scripts (scripts/) are internal tooling too.
+[[redirects]]
+  from = "/scripts/*"
+  to = "/resources/"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/resources/_varmuuskopio-2026-08-13-numerokorjaus/*"
   to = "/resources/"
