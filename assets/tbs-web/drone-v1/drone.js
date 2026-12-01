@@ -6,7 +6,9 @@
   /* The homepage draws its body after load, so wait for the section. */
   var root = document.querySelector('.dr');
   if (!root) { if ((tries || 0) < 100) setTimeout(function () { start((tries || 0) + 1); }, 100); return; }
-  if (root.dataset.on || !window.requestAnimationFrame) return; root.dataset.on = '1';
+  /* a property, not an attribute: a copied section must start again */
+  if (root.__dr || !window.requestAnimationFrame) return; root.__dr = 1;
+  try {
   var FPS = 12, N = 565, BASE = '/assets/tbs-web/drone-v1/';
   /* f: the flight, seconds from..to (the white 3D classroom, 47 s); w: its share of the scroll */
   var STEPS = [
@@ -64,12 +66,14 @@
     var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   }
-  var ft = 4.6;
+  var ft = 0, FX = .5;
   function paint() {
     var x = Math.max(0, Math.min(N - 1, ft * FPS)), f = Math.floor(x), fr = x - f;
     var a = near(f); if (a < 0) return;
-    cx.globalAlpha = 1; cx.drawImage(FR[a], 0, 0, cv.width, cv.height);
-    if (fr > .03 && a === f && FR[f + 1]) { cx.globalAlpha = fr; cx.drawImage(FR[f + 1], 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
+    /* cover: fill the whole canvas, cropping the frame's edges as needed */
+    var iw = FR[a].naturalWidth || 800, ih = FR[a].naturalHeight || 440, k = Math.max(cv.width / iw, cv.height / ih), dw = iw * k, dh = ih * k, dx = (cv.width - dw) * FX, dy = (cv.height - dh) * .5;
+    cx.globalAlpha = 1; cx.drawImage(FR[a], dx, dy, dw, dh);
+    if (fr > .03 && a === f && FR[f + 1]) { cx.globalAlpha = fr; cx.drawImage(FR[f + 1], dx, dy, dw, dh); cx.globalAlpha = 1; }
   }
   function seg(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
   function io(v) { return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
@@ -86,6 +90,7 @@
       cur = k;
       for (var i = 0; i < texts.length; i++) texts[i].classList.toggle('on', i === k);
       Object.keys(INS).forEach(function (n) { INS[n].classList.toggle('on', !!s.ins && s.ins[0] === n); });
+      var sites = root.querySelectorAll('.dr-site'); for (var j = 0; j < sites.length; j++) sites[j].classList.toggle('on', (' ' + sites[j].getAttribute('data-steps') + ' ').indexOf(' ' + k + ' ') >= 0);
     }
     if (pod) pod.classList.toggle('on', s.full === 'pod' && u >= s.at);
     var repOn = s.full === 'rep' && u >= (s.at || 0); rep.classList.toggle('on', repOn);
@@ -107,11 +112,12 @@
   window.addEventListener('resize', onResize);
   /* If the page redraws the section, start again on the new one. */
   var watch = setInterval(function () {
-    if (root.isConnected) return;
+    if (root.isConnected && document.querySelector('.dr') === root) return;
     clearInterval(watch); window.removeEventListener('scroll', ask); window.removeEventListener('resize', onResize); start(0);
   }, 300);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: '150% 0px' }).observe(root);
   } else load();
   size(); draw();
+  } catch (e) { window.__drErr = String(e && e.stack || e); root.__dr = 0; }
 })(0);
