@@ -1,5 +1,5 @@
 /* The drone story: scrolling moves the camera through one lesson.
-   241 frames (12 a second, 20 s of the class film) are drawn on a canvas; each
+   565 frames (12 a second, 47 s of a flight through the white 3D classroom) are drawn on a canvas; each
    step of the story owns a stretch of the flight and a stretch of the scroll.
    A step's text, inset or full card (podium, reports) shows while it is on. */
 (function start(tries) {
@@ -7,18 +7,19 @@
   var root = document.querySelector('.dr');
   if (!root) { if ((tries || 0) < 100) setTimeout(function () { start((tries || 0) + 1); }, 100); return; }
   if (root.dataset.on || !window.requestAnimationFrame) return; root.dataset.on = '1';
-  var FPS = 12, N = 241, BASE = '/assets/tbs-web/drone-v1/';
-  /* f: the flight, seconds from..to; w: its share of the scroll */
+  var FPS = 12, N = 565, BASE = '/assets/tbs-web/drone-v1/';
+  /* f: the flight, seconds from..to (the white 3D classroom, 47 s); w: its share of the scroll */
   var STEPS = [
-    { f: [4.6, 5.6], w: 1 },                                          // your class runs rival firms
-    { f: [0.4, 4.1], w: 1.1, ins: ['firms', 440, 159] },              // they join with one PIN
-    { f: [4.2, 6.5], w: 1, ins: ['deal', 400, 202] },                 // firms trade
-    { f: [6.5, 8.6], w: 1 },                                          // they compete
-    { f: [8.6, 11.05], w: 1.2, ins: ['task', 380, 357] },             // tasks on your topic
-    { f: [11.15, 16.5], w: 1.3 },                                     // the teacher sees it live
-    { f: [16.6, 20.0], w: 1.2, full: 'pod', at: .62 },                // the winner
-    { f: [20.0, 20.0], w: 1.5, full: 'rep' },                         // reports
-    { f: [20.0, 20.0], w: .9, full: 'pod', at: 0 }                   // two free lessons
+    { f: [0, 3.6], w: 1 },                                            // your class runs rival firms
+    { f: [4.0, 12.6], w: 1.7 },                                       // they join with one PIN (the lobby on the board)
+    { f: [12.8, 16.4], w: 1 },                                        // the class splits into firms
+    { f: [16.8, 21.8], w: 1.2, ins: ['deal', 400, 202] },             // firms trade
+    { f: [22.2, 26.2], w: 1 },                                        // they compete
+    { f: [26.6, 29.6], w: 1.1, ins: ['task', 380, 357] },             // tasks on your topic
+    { f: [30.2, 34.6], w: 1.3 },                                      // the teacher sees it live
+    { f: [35.2, 39.3], w: 1.2 },                                      // the winner on the board
+    { f: [39.6, 42.4], w: 1.5, full: 'rep', at: .3 },                 // reports
+    { f: [42.6, 47], w: 1 }                                           // two free lessons
   ];
   var texts = root.querySelectorAll('.dr-t'), card = root.querySelector('.dr-card'), cv = card.querySelector('canvas'), cx = cv.getContext('2d');
   var bar = root.querySelector('.dr-bar'), pod = root.querySelector('.dr-full.pod'), rep = root.querySelector('.dr-full.rep');
@@ -49,7 +50,7 @@
           var im = new Image(); busy++;
           im.onload = function () { FR[i] = im; busy--; pump(); draw(); };
           im.onerror = function () { busy--; pump(); };
-          im.src = BASE + 'f/d' + String(i).padStart(3, '0') + '.webp';
+          im.src = BASE + 'f/w' + String(i).padStart(4, '0') + '.webp';
         })(order[next++]);
       }
     }
@@ -86,16 +87,16 @@
       for (var i = 0; i < texts.length; i++) texts[i].classList.toggle('on', i === k);
       Object.keys(INS).forEach(function (n) { INS[n].classList.toggle('on', !!s.ins && s.ins[0] === n); });
     }
-    pod.classList.toggle('on', (s.full === 'pod' && u >= s.at));
-    rep.classList.toggle('on', s.full === 'rep');
-    if (s.full === 'rep') {
+    if (pod) pod.classList.toggle('on', s.full === 'pod' && u >= s.at);
+    var repOn = s.full === 'rep' && u >= (s.at || 0); rep.classList.toggle('on', repOn);
+    if (repOn) {
       /* the pupil's report scrolls past, then the class report */
-      var cw = card.clientWidth, ch = card.clientHeight, w = s.end ? 1 : u;
+      var cw = card.clientWidth, ch = card.clientHeight, w = seg(u, s.at || 0, 1);
       var hp = repP.naturalHeight ? cw / repP.naturalWidth * repP.naturalHeight : cw * 1.15, hc = repC.naturalHeight ? cw / repC.naturalWidth * repC.naturalHeight : cw * 4.5;
-      var showC = s.end || w > .45;
+      var showC = w > .45;
       repP.style.display = showC ? 'none' : 'block'; repC.style.display = showC ? 'block' : 'none';
       if (!showC) repP.style.transform = 'translateY(' + (-(hp - ch) * io(seg(w, .05, .42))) + 'px)';
-      else repC.style.transform = 'translateY(' + (-(hc - ch) * io(s.end ? 1 : seg(w, .5, 1))) + 'px)';
+      else repC.style.transform = 'translateY(' + (-(hc - ch) * io(seg(w, .5, 1))) + 'px)';
     }
     bar.style.width = (p * 100).toFixed(2) + '%';
     paint();
