@@ -70,7 +70,7 @@ export const ROLES = ["Teacher", "Head of Business", "Curriculum lead", "School 
 export const BUSINESS_TEACHERS = ["1", "2–3", "4–6", "7–10", "more than 10"];
 export const BUSINESS_STUDENTS = ["under 30", "30–100", "100–300", "more than 300"];
 /* "How did you hear about us?" (owner 25.11.2026), required on this form. */
-export const HEARD_FROM = ["Google search", "An email from us", "LinkedIn", "Facebook", "Pearson website", "An AI assistant (ChatGPT, Claude, Gemini)", "A colleague", "A conference or event", "Other"];
+export const HEARD_FROM = ["Google search", "An email from us", "Facebook or Instagram ad", "LinkedIn", "Facebook", "Instagram", "Pearson website", "An AI assistant (ChatGPT, Claude, Gemini)", "A colleague", "A conference or event", "Other"];
 export function oneOf(list, value) { const v = clean(value, 60); return list.includes(v) ? v : ""; }
 
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
