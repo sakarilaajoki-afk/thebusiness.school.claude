@@ -37,8 +37,11 @@ function clean(value, max) {
   return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+/* The US trial page's own Netlify form (owner 2.12.2026): the same fields and a country. */
+const US_FORM = "us-trial-application";
+
 export function bodyFor(payload) {
-  if (!payload || payload.form_name !== FORM || !payload.id) return null;
+  if (!payload || (payload.form_name !== FORM && payload.form_name !== US_FORM) || !payload.id) return null;
   const data = payload.data || {};
   if (clean(data.handled, 20) === "instant") return null;
   return {
