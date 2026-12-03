@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2038">
+  <title>Free trial for US schools | The Business School</title>
+  <meta name="description" content="A live business simulation for high school Business classes. Get a free trial license on screen now: two lessons with your class, no cost.">
+  <link rel="canonical" href="https://thebusiness.school/us/trial/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free trial for US schools | The Business School">
+  <meta property="og:description" content="Students run rival car dealerships, live, in one class period. Two free lessons with your class.">
+  <meta property="og:url" content="https://thebusiness.school/us/trial/">
+  <meta property="og:image" content="https://thebusiness.school/assets/og-square-1128.png?v=20261128">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/trial/style.css?v=20261111">
+  <style>
+    /* Topic product copy (draft). Same look as the live page; only the lines below are new. */
+    .lesson-lines{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:660px}
+    .lesson-lines li{display:flex;align-items:center;gap:14px;font:600 clamp(22px,2.3vw,28px)/1.2 Fraunces,Georgia,serif;color:#fff}
+    .lesson-lines svg{flex:0 0 auto;width:26px;height:26px;color:var(--mint)}
+    /* Top block before the Meta ads (owner 1.12.2026): what it is, when to use it, then the form */
+    .hero .wrap{padding-top:44px;padding-bottom:40px}
+    .hero h1{margin:10px 0 12px}
+    .uses{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px}
+    .uses li{padding:14px 16px;border:1px solid rgba(229,238,244,.22);border-top:2px solid var(--mint);background:rgba(10,20,38,.35)}
+    .uses b{display:block;color:#fff;font:600 18px/1.25 Inter,system-ui,sans-serif}
+    .uses span{display:block;margin-top:4px;color:#c8d9e7;font-size:15px;line-height:1.4}
+    .after-trial{margin-top:16px;font-size:15px;color:#c8d9e7}
+    .hero-cta{display:inline-block;width:auto;margin-top:18px;padding:15px 28px;font-size:17px;text-align:center;text-decoration:none}
+    .hero-grid.top{grid-template-columns:minmax(0,1fr) minmax(320px,440px);align-items:start;gap:48px}.uses{grid-template-columns:1fr;max-width:560px}.side .testimonial{margin-top:18px}.side .testimonial blockquote{font-size:19px}
+    @media(max-width:760px){.hero-grid.top{grid-template-columns:1fr;gap:24px}.uses{grid-template-columns:1fr;gap:8px}.uses li{padding:10px 14px}.hero h1{font-size:clamp(30px,8.4vw,40px);line-height:1.08}.hero .wrap{padding-top:26px;padding-bottom:30px}.hero-cta{display:block}}
+    .want-option b{display:block}
+    .want-option span{display:block}
+    /* The short trial form (owner 19.11.2026): the key on this page at once. */
+    .feedback{margin-top:18px}
+    .result{max-width:790px;margin:auto;outline:0}
+    .result[hidden]{display:none}
+    .result h2{margin:0 0 18px;font-size:30px;font-weight:600;line-height:1.2}
+    .keybox{padding:26px 26px 24px;border:1px solid rgba(229,238,244,.28);border-top:2px solid var(--mint);background:rgba(10,20,38,.62)}
+    .keybox .label{margin:0;color:var(--mint);font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .keyrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+    .keyrow code{color:#fff;font:600 clamp(28px,5.6vw,40px)/1.1 'Roboto Mono',ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap}
+    .keyrow button{flex:none;padding:11px 20px;border:1px solid var(--mint);background:transparent;color:#fff;font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer}
+    .keyrow button:hover,.keyrow button:focus-visible{background:rgba(10,107,115,.5);outline:0}
+    .terms{display:flex;flex-wrap:wrap;gap:8px 32px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(229,238,244,.2);list-style:none;color:var(--pale);font-size:19px;line-height:1.4}
+    .terms b{color:#fff;font-weight:600}
+    .button.start{margin-top:22px;text-align:center;text-decoration:none;font-size:17px}
+    .keybox .sizes{margin:16px 0 0;color:var(--pale);font-size:16px;line-height:1.5}
+    .keybox .sent{margin:14px 0 0;color:var(--pale);font-size:16px;overflow-wrap:anywhere}
+    .result .note{margin:0;color:#fff;font-size:19px;line-height:1.45}
+    .result .quote{margin:22px 0 0;color:var(--pale);font-size:16px}
+    .result .quote a{color:var(--mint);text-underline-offset:4px;overflow-wrap:anywhere}
+    @media(max-width:480px){.keybox{padding:22px 18px 20px}.keyrow{flex-direction:column;align-items:flex-start}}
+  </style>
+  <style>
+    /* The US trial page (owner 2.12.2026): one screenshot of the US game instead of the UK film. */
+    .shot{margin:0;border:1px solid rgba(229,238,244,.28);background:#0e2038}
+    .shot img{display:block;width:100%;height:auto}
+    .shot figcaption{padding:10px 14px;color:#c8d9e7;font-size:14px}
+  </style>
+<link rel="stylesheet" href="/assets/tbs-web/buttons.css?v=20261101">
+<link rel="stylesheet" href="/assets/tbs-web/theme.css?v=20261101">
+<script src="/consent.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/us/"><span class="logo" aria-hidden="true">TBS</span>The Business School</a>
+      <nav aria-label="Main navigation">
+        <a href="/us/#how">How it works</a>
+        <a href="https://play.thebusiness.school/demo/group-classroom/?country=us">Teacher Demo</a>
+        <a href="/us/privacy/">Privacy</a>
+        <a class="nav-cta" href="#application">Free trial</a>
+      </nav>
+      <details class="mnav">
+        <summary>Menu</summary>
+        <div>
+          <a href="/us/#how">How it works</a>
+          <a href="https://play.thebusiness.school/demo/group-classroom/?country=us">Teacher Demo</a>
+          <a href="/us/privacy/">Privacy</a>
+          <a href="#application">Free trial</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="map-page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid top">
+        <div>
+        <p class="eyebrow">Free trial · high school Business</p>
+        <h1 id="hero-title">Try it with your class: two lessons, no cost.</h1>
+        <p class="hero-copy">Students run rival car dealerships for one class period and solve tasks on the topic you are teaching. They join with a PIN, nothing to install.</p>
+        <ul class="uses" aria-label="When teachers use it">
+          <li><b>Start a new topic</b><span>Students meet the idea by using it.</span></li>
+          <li><b>Review before a test</b><span>The whole topic in one lesson.</span></li>
+          <li><b>Every week through a unit</b><span>Each topic has its own tasks.</span></li>
+        </ul>
+        </div>
+        <div class="side">
+        <figure class="shot">
+          <img src="/assets/tbs-web/us/us26-donow.jpg?v=20261202" width="1366" height="768" alt="A student's Do now screen in the US game: dollars, inventory and the firm's next step">
+          <figcaption>The US game: dollars, sales tax and Indianapolis.</figcaption>
+        </figure>
+          <figure class="testimonial">
+            <blockquote>“They did enjoy it and got really into it.”</blockquote>
+            <figcaption>IB Business class · The International School of Bucharest, Romania</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>“Overall there was a great buzz and they got very competitive.”</blockquote>
+            <figcaption>Business teacher · a school in Northern Ireland, UK</figcaption>
+          </figure>
+          <a class="more-link" href="/us/#feedback">Read all teacher feedback <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="application-section" aria-labelledby="application-title">
+      <div class="wrap">
+        <form id="application" name="us-trial-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/us/trial/thanks/" class="application-form">
+          <input type="hidden" name="form-name" value="us-trial-application">
+          <input type="hidden" name="submission_type" id="submission-type" value="trial">
+          <input type="hidden" name="source" value="us-trial-page">
+          <input type="hidden" name="country" value="United States">
+          <input type="hidden" name="claim" id="claim" value="">
+          <input type="hidden" name="handled" id="handled" value="">
+          <input type="hidden" name="utm_source" id="utm-source" value="">
+          <input type="hidden" name="utm_medium" id="utm-medium" value="">
+          <input type="hidden" name="utm_campaign" id="utm-campaign" value="">
+          <p class="honeypot"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <h2 id="application-title">Get your free trial license</h2>
+          <p class="form-lead">For high school Business teachers. The trial is two free lessons with your class. It is not a purchase.</p>
+          <fieldset class="want" id="want-group"><legend>What would you like? *</legend><div class="want-options">
+            <label class="want-option"><input type="radio" name="request_type" value="trial" required checked><span><b>A free trial</b> two lessons with my class</span></label>
+            <label class="want-option"><input type="radio" name="request_type" value="licence" required><span><b>A school license</b> for the whole year. We will contact you within 48 hours.</span></label>
+          </div></fieldset>
+          <div class="fields">
+            <div class="field"><label for="full-name">Your name *</label><input id="full-name" name="name" autocomplete="name" maxlength="120" required></div>
+            <div class="field"><label for="school-email">School email *</label><input id="school-email" name="email" type="email" autocomplete="email" maxlength="255" required></div>
+            <div class="field"><label for="school">School name *</label><input id="school" name="school" autocomplete="organization" maxlength="120" required></div>
+            <div class="field"><label for="role">Your role *</label><select id="role" name="role" required><option value="">Choose your role</option><option value="Teacher">Teacher</option><option value="Head of Business">Department chair</option><option value="Curriculum lead">Curriculum coordinator</option><option value="School leader">Principal or administrator</option><option value="Other">Other</option></select></div>
+            <div class="field full"><label for="course">Your course *</label><select id="course" name="course" required><option value="">Choose your course</option><option>Intro to Business / Principles of Business</option><option>Entrepreneurship</option><option>Marketing</option><option>Accounting</option><option>Personal Finance</option><option>Economics</option><option>Other</option></select></div>
+            <div class="field full"><label for="message">Anything you would like to say? (optional)</label><textarea id="message" name="message" rows="3" maxlength="1000"></textarea></div>
+            <div class="field"><label for="business-teachers">Business teachers in your department *</label><select id="business-teachers" name="business_teachers" required><option value="">Choose</option><option>1</option><option>2–3</option><option>4–6</option><option>7–10</option><option>more than 10</option></select></div>
+            <div class="field"><label for="business-students">Students taking Business at your school *</label><select id="business-students" name="business_students" required><option value="">Choose</option><option>under 30</option><option>30–100</option><option>100–300</option><option>more than 300</option></select></div>
+            <div class="field full"><label for="heard-from">How did you hear about us? *</label><select id="heard-from" name="heard_from" required><option value="">Choose</option><option>Facebook or Instagram ad</option><option>Instagram</option><option>Facebook</option><option>Google search</option><option>LinkedIn</option><option>An email from us</option><option>An AI assistant (ChatGPT, Claude, Gemini)</option><option>A colleague</option><option>A conference or event</option><option>Other</option></select></div>
+          </div>
+          <label class="check feedback"><input type="checkbox" name="feedback_opt_in" value="yes">I’d be happy to share brief feedback afterward (optional).</label>
+          <p class="field-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="button" id="submit-btn">Get my trial license</button>
+          <p class="micro">We’ll use these details only to reply about your request. <a href="/us/privacy/">Privacy for US schools</a>.</p>
+        </form>
+
+        <div class="result" id="trial-result" tabindex="-1" hidden>
+          <h2>Your trial license is ready</h2>
+          <div class="keybox">
+            <p class="label">Your license key</p>
+            <div class="keyrow"><code id="key-value"></code><button type="button" id="key-copy">Copy</button></div>
+            <ul class="terms">
+              <li>Trial: <b id="key-lessons">2 lessons</b>, no cost</li>
+              <li>Expires <b id="key-expires"></b></li>
+            </ul>
+            <a class="button start" href="https://play.thebusiness.school/us" target="_blank" rel="noopener noreferrer">Start a lesson <span aria-hidden="true">→</span></a>
+            <p class="sizes">With 6 to 40 students the game puts them into teams of three or four. With 2 to 5, each student runs their own firm.</p>
+            <p class="sent" id="key-sent" hidden></p>
+          </div>
+          <p class="quote">Want it for your whole school? Write to us: <a href="mailto:support@thebusiness.school">support@thebusiness.school</a></p>
+        </div>
+
+        <div class="result" id="trial-note" tabindex="-1" hidden>
+          <h2 id="note-title"></h2>
+          <p class="note" id="note-text"></p>
+        </div>
+
+        <div class="followup" id="followup"><h2>What happens next?</h2><p>Your license key appears here as soon as you send the form. It comes by email too, from <a href="mailto:support@thebusiness.school">support@thebusiness.school</a>.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">The Business School · TBS Education Ltd Oy · <a href="/us/privacy/" style="color:inherit">Privacy for US schools</a></div></footer>
+  <script>
+    const form = document.getElementById('application');
+    /* The thank-you page (the fallback below) shows the trial licence key as
+       well. A random code made here goes with the request; only this browser
+       holds it, and the thank-you page reads the key with it. */
+    const claimInput = document.getElementById('claim');
+    try {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      claimInput.value = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    } catch (_) { claimInput.value = ''; }
+    /* One choice decides what the request is: a free trial lesson or a school
+       licence. The hidden submission_type follows it. */
+    const typeInput = document.getElementById('submission-type');
+    const submitBtn = document.getElementById('submit-btn');
+    const formError = document.getElementById('form-error');
+    function want() { return (form.querySelector('input[name="request_type"]:checked') || {}).value || 'trial'; }
+    function applyWant() {
+      const choice = want();
+      typeInput.value = choice;
+      submitBtn.textContent = choice === 'licence' ? 'Ask about a school license' : 'Get my trial license';
+      form.setAttribute('action', '/us/trial/thanks/?type=' + choice);
+    }
+    try {
+      const asked = new URLSearchParams(location.search).get('want');
+      if (asked === 'licence') form.querySelector('input[name="request_type"][value="licence"]').checked = true;
+    } catch (_) {}
+    form.querySelectorAll('input[name="request_type"]').forEach(function (input) { input.addEventListener('change', applyWant); });
+    applyWant();
+    /* Which ad the visitor came from, if any (consent.js keeps the landing URL's utm_ for this visit). */
+    try {
+      const utm = (window.tbsConsent && window.tbsConsent.utm()) || {};
+      ['source', 'medium', 'campaign'].forEach(function (n) { if (utm['utm_' + n]) document.getElementById('utm-' + n).value = utm['utm_' + n]; });
+    } catch (_) {}
+
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    /* The US way: February 28, 2027. */
+    function longDate(iso) { const p = String(iso).split('-'); return MONTHS[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
+    function show(panel) {
+      form.hidden = true;
+      document.getElementById('followup').hidden = true;
+      panel.hidden = false;
+      panel.scrollIntoView({ block: 'start' });
+      panel.focus({ preventScroll: true });
+    }
+    function showKey(out, email) {
+      document.getElementById('key-value').textContent = out.key;
+      document.getElementById('key-lessons').textContent = out.lessons + ' lessons';
+      document.getElementById('key-expires').textContent = longDate(out.expires);
+      if (out.emailed) { const sent = document.getElementById('key-sent'); sent.textContent = 'Also sent to ' + email; sent.hidden = false; }
+      const copy = document.getElementById('key-copy');
+      copy.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.key).then(function () {
+          copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 2000);
+        }, function () {});
+      });
+      show(document.getElementById('trial-result'));
+      /* Meta's Lead event, once, only for a new trial key and only with cookie consent. */
+      if (window.tbsConsent) window.tbsConsent.trial({ key: out.key, email: email, name: form.elements.name.value, school: form.elements.school.value, role: form.elements.role.value, course: form.elements.course.value });
+    }
+    function showNote(title, text) {
+      document.getElementById('note-title').textContent = title;
+      document.getElementById('note-text').textContent = text;
+      show(document.getElementById('trial-note'));
+    }
+    /* The owner's copy in Netlify Forms, marked as already handled. */
+    function keepCopy() {
+      document.getElementById('handled').value = 'instant';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() }).catch(function () {});
+    }
+    /* The game could not be reached: the form goes the old way (Netlify Forms,
+       then the thank-you page, which reads the key with the claim code). */
+    function sendTheOldWay(email) {
+      try { sessionStorage.setItem('tbs-trial-claim', JSON.stringify({ claim: claimInput.value, email: email, at: Date.now() })); } catch (_) {}
+      document.getElementById('handled').value = '';
+      HTMLFormElement.prototype.submit.call(form);
+    }
+    const LABELS = { name: 'your name', email: 'your school email', school: 'your school name', role: 'your role', course: 'your course', business_teachers: 'the number of Business teachers', business_students: 'the number of Business students', heard_from: 'how you heard about us' };
+    /* "Your role" is required (owner 22.11.2026): left empty, one short line. */
+    const roleSelect = document.getElementById('role');
+    function roleCheck() { roleSelect.setCustomValidity(roleSelect.value ? '' : 'Please choose your role.'); }
+    roleSelect.addEventListener('change', roleCheck);
+    roleCheck();
+    form.addEventListener('submit', function (event) {
+      if (want() !== 'trial') return;
+      event.preventDefault();
+      const email = document.getElementById('school-email').value.trim();
+      const data = Object.fromEntries(new FormData(form));
+      formError.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Making your license…';
+      fetch('/.netlify/functions/trial-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (out) { return { status: r.status, out: out }; }); })
+        .then(function (res) {
+          const out = res.out || {};
+          if (res.status === 400 && out.code === 'invalid') {
+            submitBtn.disabled = false; applyWant();
+            const names = (out.fields || []).map(function (f) { return LABELS[f]; }).filter(Boolean);
+            formError.textContent = names.length ? 'Please check ' + names.join(', ') + '.' : 'Please check the form.';
+            formError.hidden = false;
+            return;
+          }
+          if (out.ok && out.outcome === 'new') { keepCopy(); return showKey(out, email); }
+          if (out.ok && out.outcome === 'existing') { keepCopy(); return showNote('You already have a trial license', 'It is in your email from support@thebusiness.school. If you can’t see it, please check your junk folder.'); }
+          if (out.ok && out.outcome === 'email_only') { keepCopy(); return showNote('Your trial license is on its way', 'It comes by email in a few minutes.'); }
+          if (res.status === 429) { keepCopy(); return showNote('We couldn’t make a trial license just now', 'Please write to support@thebusiness.school and we’ll send one.'); }
+          sendTheOldWay(email);
+        })
+        .catch(function () { sendTheOldWay(email); });
+    });
+  </script>
+</body>
+</html>

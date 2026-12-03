@@ -59,6 +59,23 @@ export const COURSES = [
   "Other",
 ];
 
+/* THE US TRIAL (owner 2.12.2026, the first US ad test): us/trial/index.html
+   sends country "United States" and one of these courses (a US teacher's own
+   course name; the game has one US course, "High school business (ages
+   14-18)"). The game then sends the US email and pins the licence to the US
+   lesson (bs-multiplayer trial-licence.js). Any other country is the UK form. */
+export const US_COUNTRY = "United States";
+export const US_COURSES = [
+  "Intro to Business / Principles of Business",
+  "Entrepreneurship",
+  "Marketing",
+  "Accounting",
+  "Personal Finance",
+  "Economics",
+  "Other",
+];
+export function isUs(value) { return clean(value, 40).toLowerCase() === US_COUNTRY.toLowerCase(); }
+
 /* "Your role", as the select on trial/index.html lists it, in its order
    (owner 22.11.2026; a test keeps the two the same). */
 export const ROLES = ["Teacher", "Head of Business", "Curriculum lead", "School leader", "Other"];
@@ -70,7 +87,7 @@ export const ROLES = ["Teacher", "Head of Business", "Curriculum lead", "School 
 export const BUSINESS_TEACHERS = ["1", "2–3", "4–6", "7–10", "more than 10"];
 export const BUSINESS_STUDENTS = ["under 30", "30–100", "100–300", "more than 300"];
 /* "How did you hear about us?" (owner 25.11.2026), required on this form. */
-export const HEARD_FROM = ["Google search", "An email from us", "LinkedIn", "Facebook", "Pearson website", "An AI assistant (ChatGPT, Claude, Gemini)", "A colleague", "A conference or event", "Other"];
+export const HEARD_FROM = ["Google search", "An email from us", "Facebook or Instagram ad", "LinkedIn", "Facebook", "Instagram", "Pearson website", "An AI assistant (ChatGPT, Claude, Gemini)", "A colleague", "A conference or event", "Other"];
 export function oneOf(list, value) { const v = clean(value, 60); return list.includes(v) ? v : ""; }
 
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
@@ -101,13 +118,14 @@ export function check(data) {
     business_teachers: oneOf(BUSINESS_TEACHERS, data.business_teachers),
     business_students: oneOf(BUSINESS_STUDENTS, data.business_students),
     heard_from: oneOf(HEARD_FROM, data.heard_from),
+    ...(isUs(data.country) ? { country: US_COUNTRY } : {}),
   };
   const fields = [];
   if (form.name.length < 2 || !/\p{L}/u.test(form.name)) fields.push("name");
   if (!EMAIL_RE.test(form.email)) fields.push("email");
   if (form.school.length < 2 || !/\p{L}/u.test(form.school) || /[<>{}\[\]]|https?:|@/i.test(form.school)) fields.push("school");
   if (!ROLES.includes(form.role)) fields.push("role");
-  if (!COURSES.includes(form.course)) fields.push("course");
+  if (!(form.country ? US_COURSES : COURSES).includes(form.course)) fields.push("course");
   if (!form.business_teachers) fields.push("business_teachers");
   if (!form.business_students) fields.push("business_students");
   if (!form.heard_from) fields.push("heard_from");
@@ -142,7 +160,7 @@ function cookie(headers, name) {
   const m = String(headers.cookie || headers.Cookie || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
   return m ? m[1].slice(0, 300) : "";
 }
-export function metaLead({ key, email, headers = {}, now = Date.now() }) {
+export function metaLead({ key, email, headers = {}, now = Date.now(), page = "https://thebusiness.school/trial/" }) {
   const user_data = { em: [createHash("sha256").update(String(email).trim().toLowerCase()).digest("hex")] };
   const ip = clientIp(headers), ua = clean(headers["user-agent"] || headers["User-Agent"], 400);
   if (ip) user_data.client_ip_address = ip;
@@ -151,7 +169,7 @@ export function metaLead({ key, email, headers = {}, now = Date.now() }) {
   if (fbp) user_data.fbp = fbp;
   if (fbc) user_data.fbc = fbc;
   return { data: [{ event_name: "Lead", event_time: Math.floor(now / 1000), event_id: leadEventId(key), action_source: "website",
-    event_source_url: "https://thebusiness.school/trial/", user_data, custom_data: { content_name: "trial_licence" } }] };
+    event_source_url: page, user_data, custom_data: { content_name: "trial_licence" } }] };
 }
 async function sendMetaLead(args) {
   const token = process.env.META_CAPI_TOKEN;
@@ -209,7 +227,7 @@ export const handler = async (event) => {
   const outcome = String((answer && answer.outcome) || "");
   console.log(`trial request: ${outcome || "unknown"}`);
   if (outcome === "new" && /^TBS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(answer.key || "") && /^\d{4}-\d{2}-\d{2}$/.test(answer.expires_at || "")) {
-    await sendMetaLead({ key: answer.key, email: form.email, headers: event.headers || {} });
+    await sendMetaLead({ key: answer.key, email: form.email, headers: event.headers || {}, ...(form.country ? { page: "https://thebusiness.school/us/trial/" } : {}) });
     return respond(200, { ok: true, outcome, key: answer.key, lessons: Number(answer.lessons) || 2, expires: answer.expires_at, emailed: !!answer.emailed });
   }
   if (outcome === "existing" || outcome === "email_only") return respond(200, { ok: true, outcome, emailed: !!answer.emailed });

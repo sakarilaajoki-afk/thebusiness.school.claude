@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { handler, setFetch, COURSES, ROLES, BUSINESS_TEACHERS, BUSINESS_STUDENTS, HEARD_FROM, check, clientIp } from "../functions/trial-request.mjs";
+import { handler, setFetch, COURSES, ROLES, BUSINESS_TEACHERS, BUSINESS_STUDENTS, HEARD_FROM, US_COURSES, US_COUNTRY, check, clientIp, metaLead } from "../functions/trial-request.mjs";
 import { bodyFor } from "../functions/submission-created.mjs";
 
 const HTML = readFileSync(new URL("../../trial/index.html", import.meta.url), "utf8");
@@ -201,4 +201,79 @@ test('"How did you hear about us?": the options, required, sent on', async () =>
   await submit({ ...FORM, heard_from: "An AI assistant (ChatGPT, Claude, Gemini)" });
   assert.equal(calls[0].body.heard_from, "An AI assistant (ChatGPT, Claude, Gemini)");
   assert.equal(bodyFor({ form_name: "pilot-application", id: "h1", data: { ...FORM, heard_from: "Facebook" } }).heard_from, "Facebook");
+});
+
+/* THE US TRIAL (owner 2.12.2026, the first US ad test): us/trial/ on the same
+   instant-key flow. The page sends country "United States" and a US course;
+   the function checks the US course list and forwards the country, so the
+   game sends the US email and pins the licence to the US lesson. */
+const US_HTML = readFileSync(new URL("../../us/trial/index.html", import.meta.url), "utf8");
+const US_FORM = { ...FORM, school: "Lincoln High School", email: "pat@lincoln.example", course: "Intro to Business / Principles of Business", heard_from: "Facebook or Instagram ad", country: "United States", role: "Teacher" };
+
+test("the US trial page: US courses, the country, the ad answers, US words; no UK course, no price, no Pearson", () => {
+  const form = US_HTML.slice(US_HTML.indexOf('<form id="application"'), US_HTML.indexOf("</form>"));
+  assert.match(form, /name="us-trial-application"/);
+  assert.match(form, /<input type="hidden" name="country" value="United States">/);
+  const courseSelect = form.slice(form.indexOf('<select id="course"'), form.indexOf("</select>", form.indexOf('<select id="course"')));
+  assert.deepEqual([...courseSelect.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]), US_COURSES, "the select lists exactly the US courses the function accepts");
+  const roleSelect = form.slice(form.indexOf('<select id="role"'), form.indexOf("</select>", form.indexOf('<select id="role"')));
+  assert.deepEqual([...roleSelect.matchAll(/<option value="([^"]+)">/g)].map((m) => m[1]), ROLES, "every role's value is one the game accepts");
+  const heard = form.slice(form.indexOf('<select id="heard-from"'), form.indexOf("</select>", form.indexOf('<select id="heard-from"')));
+  const options = [...heard.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]);
+  for (const o of ["Facebook or Instagram ad", "Instagram", "Google search"]) assert.ok(options.includes(o), o);
+  assert.ok(options.every((o) => HEARD_FROM.includes(o)), "every answer is one the function accepts");
+  assert.ok(!options.includes("Pearson website"));
+  assert.ok(US_HTML.includes('href="https://play.thebusiness.school/us"'), "Start a lesson opens the US door");
+  assert.ok(US_HTML.includes("MONTHS[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0]"), "the expiry the US way");
+  const visible = US_HTML.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(visible, /\blicence\b|\bpupils?\b|GCSE|A level|AQA|Edexcel|Pearson|BTEC|£|\bendorsed\b|\bgrades?\b|follow-up/i);
+  assert.doesNotMatch(US_HTML, /£\s?\d|\$\s?\d|€\s?\d|\bper (pupil|student|year)\b/i, "no prices");
+});
+
+test("a US request: the US course is accepted, the country goes to the game, the Lead names the US page; a UK course on the US form is refused", async () => {
+  const calls = game({ outcome: "new", key: "TBS-AB12-CD34", expires_at: "2027-02-28", lessons: 2, emailed: true });
+  const out = await submit(US_FORM);
+  assert.equal(out.status, 200);
+  assert.equal(out.body.key, "TBS-AB12-CD34");
+  assert.equal(calls[0].body.country, US_COUNTRY);
+  assert.equal(calls[0].body.course, "Intro to Business / Principles of Business");
+  assert.equal(calls[0].body.heard_from, "Facebook or Instagram ad");
+  assert.deepEqual(check({ ...US_FORM, course: "AQA GCSE Business (8132)" }).fields, ["course"], "a UK course is not a US course");
+  assert.deepEqual(check({ ...FORM, course: "Entrepreneurship" }).fields, ["course"], "a US course is not on the UK form");
+  /* the UK form sends no country, exactly as before */
+  const uk = game({ outcome: "new", key: "TBS-AB12-CD34", expires_at: "2027-02-28", lessons: 2, emailed: true });
+  await submit(FORM);
+  assert.ok(!("country" in uk[0].body));
+  assert.equal(metaLead({ key: "TBS-AB12-CD34", email: "a@b.example", page: "https://thebusiness.school/us/trial/" }).data[0].event_source_url, "https://thebusiness.school/us/trial/");
+  assert.equal(metaLead({ key: "TBS-AB12-CD34", email: "a@b.example" }).data[0].event_source_url, "https://thebusiness.school/trial/");
+});
+
+test("the US page's Netlify Forms copy reaches the game with its country when the page could not", () => {
+  const out = bodyFor({ form_name: "us-trial-application", id: "u1", data: { ...US_FORM, handled: "" } });
+  assert.equal(out.country, "United States");
+  assert.equal(out.course, "Intro to Business / Principles of Business");
+  assert.equal(bodyFor({ form_name: "us-trial-application", id: "u2", data: { ...US_FORM, handled: "instant" } }), null);
+  assert.equal(bodyFor({ form_name: "something-else", id: "u3", data: US_FORM }), null);
+});
+
+/* The US pages make no claim the product cannot back (owner 2.12.2026): no
+   follow-up pack, no Fleet, no UK exam boards, no "endorsed", no price, no
+   grades, no lesson length the game does not offer; every page's own text,
+   its scripts included (the live class view's ticker), comments left out. */
+test("the US pages: no follow-up pack, no Fleet, no GCSE or Pearson, no endorsed, no price, no grades, only the game's lesson lengths", () => {
+  for (const page of ["us/index.html", "us/trial/index.html", "us/trial/thanks/index.html", "us/privacy/index.html"]) {
+    const raw = readFileSync(new URL(`../../${page}`, import.meta.url), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(["'])licence\1/g, "").replace(/api\/trial-licence-key/g, "");  /* the request_type value the game reads, never shown */
+    assert.doesNotMatch(raw, /follow-up (pack|lesson)|\bfleet\b|GCSE|A level|\bPearson\b|\bAQA\b|Edexcel|\bendorse|\bpupils?\b|\bgrades?\b|\blicence\b|£\s?\d|\$\s?\d+(\.\d\d)?\s?(per|a|\/)\s?(year|month|student)/i, page);
+    for (const m of raw.matchAll(/(\d+) to (\d+) minutes/g)) assert.ok(["35", "45", "60", "75"].includes(m[1]) && ["35", "45", "60", "75"].includes(m[2]), `${page}: ${m[0]}`);
+  }
+});
+
+/* The US form's fallback ends on the US thank-you page (owner 2.12.2026), never the UK one. */
+test("the US thank-you page: US words, the /us door, no UK links", () => {
+  const page = readFileSync(new URL("../../us/trial/thanks/index.html", import.meta.url), "utf8");
+  assert.match(page, /<html lang="en-US">/);
+  assert.ok(page.includes("Your license key") && page.includes("play.thebusiness.school/us"));
+  assert.doesNotMatch(page, /lesson-map|teacher-guides|for-teachers|3-minute/);
+  assert.ok(US_HTML.includes("'/us/trial/thanks/?type=' + choice") && US_HTML.includes('action="/us/trial/thanks/"'), "the US form ends there");
 });
