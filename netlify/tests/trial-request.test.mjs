@@ -261,10 +261,19 @@ test("the US page's Netlify Forms copy reaches the game with its country when th
    grades, no lesson length the game does not offer; every page's own text,
    its scripts included (the live class view's ticker), comments left out. */
 test("the US pages: no follow-up pack, no Fleet, no GCSE or Pearson, no endorsed, no price, no grades, only the game's lesson lengths", () => {
-  for (const page of ["us/index.html", "us/trial/index.html", "us/privacy/index.html"]) {
+  for (const page of ["us/index.html", "us/trial/index.html", "us/trial/thanks/index.html", "us/privacy/index.html"]) {
     const raw = readFileSync(new URL(`../../${page}`, import.meta.url), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/(["'])licence\1/g, "");  /* the request_type value the game reads, never shown */
+      .replace(/(["'])licence\1/g, "").replace(/api\/trial-licence-key/g, "");  /* the request_type value the game reads, never shown */
     assert.doesNotMatch(raw, /follow-up (pack|lesson)|\bfleet\b|GCSE|A level|\bPearson\b|\bAQA\b|Edexcel|\bendorse|\bpupils?\b|\bgrades?\b|\blicence\b|£\s?\d|\$\s?\d+(\.\d\d)?\s?(per|a|\/)\s?(year|month|student)/i, page);
     for (const m of raw.matchAll(/(\d+) to (\d+) minutes/g)) assert.ok(["35", "45", "60", "75"].includes(m[1]) && ["35", "45", "60", "75"].includes(m[2]), `${page}: ${m[0]}`);
   }
+});
+
+/* The US form's fallback ends on the US thank-you page (owner 2.12.2026), never the UK one. */
+test("the US thank-you page: US words, the /us door, no UK links", () => {
+  const page = readFileSync(new URL("../../us/trial/thanks/index.html", import.meta.url), "utf8");
+  assert.match(page, /<html lang="en-US">/);
+  assert.ok(page.includes("Your license key") && page.includes("play.thebusiness.school/us"));
+  assert.doesNotMatch(page, /lesson-map|teacher-guides|for-teachers|3-minute/);
+  assert.ok(US_HTML.includes("'/us/trial/thanks/?type=' + choice") && US_HTML.includes('action="/us/trial/thanks/"'), "the US form ends there");
 });

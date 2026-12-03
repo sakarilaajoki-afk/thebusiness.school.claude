@@ -124,7 +124,7 @@
 
     <section class="application-section" aria-labelledby="application-title">
       <div class="wrap">
-        <form id="application" name="us-trial-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/trial/thanks/?country=us" class="application-form">
+        <form id="application" name="us-trial-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/us/trial/thanks/" class="application-form">
           <input type="hidden" name="form-name" value="us-trial-application">
           <input type="hidden" name="submission_type" id="submission-type" value="trial">
           <input type="hidden" name="source" value="us-trial-page">
@@ -206,7 +206,7 @@
       const choice = want();
       typeInput.value = choice;
       submitBtn.textContent = choice === 'licence' ? 'Ask about a school license' : 'Get my trial license';
-      form.setAttribute('action', '/trial/thanks/?type=' + choice + '&country=us');
+      form.setAttribute('action', '/us/trial/thanks/?type=' + choice);
     }
     try {
       const asked = new URLSearchParams(location.search).get('want');
