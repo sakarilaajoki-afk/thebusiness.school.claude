@@ -255,3 +255,16 @@ test("the US page's Netlify Forms copy reaches the game with its country when th
   assert.equal(bodyFor({ form_name: "us-trial-application", id: "u2", data: { ...US_FORM, handled: "instant" } }), null);
   assert.equal(bodyFor({ form_name: "something-else", id: "u3", data: US_FORM }), null);
 });
+
+/* The US pages make no claim the product cannot back (owner 2.12.2026): no
+   follow-up pack, no Fleet, no UK exam boards, no "endorsed", no price, no
+   grades, no lesson length the game does not offer; every page's own text,
+   its scripts included (the live class view's ticker), comments left out. */
+test("the US pages: no follow-up pack, no Fleet, no GCSE or Pearson, no endorsed, no price, no grades, only the game's lesson lengths", () => {
+  for (const page of ["us/index.html", "us/trial/index.html", "us/privacy/index.html"]) {
+    const raw = readFileSync(new URL(`../../${page}`, import.meta.url), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(["'])licence\1/g, "");  /* the request_type value the game reads, never shown */
+    assert.doesNotMatch(raw, /follow-up (pack|lesson)|\bfleet\b|GCSE|A level|\bPearson\b|\bAQA\b|Edexcel|\bendorse|\bpupils?\b|\bgrades?\b|\blicence\b|£\s?\d|\$\s?\d+(\.\d\d)?\s?(per|a|\/)\s?(year|month|student)/i, page);
+    for (const m of raw.matchAll(/(\d+) to (\d+) minutes/g)) assert.ok(["35", "45", "60", "75"].includes(m[1]) && ["35", "45", "60", "75"].includes(m[2]), `${page}: ${m[0]}`);
+  }
+});
