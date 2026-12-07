@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e2038">
-  <title>Free trial for US schools | The Business School</title>
-  <meta name="description" content="A live business simulation for high school Business classes. Get a free trial license on screen now: two lessons with your class, no cost.">
+  <title>Rival Firms free trial for your class | The Business School</title>
+  <meta name="description" content="Rival Firms is a classroom business game for high school business classes. Get a free trial license on screen now: two lessons with your class, no cost.">
   <link rel="canonical" href="https://thebusiness.school/us/trial/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Free trial for US schools | The Business School">
-  <meta property="og:description" content="Students run rival car dealerships, live, in one class period. Two free lessons with your class.">
+  <meta property="og:title" content="Rival Firms free trial for your class">
+  <meta property="og:description" content="Your class splits into rival firms and solves short business tasks together. Two free lessons with your class.">
   <meta property="og:url" content="https://thebusiness.school/us/trial/">
-  <meta property="og:image" content="https://thebusiness.school/assets/og-square-1128.png?v=20261128">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://thebusiness.school/assets/tbs-web/us/rival/og-rival-firms.jpg?v=20261207">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -63,7 +65,12 @@
     /* The US trial page (owner 2.12.2026): one screenshot of the US game instead of the UK film. */
     .shot{margin:0;border:1px solid rgba(229,238,244,.28);background:#0e2038}
     .shot img{display:block;width:100%;height:auto}
-    .shot figcaption{padding:10px 14px;color:#c8d9e7;font-size:14px}
+    .shot figcaption{padding:10px 14px;color:#fff;font-size:17px;font-weight:600}
+    .side .shot+.shot{margin-top:18px}
+    @media(max-width:760px){.side .shot+.shot{display:none}}
+    .keybox .pick{color:#fff;font-size:18px}.keybox .pick b{color:var(--mint)}
+    /* The US map behind the US page (the shared style has the Europe one). */
+    .map-page:before{background:linear-gradient(180deg,rgba(14,32,56,.76) 0%,rgba(14,32,56,.84) 35%,rgba(14,32,56,.91) 100%),url('/assets/tbs-web/hero-map-us.jpg') center top/cover no-repeat}
   </style>
 <link rel="stylesheet" href="/assets/tbs-web/buttons.css?v=20261101">
 <link rel="stylesheet" href="/assets/tbs-web/theme.css?v=20261101">
@@ -74,16 +81,14 @@
     <div class="wrap nav">
       <a class="brand" href="/us/"><span class="logo" aria-hidden="true">TBS</span>The Business School</a>
       <nav aria-label="Main navigation">
-        <a href="/us/#how">How it works</a>
-        <a href="https://play.thebusiness.school/demo/group-classroom/?country=us">Teacher Demo</a>
+        <a href="/us/#how">How a lesson runs</a>
         <a href="/us/privacy/">Privacy</a>
         <a class="nav-cta" href="#application">Free trial</a>
       </nav>
       <details class="mnav">
         <summary>Menu</summary>
         <div>
-          <a href="/us/#how">How it works</a>
-          <a href="https://play.thebusiness.school/demo/group-classroom/?country=us">Teacher Demo</a>
+          <a href="/us/#how">How a lesson runs</a>
           <a href="/us/privacy/">Privacy</a>
           <a href="#application">Free trial</a>
         </div>
@@ -95,29 +100,24 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid top">
         <div>
-        <p class="eyebrow">Free trial · high school Business</p>
-        <h1 id="hero-title">Try it with your class: two lessons, no cost.</h1>
-        <p class="hero-copy">Students run rival car dealerships for one class period and solve tasks on the topic you are teaching. They join with a PIN, nothing to install.</p>
+        <p class="eyebrow">Free trial · Rival Firms</p>
+        <h1 id="hero-title">Try Rival Firms with your class: two lessons, no cost.</h1>
+        <p class="hero-copy">Your class splits into rival firms and solves short business tasks together. Students join with a PIN, nothing to install.</p>
         <ul class="uses" aria-label="When teachers use it">
           <li><b>Start a new topic</b><span>Students meet the idea by using it.</span></li>
           <li><b>Review before a test</b><span>The whole topic in one lesson.</span></li>
-          <li><b>Every week through a unit</b><span>Each topic has its own tasks.</span></li>
+          <li><b>30 or 45 minutes</b><span>Eight topics to choose from.</span></li>
         </ul>
         </div>
         <div class="side">
         <figure class="shot">
-          <img src="/assets/tbs-web/us/us26-donow.jpg?v=20261202" width="1366" height="768" alt="A student's Do now screen in the US game: dollars, inventory and the firm's next step">
-          <figcaption>The US game: dollars, sales tax and Indianapolis.</figcaption>
+          <img src="/assets/tbs-web/us/rival/rival-task.webp?v=20261207" width="1600" height="900" alt="A Rival Firms task on a student's screen: the firm works out what a customer pays, with sales tax">
+          <figcaption>The firm answers together.</figcaption>
         </figure>
-          <figure class="testimonial">
-            <blockquote>“They did enjoy it and got really into it.”</blockquote>
-            <figcaption>IB Business class · The International School of Bucharest, Romania</figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>“Overall there was a great buzz and they got very competitive.”</blockquote>
-            <figcaption>Business teacher · a school in Northern Ireland, UK</figcaption>
-          </figure>
-          <a class="more-link" href="/us/#feedback">Read all teacher feedback <span aria-hidden="true">→</span></a>
+        <figure class="shot">
+          <img src="/assets/tbs-web/us/rival/rival-winner.webp?v=20261207" width="1600" height="900" alt="The end of a Rival Firms lesson: the winner podium and the leaderboard">
+          <figcaption>The firm with the most cash wins.</figcaption>
+        </figure>
         </div>
       </div>
     </section>
@@ -137,7 +137,7 @@
           <p class="honeypot"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <h2 id="application-title">Get your free trial license</h2>
-          <p class="form-lead">For high school Business teachers. The trial is two free lessons with your class. It is not a purchase.</p>
+          <p class="form-lead">For high school business teachers. The trial is two free lessons with your class. It is not a purchase.</p>
           <fieldset class="want" id="want-group"><legend>What would you like? *</legend><div class="want-options">
             <label class="want-option"><input type="radio" name="request_type" value="trial" required checked><span><b>A free trial</b> two lessons with my class</span></label>
             <label class="want-option"><input type="radio" name="request_type" value="licence" required><span><b>A school license</b> for the whole year. We will contact you within 48 hours.</span></label>
@@ -169,6 +169,7 @@
               <li>Expires <b id="key-expires"></b></li>
             </ul>
             <a class="button start" href="https://play.thebusiness.school/us" target="_blank" rel="noopener noreferrer">Start a lesson <span aria-hidden="true">→</span></a>
+            <p class="sizes pick">Choose “Teacher”, paste the key, then pick <b>Rival Firms</b>, 30 or 45 min.</p>
             <p class="sizes">With 6 to 40 students the game puts them into teams of three or four at random. With 2 to 5, each student runs their own firm.</p>
             <p class="sent" id="key-sent" hidden></p>
           </div>
