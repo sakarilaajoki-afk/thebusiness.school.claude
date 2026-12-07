@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2038">
 <title>Rival Firms, a classroom business game for high school | The Business School</title>
-<meta name="description" content="Rival Firms is a live classroom business game for high school business classes. The class splits into rival firms and solves short business tasks together. 30 or 45 minutes, students join with a PIN. Free trial for your class.">
+<meta name="description" content="Rival Firms is a classroom business game for high school business classes. The class splits into rival firms, makes business decisions together, and the firm with the most cash wins. 24 lessons, 30 or 45 minutes. Free trial for your class.">
 <link rel="canonical" href="https://thebusiness.school/us/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Business School">
 <meta property="og:title" content="Rival Firms, a classroom business game for high school">
-<meta property="og:description" content="Your class splits into rival firms and solves short business tasks together. 30 or 45 minutes. Free trial for your class.">
+<meta property="og:description" content="Your class splits into rival firms and makes business decisions together. The firm with the most cash wins. Free trial for your class.">
 <meta property="og:url" content="https://thebusiness.school/us/">
-<meta property="og:image" content="https://thebusiness.school/assets/tbs-web/us/rival/og-rival-firms.jpg?v=20261207">
+<meta property="og:image" content="https://thebusiness.school/assets/tbs-web/us/rival/og-rival-firms.jpg?v=20261207b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Rival Firms task on a student's screen">
+<meta property="og:image:alt" content="A Rival Firms task on a student's screen: the firm chooses the better deal">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -93,6 +93,24 @@
   .rf-step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0e2038;color:#fff;font:600 19px 'Roboto Mono',ui-monospace,monospace}
   .rf-step h3{font-size:clamp(26px,2.8vw,34px);font-weight:700;color:#0e2038;line-height:1.12;margin:16px 0 0}
   .rf-step p{font-size:19px;color:#40506e;line-height:1.45;margin-top:12px;max-width:420px}
+  /* the lesson flow */
+  .rf-flow{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:44px}
+  .rf-flow li{background:#fff;border:1px solid #dbe2ec;border-radius:8px;overflow:hidden;box-shadow:0 2px 9px rgba(14,32,56,.06)}
+  .rf-flow img{display:block;width:100%;height:auto;border-bottom:1px solid #e3e9f1}
+  .rf-flow .t{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:18px 20px 20px}
+  .rf-flow .n{display:grid;place-items:center;width:40px;height:40px;background:#0e2038;color:#fff;font:600 18px 'Roboto Mono',ui-monospace,monospace}
+  .rf-flow h3{font-size:clamp(22px,2.2vw,26px);font-weight:700;color:#0e2038;line-height:1.15}
+  .rf-flow p{grid-column:2;font-size:17.5px;color:#40506e;line-height:1.42}
+  .rf-flow .loop{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:24px 30px;background:#0e2038;color:#fff;border:0}
+  .rf-flow .loop b{flex:none;font:700 clamp(26px,3.2vw,38px)/1.05 'Inter',system-ui,sans-serif;letter-spacing:-.03em;color:#8ff0c4}
+  .rf-flow .loop span{font-size:clamp(18px,1.9vw,21px);font-weight:600;line-height:1.3}
+  /* teacher quotes */
+  .rf-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+  .rf-quotes figure{margin:0;padding:24px 24px 22px;background:#fff;border:1px solid #dbe2ec;border-top:3px solid #0a6b73;border-radius:8px;box-shadow:0 2px 9px rgba(14,32,56,.06)}
+  .rf-quotes blockquote{font:500 21px/1.35 'Inter',system-ui,sans-serif;color:#0e2038}
+  .rf-quotes figcaption{margin-top:16px;font-size:15px;color:#40506e;line-height:1.4}
+  .rf-quotes figcaption b{display:block;color:#0e2038;font-size:16px}
+  .rf-qnote{margin-top:18px;font-size:15px;color:#65728c}
   /* topics */
   .rf-topics{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
   .rf-topics li{display:flex;align-items:center;min-height:92px;padding:18px 20px;background:#fff;border:1px solid #dbe2ec;border-top:3px solid #0a6b73;border-radius:8px;font-size:20px;font-weight:600;color:#0e2038;line-height:1.2;box-shadow:0 2px 9px rgba(14,32,56,.06)}
@@ -138,7 +156,8 @@
     .rf-step p{max-width:none}
     .rf-steps{gap:44px}
     .rf-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .rf-formats,.rf-tech{grid-template-columns:1fr}
+    .rf-formats,.rf-tech,.rf-flow,.rf-quotes{grid-template-columns:1fr}
+    .rf-flow .loop{flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px}
   }
   @media(max-width:560px){
     .rf-in{padding:0 16px}
@@ -196,38 +215,34 @@
   <div class="txt">
     <span class="eye">High school business · Ages 14 to 18</span>
     <h1>Rival Firms</h1>
-    <p class="sub">The business game your whole class plays in one period.</p>
+    <p class="sub">Your class splits into rival firms and makes business decisions together. The firm with the most cash wins.</p>
     <div class="cta"><a class="rf-btn" href="/us/trial/">Start a free trial</a></div>
     <p class="note">Two free lessons with your class. Nothing to install.</p>
   </div>
-  <div class="rf-frame"><div class="rf-shot"><img src="/assets/tbs-web/us/rival/rival-task.webp?v=20261207" width="1600" height="900" alt="A Rival Firms task on a student's screen: the firm works out what a customer pays, with sales tax"></div></div>
+  <div class="rf-frame"><div class="rf-shot"><img src="/assets/tbs-web/us/rival/rf2-task.webp?v=20261207b" width="1600" height="900" alt="A Rival Firms task on a student's screen: three buyers want the same car, the firm chooses which deal to take and each student locks an answer"></div></div>
 </section>
 
-<div class="rf-strip"><span><b>30 or 45</b> minutes</span><span>Dollars and <b>sales tax</b></span><span>Students join with a <b>PIN</b></span><span><b>24</b> lessons</span></div>
+<div class="rf-strip"><span><b>30 or 45</b> minutes</span><span><b>2</b> levels</span><span>Students join with a <b>PIN</b></span><span><b>24</b> lessons</span></div>
 
-<!-- HOW A LESSON RUNS -->
+<!-- HOW A LESSON RUNS: the whole lesson in order (final design 7.12.2026) -->
 <section id="how" class="rf-sec">
   <div class="rf-in">
     <span class="rf-k">How a lesson runs</span>
-    <h2 class="rf-h2">Four steps. The clock runs it for you.</h2>
-    <div class="rf-steps">
-      <div class="rf-step">
-        <div class="rf-step-t"><div class="n">1</div><h3>Students join with a PIN</h3><p>You open the game in your browser. Students join on their own devices.</p></div>
-        <div class="rf-shot"><img src="/assets/tbs-web/us/rival/rival-lobby.webp?v=20261207" width="1600" height="900" alt="The teacher's waiting room: the game PIN and the students who have joined" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="rf-step">
-        <div class="rf-step-t"><div class="n">2</div><h3>Firms solve a task together</h3><p>Each student locks an answer. Most votes is the firm’s answer. Right adds cash. Wrong costs half.</p></div>
-        <div class="rf-shot"><img src="/assets/tbs-web/us/rival/rival-reveal.webp?v=20261207" width="1600" height="900" alt="The reveal after a task: the firm's answer, the right answer, the cash it won and why" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="rf-step">
-        <div class="rf-step-t"><div class="n">3</div><h3>Each role buys one thing</h3><p>CEO, Sales &amp; Marketing, Finance and Operations each choose: staff, marketing, an investment, or sabotage on a rival.</p></div>
-        <div class="rf-shot"><img src="/assets/tbs-web/us/rival/rival-decision.webp?v=20261207" width="1600" height="900" alt="A decision point: the CEO chooses staff for the firm, and the firm sees its cash left" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="rf-step">
-        <div class="rf-step-t"><div class="n">4</div><h3>The firm with the most cash wins</h3><p>Final questions, then the podium. Each student can download a summary.</p></div>
-        <div class="rf-shot"><img src="/assets/tbs-web/us/rival/rival-winner.webp?v=20261207" width="1600" height="900" alt="The end of the lesson: the winner podium, the leaderboard and the student's own firm summary" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
+    <h2 class="rf-h2">One lesson, start to finish.</h2>
+    <p class="rf-lead">The clock runs it for you.</p>
+    <ol class="rf-flow">
+      <li><img src="/assets/tbs-web/us/rival/rf2-setup.webp?v=20261207b" width="1600" height="900" alt="The teacher's setup card: the level, the topic, the lesson and 30 or 45 minutes" loading="lazy" decoding="async"><div class="t"><div class="n">1</div><h3>You set up</h3><p>Pick the level, a topic, a lesson and 30 or 45 minutes. A game PIN shows on your screen.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-lobby.webp?v=20261207b" width="1600" height="900" alt="The teacher's waiting room: the game PIN and the students who have joined" loading="lazy" decoding="async"><div class="t"><div class="n">2</div><h3>Students join</h3><p>They type the PIN and a first name. Each student gets a firm and a role.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-tutorial.webp?v=20261207b" width="1600" height="900" alt="A slide of the student tutorial: a character points at the real task screen" loading="lazy" decoding="async"><div class="t"><div class="n">3</div><h3>A short tutorial</h3><p>Six slides show students how to play.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-task.webp?v=20261207b" width="1600" height="900" alt="A task on a student's screen: three buyers want the same car and the firm chooses which deal to take" loading="lazy" decoding="async"><div class="t"><div class="n">4</div><h3>A task</h3><p>Every firm gets the same business decision. Each student locks an answer. Most votes is the firm’s answer.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-reveal.webp?v=20261207b" width="1600" height="900" alt="The reveal: the right answer, the reason and the cash the firm won" loading="lazy" decoding="async"><div class="t"><div class="n">5</div><h3>The reveal</h3><p>The right answer shows for every firm at once. Right adds cash. Wrong costs half.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-decision.webp?v=20261207b" width="1600" height="900" alt="A decision point: the CEO chooses a lawyer for the firm, and two cards open at a later decision" loading="lazy" decoding="async"><div class="t"><div class="n">6</div><h3>A decision point</h3><p>One minute. Each role buys one thing: staff, marketing, an investment, or sabotage on a rival. New cards open every time.</p></div></li>
+      <li class="loop"><b>Task, task, decision.</b><span>Then again. About 12 tasks and 5 decisions in 45 minutes.</span></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-alert.webp?v=20261207b" width="1600" height="900" alt="A sabotage alert on a student's screen: a rival firm ran bad press on the firm, and the cash it lost" loading="lazy" decoding="async"><div class="t"><div class="n">7</div><h3>Sabotage alert</h3><p>A firm that is hit sees who did it. A lawyer blocks it.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-finals.webp?v=20261207b" width="1600" height="900" alt="A final question: a short calculation with four answers" loading="lazy" decoding="async"><div class="t"><div class="n">8</div><h3>Final questions</h3><p>Five short calculations. The result goes to the firm’s cash.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-winner.webp?v=20261207b" width="1600" height="900" alt="The winner podium in the firms' colors and the leaderboard" loading="lazy" decoding="async"><div class="t"><div class="n">9</div><h3>The winner</h3><p>The firm with the most cash wins.</p></div></li>
+      <li><img src="/assets/tbs-web/us/rival/rf2-summary.webp?v=20261207b" width="1600" height="900" alt="A student's end screen: the podium, the leaderboard and the firm's own summary to download" loading="lazy" decoding="async"><div class="t"><div class="n">10</div><h3>Reports</h3><p>Each student can download a summary of their firm. You get a report on every task.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -247,11 +262,11 @@
       <li>Profit margins</li>
     </ul>
     <div class="rf-formats">
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-choice.webp?v=20261207" width="1600" height="900" alt="A multiple-choice task: how much cash came in this week" loading="lazy" decoding="async"><figcaption><b>Choose one</b><span>Or type the number.</span></figcaption></figure>
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-pick2.webp?v=20261207" width="1600" height="900" alt="A pick 2 task: which two statements are true about this sale" loading="lazy" decoding="async"><figcaption><b>Pick 2</b><span>Which two are true?</span></figcaption></figure>
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-order.webp?v=20261207" width="1600" height="900" alt="A put in order task: the firm orders four sales by cash in" loading="lazy" decoding="async"><figcaption><b>Put in order</b><span>Tap 1, 2, 3, 4.</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-task2.webp?v=20261207b" width="1600" height="900" alt="A task: the firm chooses the best move from the numbers" loading="lazy" decoding="async"><figcaption><b>Which deal?</b><span>The firm has to work the numbers.</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-pick2.webp?v=20261207b" width="1600" height="900" alt="A pick 2 task: which two statements are true" loading="lazy" decoding="async"><figcaption><b>Pick 2</b><span>Which two are true?</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-order.webp?v=20261207b" width="1600" height="900" alt="A put in order task: the firm puts four options in order" loading="lazy" decoding="async"><figcaption><b>Put in order</b><span>Tap 1, 2, 3, 4.</span></figcaption></figure>
     </div>
-    <p class="rf-more">Some tasks ask the firm to <b>choose, then say why</b>.</p>
+    <p class="rf-more">Two levels: <b>Ages 14-15</b> and <b>Ages 16-18</b>. Every answer is a firm decision, so students have to talk and agree.</p>
   </div>
 </section>
 
@@ -261,9 +276,9 @@
     <span class="rf-k">For the teacher</span>
     <h2 class="rf-h2">You see every firm, live.</h2>
     <div class="rf-formats">
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-live.webp?v=20261207" width="1600" height="900" alt="The teacher's live view: the task, which firms were right and the leaderboard" loading="lazy" decoding="async"><figcaption><b>Live view</b><span>Safe to project. Pause or stop any time.</span></figcaption></figure>
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-answers.webp?v=20261207" width="1600" height="900" alt="The teacher's answers page: the right answer, the common mistake and each firm's answer" loading="lazy" decoding="async"><figcaption><b>Answers</b><span>The right answer and why. Only on your screen.</span></figcaption></figure>
-      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rival-report.webp?v=20261207" width="1600" height="900" alt="The teacher's report: final cash and where each firm's cash came from" loading="lazy" decoding="async"><figcaption><b>Report</b><span>Every task, every firm. Ready to print.</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-live.webp?v=20261207b" width="1600" height="900" alt="The teacher's live view: the task, the clock, a live chart of each firm's cash and the leaderboard" loading="lazy" decoding="async"><figcaption><b>Live view</b><span>A live chart of every firm’s cash. Safe to project. Pause or stop any time.</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-answers.webp?v=20261207b" width="1600" height="900" alt="The teacher's answers page: the right answer, the typical trap and each firm's answer" loading="lazy" decoding="async"><figcaption><b>Answers</b><span>The right answer, the typical trap and why. Only on your own screen.</span></figcaption></figure>
+      <figure class="rf-card"><img src="/assets/tbs-web/us/rival/rf2-report.webp?v=20261207b" width="1600" height="900" alt="The teacher's report: final cash and where each firm's cash came from" loading="lazy" decoding="async"><figcaption><b>Report</b><span>Every task, the right answer and what each firm answered.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -285,6 +300,20 @@
       <li><b>A PIN and a first name</b><span>No email addresses, no passwords.</span></li>
       <li><b>Student privacy</b><span>No student accounts. <a href="/us/privacy/">Read how we keep data</a>.</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- TEACHER QUOTES: from the UK classroom game, said so (owner 7.12.2026) -->
+<section class="rf-sec" style="padding-top:0">
+  <div class="rf-in">
+    <span class="rf-k">From the classroom</span>
+    <h2 class="rf-h2">Teachers about The Business School</h2>
+    <div class="rf-quotes">
+      <figure><blockquote>&ldquo;As a Business teacher, I cannot recommend this enough&mdash;my students love it!&rdquo;</blockquote><figcaption><b>Gabriela Oana Ursache</b>Business and Economics Teacher &middot; Bucharest Beirut International School, Romania</figcaption></figure>
+      <figure><blockquote>&ldquo;The final group to play LOVED it and asked to play again&rdquo;</blockquote><figcaption><b>Vanessa Harrison</b>Head of Business &middot; Dame Allan&rsquo;s School, Newcastle</figcaption></figure>
+      <figure><blockquote>&ldquo;We are really enjoying it and appreciate the opportunity.&rdquo;</blockquote><figcaption><b>Lyn Pryde</b>Head of Business &middot; Gulf English School, Kuwait</figcaption></figure>
+    </div>
+    <p class="rf-qnote">From teachers using The Business School&rsquo;s UK classroom game.</p>
   </div>
 </section>
 
@@ -346,7 +375,11 @@
       </details>
       <details>
         <summary>Who is it for?<span>＋</span></summary>
-        <p>High school business classes, ages 14 to 18.</p>
+        <p>High school business classes. There are two levels: Ages 14-15 and Ages 16-18.</p>
+      </details>
+      <details>
+        <summary>How many lessons are there?<span>＋</span></summary>
+        <p>24. Eight topics with three lessons each.</p>
       </details>
       <details>
         <summary>How long is a lesson?<span>＋</span></summary>
@@ -358,7 +391,7 @@
       </details>
       <details>
         <summary>What business do the firms run?<span>＋</span></summary>
-        <p>A car dealership. The tasks use its numbers: car prices, trade-ins and sales tax.</p>
+        <p>A car dealership. Every firm starts with the same cash.</p>
       </details>
       <details>
         <summary>Do students need accounts?<span>＋</span></summary>
