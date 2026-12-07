@@ -277,3 +277,27 @@ test("the US thank-you page: US words, the /us door, no UK links", () => {
   assert.doesNotMatch(page, /lesson-map|teacher-guides|for-teachers|3-minute/);
   assert.ok(US_HTML.includes("'/us/trial/thanks/?type=' + choice") && US_HTML.includes('action="/us/trial/thanks/"'), "the US form ends there");
 });
+
+/* A clear route straight to the game (owner 7.12.2026): the key screen and the
+   thank-you page each have one Start a lesson button that opens the US door
+   with the key in the #fragment (never sent to a server), and the form says
+   where the teacher's own details go (US privacy page, #teachers). */
+test("the US key screens: one Start button to the US door carrying the key in the #fragment; the privacy page names the teacher's data", () => {
+  const thanks = readFileSync(new URL("../../us/trial/thanks/index.html", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../../us/privacy/index.html", import.meta.url), "utf8");
+  for (const [html, id] of [[US_HTML, "key-start"], [thanks, "key-door"]]) {
+    assert.match(html, new RegExp(`<a class="button start" id="${id}" href="https://play\\.thebusiness\\.school/us"`), id + " is a Start button to the US door");
+    assert.ok(html.includes(`document.getElementById('${id}').href = 'https://play.thebusiness.school/us#key=' + encodeURIComponent(out.key);`), id + " carries the key in the fragment");
+    assert.doesNotMatch(html, /play\.thebusiness\.school\/us\?[^"']*key=/, "never the key in a query string");
+    const box = html.slice(html.indexOf(`id="${id}"`));
+    assert.match(box, /^[^>]*>Open the game </, id + " reads Open the game");
+    const steps = [...box.slice(0, box.indexOf("</ol>")).matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+    assert.deepEqual(steps, ["Open it on the classroom screen and choose “Teacher”", "Paste your key, then pick the topic and 30 or 45 minutes", "Students join with the PIN on your screen"], id + ": three short steps");
+  }
+  assert.ok(thanks.includes("document.getElementById('keybox').hidden = false;\n        document.getElementById('while-label')"), "a trial's thank-you page shows the button and steps before the key arrives");
+  assert.match(US_HTML, /<a href="\/us\/privacy\/#teachers">/, "the form links to what happens to the teacher's details");
+  assert.match(privacy, /id="teachers"/);
+  for (const word of ["Frankfurt", "Neon", "Netlify", "Resend", "Meta", "one-way hash", "PostHog", "Accept"]) assert.ok(privacy.includes(word), "US privacy names " + word);
+  assert.match(privacy, /id="cookies"/, "the US cookie bar's link has a target");
+  assert.ok(readFileSync(new URL("../../consent.js", import.meta.url), "utf8").includes("/us/privacy/#cookies"), "US pages' cookie bar points at the US privacy page");
+});

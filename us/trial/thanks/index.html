@@ -34,7 +34,7 @@
     .thanks .from{margin:16px auto 0;max-width:600px;text-wrap:balance;color:var(--pale);font-size:16px;line-height:1.55}
     .thanks .from b{color:#fff;font-weight:600;overflow-wrap:anywhere}
     .thanks .eyebrow{margin-top:54px}
-    .while{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;text-align:left}
+    .while{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-left:auto;margin-right:auto;gap:14px;margin-top:18px;text-align:left}
     .while a{display:block;padding:18px 18px 20px;border:1px solid rgba(229,238,244,.28);border-top:2px solid var(--mint);background:rgba(10,20,38,.5);color:var(--pale);text-decoration:none;transition:border-color .2s,background .2s}
     .while a:hover,.while a:focus-visible{background:rgba(10,107,115,.34);border-color:var(--mint);outline:0}
     .while b{display:block;color:#fff;font:600 20px/1.25 Fraunces,Georgia,serif}
@@ -44,18 +44,20 @@
     .reach a{color:var(--mint);text-underline-offset:4px;overflow-wrap:anywhere}
     /* The trial licence key, shown as soon as it is made. */
     .keybox{margin:30px auto 0;max-width:560px;padding:26px 26px 24px;border:1px solid rgba(229,238,244,.28);border-top:2px solid var(--mint);background:rgba(10,20,38,.62);text-align:left}
-    .keybox[hidden]{display:none}
+    .keybox[hidden],.keyrow[hidden],.keybox .label[hidden]{display:none}
     .keybox .label{margin:0;color:var(--mint);font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
     .keyrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
     .keyrow code{color:#fff;font:600 clamp(26px,5.6vw,36px)/1.1 'Roboto Mono',ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap}
     .keyrow button{flex:none;padding:11px 20px;border:1px solid var(--mint);background:transparent;color:#fff;font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer}
     .keyrow button:hover,.keyrow button:focus-visible{background:rgba(10,107,115,.5);outline:0}
     .keybox .sent{margin:12px 0 0;color:var(--pale);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
-    .keybox ol{margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(229,238,244,.2);list-style:none;counter-reset:step}
+    .keybox ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:step}
     .keybox li{position:relative;margin:0 0 10px;padding-left:34px;color:#fff;font-size:17px;line-height:1.45;counter-increment:step}
     .keybox li::before{content:counter(step);position:absolute;left:0;top:0;color:var(--mint);font:600 19px/1.35 Fraunces,Georgia,serif}
     .keybox a{color:var(--mint);text-underline-offset:4px}
     .keybox .film{margin:16px 0 0;font-size:17px}
+    .keybox a.button.start{display:block;margin-top:20px;padding:17px 28px;color:#fff;text-align:center;text-decoration:none;font-size:19px}
+    .keybox .label[hidden]+.keyrow[hidden]+.sent[hidden]+a.button.start{margin-top:0}
     @media(max-width:480px){.keybox{padding:22px 18px 20px}.keyrow{flex-direction:column;align-items:flex-start}}
     @media(max-width:760px){.while{grid-template-columns:1fr}.thanks{padding-top:54px;padding-bottom:60px}.thanks .eyebrow{margin-top:42px}}
     /* The US map behind the US page (the shared style has the Europe one). */
@@ -91,12 +93,13 @@
       <p class="from" id="thanks-step">It comes from <b>support@thebusiness.school</b>.<br>If you can’t see it, please check your junk folder.<br>If you asked about a school license, we will contact you within 48 hours.</p>
 
       <div class="keybox" id="keybox" hidden>
-        <p class="label" id="key-label">Your license key</p>
-        <div class="keyrow"><code id="key-value"></code><button type="button" id="key-copy">Copy</button></div>
+        <p class="label" id="key-label" hidden>Your license key</p>
+        <div class="keyrow" id="key-row" hidden><code id="key-value"></code><button type="button" id="key-copy">Copy</button></div>
         <p class="sent" id="key-sent" hidden></p>
+        <a class="button start" id="key-door" href="https://play.thebusiness.school/us" target="_blank" rel="noopener noreferrer">Open the game <span aria-hidden="true">→</span></a>
         <ol>
-          <li>Go to <a id="key-door" href="https://play.thebusiness.school/us" target="_blank" rel="noopener noreferrer">play.thebusiness.school/us</a></li>
-          <li>Choose “Teacher” and paste the key</li>
+          <li>Open it on the classroom screen and choose “Teacher”</li>
+          <li>Paste your key, then pick the topic and 30 or 45 minutes</li>
           <li>Students join with the PIN on your screen</li>
         </ol>
       </div>
@@ -121,6 +124,9 @@
       if (type === 'trial') {
         title.textContent = 'Your trial request is in';
         step.innerHTML = 'It comes from <b>support@thebusiness.school</b>.<br>If you can’t see it, please check your junk folder.';
+        /* Owner 7.12.2026 (teachers request a key, then never play): the button and the three steps at once; the key joins them when it arrives. */
+        document.getElementById('keybox').hidden = false;
+        document.getElementById('while-label').textContent = 'Before the lesson';
         showKey();
       } else if (type === 'licence') {
         title.textContent = 'Your school license request is in';
@@ -147,6 +153,8 @@
         }
         function fill(out) {
           document.getElementById('key-value').textContent = out.key;
+          /* Straight into the game with the key filled in; the #fragment never reaches a server. */
+          document.getElementById('key-door').href = 'https://play.thebusiness.school/us#key=' + encodeURIComponent(out.key);
           if (window.tbsConsent) window.tbsConsent.trial({ key: out.key, email: held.email });
           title.textContent = 'Your trial license is ready';
           lead.hidden = true;
@@ -162,7 +170,8 @@
             var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 2000); };
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.key).then(done, function () {});
           });
-          document.getElementById('keybox').hidden = false;
+          document.getElementById('key-label').hidden = false;
+          document.getElementById('key-row').hidden = false;
         }
         ask();
       }
