@@ -58,6 +58,20 @@
     .result .quote{margin:22px 0 0;color:var(--pale);font-size:16px}
     .result .quote a{color:var(--mint);text-underline-offset:4px;overflow-wrap:anywhere}
     @media(max-width:480px){.keybox{padding:22px 18px 20px}.keyrow{flex-direction:column;align-items:flex-start}}
+    .howto{margin:22px 0 0;display:flex;align-items:center;gap:16px;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+    .howto img{width:200px;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid rgba(229,238,244,.28);display:block}
+    .howto .thumb{position:relative;flex:none}
+    .howto .play{position:absolute;inset:0;display:grid;place-items:center}
+    .howto .play span{width:44px;height:44px;border-radius:50%;background:rgba(10,20,38,.78);border:2px solid var(--mint);display:grid;place-items:center}
+    .howto .play span::before{content:"";margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+    .howto b{display:block;font-size:18px;color:#fff}
+    .howto small{display:block;margin-top:4px;color:var(--pale);font-size:15px}
+    .howto:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+    .vbox{position:fixed;inset:0;z-index:50;background:rgba(4,10,20,.88);display:grid;place-items:center;padding:16px}
+    .vbox[hidden]{display:none}
+    .vbox video{width:min(1100px,100%);max-height:86vh;background:#000}
+    .vbox button{position:absolute;top:14px;right:16px;background:none;border:1px solid rgba(229,238,244,.5);color:#fff;font:600 16px Inter,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
+    @media(max-width:480px){.howto{flex-direction:column;align-items:flex-start}.howto img{width:100%}}
   </style>
 <link rel="stylesheet" href="/assets/tbs-web/buttons.css?v=20261101">
 <link rel="stylesheet" href="/assets/tbs-web/theme.css?v=20261101">
@@ -183,7 +197,16 @@
             <p class="sizes">With 6 to 40 students the game puts them into teams of three or four at random. With 2 to 5, each student runs their own firm.</p>
             <p class="sent" id="key-sent" hidden></p>
           </div>
+          <button type="button" class="howto" id="howto-open" aria-haspopup="dialog">
+            <span class="thumb"><img src="/assets/tbs-web/teacher-explainer-v13.jpg" alt="" width="200" height="113" loading="lazy"><span class="play" aria-hidden="true"><span></span></span></span>
+            <span><b>How a lesson runs</b><small>3-minute video</small></span>
+          </button>
           <p class="quote">Want it for your whole school? Ask us for a quote: <a href="mailto:support@thebusiness.school">support@thebusiness.school</a></p>
+        </div>
+
+        <div class="vbox" id="howto-box" role="dialog" aria-modal="true" aria-label="How a lesson runs" hidden>
+          <button type="button" id="howto-close">Close</button>
+          <video id="howto-video" controls playsinline preload="none" poster="/assets/tbs-web/teacher-explainer-v13.jpg"><source src="/assets/tbs-web/teacher-explainer-v13.mp4" type="video/mp4"></video>
         </div>
 
         <div class="result" id="trial-note" tabindex="-1" hidden>
@@ -196,6 +219,18 @@
     </section>
   </main>
   <footer><div class="wrap">The Business School · TBS Education Ltd Oy</div></footer>
+  <script>
+    (function () {
+      var open = document.getElementById('howto-open'), box = document.getElementById('howto-box'),
+          video = document.getElementById('howto-video'), close = document.getElementById('howto-close');
+      if (!open || !box || !video) return;
+      function shut() { try { video.pause(); } catch (_) {} box.hidden = true; open.focus(); }
+      open.addEventListener('click', function () { box.hidden = false; close.focus(); try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (_) {} });
+      close.addEventListener('click', shut);
+      box.addEventListener('click', function (e) { if (e.target === box) shut(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) shut(); });
+    })();
+  </script>
   <script>
     const form = document.getElementById('application');
     /* The thank-you page (the fallback below) shows the trial licence key as
