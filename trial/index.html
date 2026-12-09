@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/trial/style.css?v=20261111">
+  <link rel="stylesheet" href="/trial/style.css?v=20261209">
   <style>
     /* Topic product copy (draft). Same look as the live page; only the lines below are new. */
     .lesson-lines{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:660px}
@@ -136,6 +136,11 @@
 
     <section class="application-section" aria-labelledby="application-title">
       <div class="wrap">
+        <div class="quick-start" aria-labelledby="quick-title">
+          <h2 id="quick-title">Start your free trial now</h2>
+          <p>Sign in with your school Google or Microsoft account. Your class can play straight away.</p>
+          <a class="button quick-btn" href="https://play.thebusiness.school/?teacher=1">Sign in with Google or Microsoft</a>
+        </div>
         <form id="application" name="pilot-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/trial/thanks/" class="application-form">
           <input type="hidden" name="form-name" value="pilot-application">
           <input type="hidden" name="submission_type" id="submission-type" value="trial">
@@ -147,7 +152,7 @@
           <input type="hidden" name="utm_campaign" id="utm-campaign" value="">
           <p class="honeypot"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-          <h2 id="application-title">Request a trial or a licence</h2>
+          <h2 id="application-title">Or fill in the form</h2>
           <p class="form-lead">For Business teachers and school leaders. The trial is two free lessons with your class. It is not a purchase.</p>
           <fieldset class="want" id="want-group"><legend>What would you like? *</legend><div class="want-options">
             <label class="want-option"><input type="radio" name="request_type" value="trial" required checked><span><b>A free trial</b> two lessons with my class</span></label>
@@ -235,6 +240,7 @@
     function longDate(iso) { const p = String(iso).split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
     function show(panel) {
       form.hidden = true;
+      document.querySelector('.quick-start').hidden = true;
       document.getElementById('followup').hidden = true;
       panel.hidden = false;
       panel.scrollIntoView({ block: 'start' });
