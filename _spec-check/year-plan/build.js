@@ -171,8 +171,6 @@ h1{font-size:26px;line-height:1.15;font-weight:700;margin:6px 0 4px;letter-spaci
 .dark{background:#0e2038;border-color:#0e2038;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .dark .big{font-size:46px;font-weight:700;color:#5fd6c8;line-height:1}
 .dark .cap{font-size:15px;font-weight:600;margin-top:6px}
-.taster{margin-top:12px;display:flex;align-items:center;gap:12px;background:#e3f1f1;border:1px solid #bfe0df;border-radius:9px;padding:9px 12px;font-size:15px;line-height:1.3}
-.taster b{flex:0 0 auto;background:#0a6b73;color:#fff;border-radius:6px;padding:3px 9px;font-size:14px}
 .foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:12.5px;color:#40506e;font-weight:600}
 </style></head><body><div class="page"><div class="in">
 <div class="kick">UK Motor Trade · Year plan</div>
@@ -182,7 +180,6 @@ h1{font-size:26px;line-height:1.15;font-weight:700;margin:6px 0 4px;letter-spaci
 <div class="grid">${y1.map(cell).join('')}<div class="mo dark"><div class="big">${res.lessons}</div><div class="cap">game lessons</div></div></div>
 <div class="yr">Year 2</div>
 <div class="grid">${y2.map(cell).join('')}<div class="mo dark"><div class="cap">Apr to Jun</div><div class="cap">Revision and exams</div></div></div>
-<p class="taster"><b>10-minute game</b><span>Play it any time, as a starter or for revision.</span></p>
 </div><div class="foot"><span>Months are a guide: use each lesson when you teach its topic.</span><span>play.thebusiness.school</span></div></div></body></html>`;
 }
 
