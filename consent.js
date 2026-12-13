@@ -70,7 +70,7 @@
     bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie choice');
     bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding:10px 16px;background:#fff;color:#16233f;border-top:1px solid #dce3ed;box-shadow:0 -4px 16px rgba(14,32,56,.06);font:14px/1.4 Inter,system-ui,sans-serif';
     var btn = 'min-width:96px;padding:8px 16px;border-radius:6px;border:1px solid #0e2038;background:#fff;color:#0e2038;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer';
-    bar.innerHTML = '<p style="margin:0;flex:1 1 260px;max-width:620px">We use cookies to see how teachers find and use the site. Accept or decline. <a href="/privacy/#cookies" style="color:#0a6b73;text-underline-offset:3px">Privacy</a></p>'
+    bar.innerHTML = '<p style="margin:0;flex:1 1 260px;max-width:620px">We use cookies to see how teachers find and use the site. Accept or decline. <a href="' + (/^\/us\//.test(location.pathname) ? '/us/privacy/#cookies' : '/privacy/#cookies') + '" style="color:#0a6b73;text-underline-offset:3px">Privacy</a></p>'
       + '<span style="display:flex;gap:8px"><button type="button" data-c="yes" style="' + btn + '">Accept</button><button type="button" data-c="no" style="' + btn + '">Decline</button></span>';
     bar.addEventListener('click', function (e) { var c = e.target && e.target.getAttribute && e.target.getAttribute('data-c'); if (c) choose(c === 'yes'); });
     document.body.appendChild(bar);
