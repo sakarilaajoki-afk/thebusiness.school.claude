@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e2038">
   <title>Request a trial | The Business School</title>
-  <meta name="description" content="The free trial is the live group simulation, with topic tasks for your exam topic. Request a free trial of two lessons with your class, or a school licence for the full year.">
+  <meta name="description" content="The free trial is the live group simulation, with board meetings on your exam topic. Request a free trial of two lessons with your class, or a school licence for the full year.">
   <link rel="canonical" href="https://thebusiness.school/trial/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Request a trial | The Business School">
-  <meta property="og:description" content="The free trial is the live group simulation, with topic tasks for your exam topic.">
+  <meta property="og:description" content="The free trial is the live group simulation, with board meetings on your exam topic.">
   <meta property="og:url" content="https://thebusiness.school/trial/">
   <meta property="og:image" content="https://thebusiness.school/assets/og-square-1128.png?v=20261128">
   <meta name="twitter:card" content="summary">
@@ -101,13 +101,13 @@
         <div>
         <p class="eyebrow">Free trial · live classroom simulation</p>
         <h1 id="hero-title">Try it with your class: two lessons, no cost.</h1>
-        <p class="hero-copy">Pupils run rival firms for one lesson and solve tasks on the topic you are teaching. They join with a PIN, nothing to install.</p>
+        <p class="hero-copy">Pupils run rival firms for one lesson, with a board meeting on your topic every round. They join with a PIN, nothing to install.</p>
         <ul class="uses" aria-label="When teachers use it">
           <li><b>Start a new topic</b><span>Pupils meet the idea by using it.</span></li>
           <li><b>Revision before mocks and exams</b><span>The whole topic in one lesson.</span></li>
-          <li><b>Every week through a unit</b><span>Each lesson has its own tasks.</span></li>
+          <li><b>Every week through a unit</b><span>Each lesson has its own questions.</span></li>
         </ul>
-        <p class="hero-copy after-trial">After the trial, a school licence covers every Business teacher, unlimited lessons, for a full year.</p>
+        <p class="hero-copy after-trial">After the trial, a school licence covers every Business teacher, unlimited lessons, for a full year. The 10-minute game stays free, three a month.</p>
         <p class="hero-copy after-trial" style="margin-top:8px">Budget already spent? Order now, pay from April.</p>
         </div>
         <div class="side">
@@ -185,6 +185,7 @@
               <li>Expires <b id="key-expires"></b></li>
             </ul>
             <a class="button start" href="https://play.thebusiness.school/" target="_blank" rel="noopener noreferrer">Start a lesson <span aria-hidden="true">→</span></a>
+            <p class="sizes">Choose Teacher. Sign in with this email, or type the key under ‘Have a key?’</p>
             <p class="sizes">With 6 to 40 students the game puts them into teams of three or four at random. With 2 to 5, each student runs their own firm.</p>
             <p class="sent" id="key-sent" hidden></p>
           </div>
@@ -304,7 +305,7 @@
             return;
           }
           if (out.ok && out.outcome === 'new') { keepCopy(); return showKey(out, email); }
-          if (out.ok && out.outcome === 'existing') { keepCopy(); return showNote('You already have a trial licence', 'It is in your email from support@thebusiness.school. If you can’t see it, please check your junk folder.'); }
+          if (out.ok && out.outcome === 'existing') { keepCopy(); return showNote('You already have a licence', 'Sign in at play.thebusiness.school with this email, or find the key in your email (check junk).'); }
           if (out.ok && out.outcome === 'email_only') { keepCopy(); return showNote('Your trial licence is on its way', 'It comes by email in a few minutes.'); }
           if (res.status === 429) { keepCopy(); return showNote('We couldn’t make a trial licence just now', 'Please write to support@thebusiness.school and we’ll send one.'); }
           sendTheOldWay(email);

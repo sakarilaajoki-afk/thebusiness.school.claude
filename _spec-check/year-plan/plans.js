@@ -286,8 +286,8 @@ Unit 5 | ${range(1, 5, 5)}`,
   },
 ];
 
-/* The layout version of the year-plan page (2026-12-09b: the extra game
-   line taken off again, owner 9.12.2026). It is part of each plan's stamp, so
+/* The layout version of the year-plan page (2026-12-14: the 10-minute game
+   line back, owner 14.12.2026; 2026-12-09b took it off). It is part of each plan's stamp, so
    a new layout gets a new ?v= on the site: /assets/* is cached for a year.
    Change it whenever build.js changes the page. */
-module.exports.forEach((p) => { p.layout = '2026-12-09b'; });
+module.exports.forEach((p) => { p.layout = '2026-12-14'; });
