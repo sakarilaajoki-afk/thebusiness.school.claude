@@ -1,0 +1,74 @@
+/* The drone story (owner 1.12.2026): the class film from the Meta ad, moved by scrolling. */
+.dr{position:relative;height:calc(var(--steps,9) * 78vh + 100vh)}
+.dr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.dr-in{width:100%;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:44px;align-items:center}
+.dr-kick{margin:0 0 14px;color:#0a6b73;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.dr-texts{position:relative;min-height:250px}
+.dr-t{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.dr-t.on{opacity:1;transform:none;pointer-events:auto}
+.dr-t h3{margin:0;color:#0e2038;font:700 clamp(30px,3.6vw,48px)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.dr-t p{margin:14px 0 0;color:#40506e;font-size:18px;line-height:1.5}
+.dr-t .dr-cta{display:inline-block;margin-top:22px;padding:14px 22px;border-radius:6px;background:#0a6b73;color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.dr-t .dr-cta:hover{background:#085a61}
+.dr-card{position:relative;aspect-ratio:1000/550;border-radius:14px;overflow:hidden;background:#dfe5ec url('/assets/tbs-web/drone-v1/f/w0012.webp') center/cover;box-shadow:0 30px 70px -40px rgba(14,32,56,.55),0 2px 10px rgba(14,32,56,.08)}
+.dr-card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dr-ins{position:absolute;right:2.4%;top:4%;border-radius:10px;overflow:hidden;background:#fff center/contain no-repeat;box-shadow:0 18px 40px -16px rgba(14,32,56,.5);opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dr-ins.on{opacity:1;transform:none}
+.dr-full{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;background:#fff;overflow:hidden}
+.dr-full.on{opacity:1}
+.dr-full.pod{background:#0e2038 url('/assets/tbs-web/drone-v1/podium2.webp') center/cover}
+.dr-full img{display:block;width:100%;height:auto;will-change:transform}
+.dr-bar{position:absolute;left:0;bottom:0;height:3px;background:#0a6b73;width:0}
+@media(max-width:899px){
+  .dr{height:calc(var(--steps,9) * 70vh + 100vh)}
+  .dr-in{grid-template-columns:1fr;gap:22px;padding:0 16px;align-content:center}
+  .dr-texts{min-height:clamp(150px,24vh,210px)}
+  .dr-t h3{font-size:clamp(28px,8vw,40px)}
+  .dr-t p{font-size:16px;margin-top:10px}
+  .dr-t .dr-cta{margin-top:14px}
+  .dr-card{order:2;border-radius:10px}
+  .dr-ins{border-radius:7px}
+}
+@media(prefers-reduced-motion:reduce){.dr-t,.dr-ins,.dr-full{transition:none}}
+
+/* Full page (owner 1.12.2026): the classroom fills the screen on white, no box */
+.dr-stage{background:#fff}
+.dr-card{position:absolute!important;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#fff;order:0}
+.dr-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 26%,rgba(255,255,255,0) 50%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 14%),linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 10%);z-index:1}
+.dr-in{position:relative;z-index:2;grid-template-columns:minmax(300px,440px) 1fr;height:100%;align-items:center}
+.dr-in>.dr-card{display:none}
+.dr-ins{z-index:3}
+.dr-full{z-index:3}
+.dr-site{position:absolute;right:4%;bottom:7%;z-index:4;width:min(360px,80vw);padding:18px 20px;border-radius:10px;background:#fff;box-shadow:0 18px 44px -18px rgba(14,32,56,.45),0 1px 4px rgba(14,32,56,.08);opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.dr-site.on{opacity:1;transform:none;pointer-events:auto}
+.dr-site .k{margin:0 0 6px;color:#0a6b73;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dr-site b{display:block;color:#0e2038;font:700 18px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.dr-site span{display:block;margin-top:6px;color:#40506e;font-size:15px;line-height:1.45}
+.dr-site a{display:inline-block;margin-top:12px;color:#0a6b73;font-weight:600;font-size:15px}
+.dr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dr-btns a{display:inline-block;padding:13px 20px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none}
+.dr-btns a.p{background:#0a6b73;color:#fff}.dr-btns a.s{background:#fff;color:#0e2038;border:1px solid #c9d3df}
+@media(max-width:899px){
+  .dr-stage::after{background:linear-gradient(180deg,#fff 0%,#fff 36%,rgba(255,255,255,0) 50%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 12%)}
+  .dr-card{top:34%!important}
+  .dr-in{align-content:start;padding-top:72px}
+  .dr-site{left:16px;right:16px;width:auto;bottom:16px}
+}
+.dr-full.rep{inset:auto;right:5%;top:12%;width:min(560px,42%);height:72%;border-radius:12px;box-shadow:0 24px 60px -24px rgba(14,32,56,.5),0 1px 4px rgba(14,32,56,.08)}
+@media(max-width:899px){.dr-full.rep{left:16px;right:16px;top:4%;width:auto;height:58%}}
+.dr-full.q,.dr-full.map{inset:auto;right:5%;top:12%;width:min(620px,46%);border-radius:12px;box-shadow:0 24px 60px -24px rgba(14,32,56,.5),0 1px 4px rgba(14,32,56,.08)}
+.dr-full.q{height:auto}.dr-full.map{height:72%;width:min(520px,40%)}
+@media(max-width:899px){.dr-full.q,.dr-full.map{left:16px;right:16px;top:4%;width:auto}.dr-full.map{height:58%}}
+
+/* Sharp, not stretched (owner 1.12.2026): the frames are 800 px wide, so the
+   classroom shows in a card near that size instead of filling the screen. */
+.dr-stage::after{content:none}
+.dr-card{inset:auto!important;right:max(24px,calc((100vw - 1240px)/2 + 24px))!important;left:auto!important;top:50%!important;transform:translateY(-50%);width:min(calc(100vw - 560px),820px);aspect-ratio:800/440;border-radius:14px;background:#eef2f6;box-shadow:0 30px 70px -40px rgba(14,32,56,.55),0 2px 10px rgba(14,32,56,.08)}
+.dr-full.q,.dr-full.map,.dr-full.rep{inset:0!important;width:auto!important;height:auto!important;border-radius:0;box-shadow:none}
+.dr-site{right:auto;left:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:8%}
+@media(max-width:899px){
+  .dr-card{left:16px!important;right:16px!important;width:auto;top:54%!important;bottom:auto!important;transform:none;border-radius:10px}
+  .dr-in{padding-top:64px}
+  .dr-site{display:none}
+  .dr-site span{display:none}
+}
