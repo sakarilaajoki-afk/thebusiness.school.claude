@@ -1,0 +1,101 @@
+Teacher tutorial - suggested voice-over (no voice in the video). Times are mm:ss in tutorial-edit.mp4.
+
+[0:00.0 - 0:10.0] Sign in
+  On screen: Teacher: sign in
+  Voice: Go to play.thebusiness.school and choose Teacher. Sign in with your school account, or enter your licence key.
+
+[0:10.0 - 0:18.0] Set up the lesson
+  On screen: Choose your class, topic and length
+  Voice: Choose your class and the topic you are teaching. Forty-five minutes suits most lessons.
+
+[0:18.0 - 0:23.5] Create session & show PIN
+  On screen: Create session & show PIN
+  Voice: Press Create session. Put the PIN on the board.
+
+[0:23.5 - 0:32.5] Pupil joins
+  On screen: Students join with the PIN
+  Voice: Each student goes to the same address on their own laptop or tablet, types the PIN and a first name.
+
+[0:32.5 - 0:37.5] Lobby
+  On screen: Names appear as students join
+  Voice: Their names appear in your waiting room.
+
+[0:37.5 - 0:43.0] Make firms
+  On screen: Press Make firms
+  Voice: When everyone is in, press Make firms. The game puts the students into firms at random.
+
+[0:43.0 - 0:48.0] Sit together
+  On screen: Students sit with their firm
+  Voice: Each student sees their firm. Ask them to sit together.
+
+[0:48.0 - 0:53.6] Start the game
+  On screen: Then press Start the game
+  Voice: Then press Start the game. The lesson clock starts.
+
+[0:53.6 - 1:01.1] Firm setup
+  On screen: Each firm picks its place
+  Voice: Each firm picks its place on the map. Most votes wins.
+
+[1:01.1 - 1:11.1] Vic's tutorial
+  On screen: Vic shows each student their role
+  Voice: Vic gives every student their role and shows them, in a few pictures, how a round works.
+
+[1:11.1 - 1:17.1] Board meeting (teacher)
+  On screen: One member proposes. The board votes.
+  Voice: Each round starts with a board meeting. Your screen shows the question for the whole class.
+
+[1:17.1 - 1:28.1] Proposer
+  On screen: The proposer answers and says why
+  Voice: One member proposes an answer and writes why.
+
+[1:28.1 - 1:36.1] Voter
+  On screen: Disagree? Give a reason
+  Voice: Anyone who disagrees must say why. If half the board disagrees, the proposer changes the answer.
+
+[1:36.1 - 1:41.1] Voter agrees
+  On screen: Or press Agree
+  Voice: Everyone else presses Agree, and the answer is sent.
+
+[1:41.1 - 1:46.1] Best answer
+  On screen: Best answer earns money for the firm
+  Voice: A best answer earns the firm money, and everyone sees why it was right.
+
+[1:46.1 - 1:51.6] Results (teacher)
+  On screen: See every firm's answer and why
+  Voice: You see every firm's answer and their reason - good material for a quick discussion.
+
+[1:51.6 - 1:59.1] Budget
+  On screen: Budget: each director decides their own area
+  Voice: Next comes the budget. Each director spends on their own area.
+
+[1:59.1 - 2:08.1] Car deals
+  On screen: Car deals: buy and sell with classmates
+  Voice: Then car deals. Students buy and sell cars with classmates in other firms, and agree prices in the chat.
+
+[2:08.1 - 2:16.1] Car deals - sell on
+  On screen: The difference is the profit
+  Voice: They sell to their customer. The difference is their profit.
+
+[2:16.1 - 2:21.6] Net position chart
+  On screen: Net position by firm, live
+  Voice: Your chart shows every firm's net position as the lesson runs.
+
+[2:21.6 - 2:27.2] Pause
+  On screen: Pause lesson to talk to the class
+  Voice: Press Pause lesson whenever you want the class's attention.
+
+[2:27.2 - 2:40.2] Final results
+  On screen: Final results and the podium
+  Voice: When the last round ends, the game shows the final results and the podium.
+
+[2:40.2 - 2:45.2] Class report
+  On screen: Class report: one download
+  Voice: Press Class report for the class report, every student's report and a follow-up lesson.
+
+[2:45.2 - 2:51.2] Pupil report
+  On screen: Students download their own report
+  Voice: Students can download their own report too.
+
+[2:51.2 - 2:59.2] 10-minute game
+  On screen: Short on time? Try the 10-minute game
+  Voice: Short on time? The ten-minute game ends with a winner on your screen.
