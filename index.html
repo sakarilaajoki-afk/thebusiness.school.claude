@@ -204,6 +204,7 @@
             <a href="/trial/" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:20px;padding:19px 38px;border-radius:12px;text-decoration:none;background:#0a6b73;color:#fff;border:1px solid transparent;box-shadow:0 8px 24px rgba(10,107,115,.35)" style-hover="background:#075158">Request a trial</a>
             <a href="/lesson-map/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff" style-hover="background:rgba(255,255,255,.18)">Lesson map for your course</a>
           </div>
+          <p style="margin-top:16px;font-size:16px;font-weight:600;color:#fff">Free to try. From £49 a year.</p>
           <p style="margin-top:15px;font-size:13.5px;color:#8fa1bf">Or try the demo now: <a href="https://play.thebusiness.school/" style="color:#7fe0d7;font-weight:600;text-decoration:none">play.thebusiness.school</a></p>
           <div style="margin-top:26px;display:flex;gap:30px;flex-wrap:wrap;font-size:13.5px;color:#c9d5e8">
             <div><div style="color:#fff;font-weight:600">Teams</div><div>Every student has a role</div></div>
@@ -262,6 +263,7 @@
           <a href="/lesson-map/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:15px 26px;border-radius:6px;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff" style-hover="background:rgba(255,255,255,.2)">Lesson map for your course</a>
           
         </div>
+        <p style="margin-top:16px;font-size:16px;font-weight:600;color:#fff;text-align:center">Free to try. From £49 a year.</p>
         <div class="fbwrap tbs-quiet" style="margin-top:18px"><details class="fbbox" id="feedback">
   <summary>
     <span class="fbbtn"><span class="fbopen">Feedback</span><span class="fbclose">Close</span><svg class="fbchev" viewBox="0 0 12 12" fill="none"><path d="M2 4.2l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -587,6 +589,50 @@
   </div>
 </section>
 
+<!-- PRICES (owner 25.12.2026, exact copy; the same section is /pricing/) -->
+<style>
+.prc{padding:64px 0;background:#f6f8fb}
+.prc .in{max-width:1160px;margin:0 auto;padding:0 24px}
+.prc .pr-h{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,38px);color:#0e2038;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.prc .sub{font-size:19px;color:#40506e;margin:0 0 28px}
+.prc .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.prc .card{display:flex;flex-direction:column;background:#fff;border:1px solid #cfd9e6;border-radius:16px;padding:30px}
+.prc .name{font-size:20px;font-weight:700;color:#0e2038;margin:0}
+.prc .price{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:42px;color:#0e2038;line-height:1.1;margin:10px 0 12px}
+.prc .what{font-size:17px;color:#40506e;margin:0 0 24px;flex:1 1 auto}
+.prc .buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;box-sizing:border-box;font-weight:700;font-size:19px;border-radius:12px;text-decoration:none;background:#0a6b73;color:#fff}
+.prc .buy:hover{background:#075158}
+.prc .notes{margin:26px 0 0}
+.prc .notes p{font-size:17px;color:#40506e;margin:0 0 8px}
+.prc .notes a{color:#0a6b73;font-weight:600}
+@media (max-width:640px){.prc{padding:44px 0}.prc .cards{grid-template-columns:1fr}.prc .price{font-size:36px}.prc .card{padding:24px}}
+</style>
+<section class="prc" id="prices" aria-labelledby="pr-h">
+  <div class="in">
+    <h2 class="pr-h" id="pr-h">Simple prices for UK schools</h2>
+    <p class="sub">Try two full lessons free before you buy.</p>
+    <div class="cards">
+      <div class="card">
+        <h3 class="name">Just me</h3>
+        <p class="price">£49 a year</p>
+        <p class="what">One teacher, all your classes, every topic.</p>
+        <a class="buy" href="https://buy.stripe.com/9B66oI4SsdxNh25cvG2sM0K">Buy now</a>
+      </div>
+      <div class="card">
+        <h3 class="name">My department</h3>
+        <p class="price">£129 a year</p>
+        <p class="what">Every Business teacher at your school. Best value from 3 teachers.</p>
+        <a class="buy" href="https://buy.stripe.com/3cI14o4Ss0L1fY1brC2sM0J">Buy now</a>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Pay by card and get an invoice to claim it back. One payment, no automatic renewal.</p>
+      <p>Need to pay by invoice? Email <a href="mailto:support@thebusiness.school">support@thebusiness.school</a>.</p>
+      <p>International school or academy trust? <a href="mailto:support@thebusiness.school">Email us</a> for a price.</p>
+    </div>
+  </div>
+</section>
+
 <!-- BOARD MEETINGS (topic tasks, owner 29.10.2026; board meetings, owner 13.12.2026) -->
 <section class="tbs-facet" style="padding:78px 0;border-top:1px solid #dce3e9;border-bottom:1px solid #dce3e9">
   <div class="rvl" style="max-width:1160px;margin:0 auto;padding:0 24px">
@@ -610,7 +656,7 @@
         </div>
       </div>
       <figure style="margin:0;border:1px solid #e3e9f1;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -32px rgba(18,35,63,.36)">
-        <picture><source media="(max-width:600px)" srcset="/assets/tbs-web/uk/uk-g-board-meeting-detail-1214.jpg" width="1000" height="400"><img src="/assets/tbs-web/uk/uk-g-board-meeting-1214.jpg" width="1366" height="768" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Your dashboard in a board meeting: the item each firm decides, and which firms are still answering" /></picture>
+        <picture><source media="(max-width:600px)" srcset="/assets/tbs-web/uk/uk-g-board-meeting-detail-1224.jpg" width="1000" height="400"><img src="/assets/tbs-web/uk/uk-g-board-meeting-1224.jpg" width="1366" height="768" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Your dashboard in a board meeting: the item each firm decides, and which firms are still answering" /></picture>
       </figure>
     </div>
   </div>
@@ -705,7 +751,7 @@
     <h2>How a lesson runs</h2>
   </div>
   <div class="lc" tabindex="0" role="group" aria-roledescription="carousel" aria-label="How a lesson runs, 9 steps">
-    <div class="lc-view"><div class="lc-slide is-cur" data-t="Join with a PIN" data-d="You pick the class and the lesson length. The whole class joins with one PIN."><img src="/assets/tbs-web/howto/1-join-1214.jpg?v=20261214" alt="Join with a PIN" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-next" data-t="Sit with your firm" data-d="Press Make firms. Pupils sit together, then you start the game." aria-hidden="true"><img src="/assets/tbs-web/howto/2-firms-1214.jpg?v=20261214" alt="Sit with your firm" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-far-r" data-t="Each firm picks its place" data-d="Everyone votes. Then a short tutorial for each role." aria-hidden="true"><img src="/assets/tbs-web/howto/3-place-1214.jpg?v=20261214" alt="Each firm picks its place" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Board meeting" data-d="Four questions. One proposes, the others agree or disagree." aria-hidden="true"><img src="/assets/tbs-web/howto/4-board-1214.jpg?v=20261214" alt="Board meeting" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Budget" data-d="Each role spends on its own area." aria-hidden="true"><img src="/assets/tbs-web/howto/5-budget-1222.jpg?v=20261222" alt="Budget" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Car deals" data-d="Buy a car from a classmate. Sell it to your customer." aria-hidden="true"><img src="/assets/tbs-web/howto/6-deals-1214.jpg?v=20261214" alt="Car deals" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="You see every firm live" data-d="Pause and Stop are one click away." aria-hidden="true"><img src="/assets/tbs-web/howto/7-teacher-1214.jpg?v=20261214" alt="You see every firm live" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-far-l" data-t="Final results, then the winner" data-d="The podium shows every firm’s net position." aria-hidden="true"><img src="/assets/tbs-web/howto/8-winner-1214.jpg?v=20261214" alt="Final results, then the winner" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-prev" data-t="Every student gets a report" data-d="You download the class pack." aria-hidden="true"><img src="/assets/tbs-web/howto/9-report-1214.jpg?v=20261214" alt="Every student gets a report" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div></div>
+    <div class="lc-view"><div class="lc-slide is-cur" data-t="Join with a PIN" data-d="You pick the class and the lesson length. The whole class joins with one PIN."><img src="/assets/tbs-web/howto/1-join-1214.jpg?v=20261214" alt="Join with a PIN" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-next" data-t="Sit with your firm" data-d="Press Make firms. Pupils sit together, then you start the game." aria-hidden="true"><img src="/assets/tbs-web/howto/2-firms-1214.jpg?v=20261214" alt="Sit with your firm" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-far-r" data-t="Each firm picks its place" data-d="Everyone votes. Then a short tutorial for each role." aria-hidden="true"><img src="/assets/tbs-web/howto/3-place-1214.jpg?v=20261214" alt="Each firm picks its place" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Board meeting" data-d="Four questions. One answers, the others agree or disagree." aria-hidden="true"><img src="/assets/tbs-web/howto/4-board-1224.jpg?v=20261224" alt="Board meeting" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Budget" data-d="Each role spends on its own area." aria-hidden="true"><img src="/assets/tbs-web/howto/5-budget-1222.jpg?v=20261222" alt="Budget" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="Car deals" data-d="Buy a car from a classmate. Sell it to your customer." aria-hidden="true"><img src="/assets/tbs-web/howto/6-deals-1214.jpg?v=20261214" alt="Car deals" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide" data-t="You see every firm live" data-d="Pause and Stop are one click away." aria-hidden="true"><img src="/assets/tbs-web/howto/7-teacher-1214.jpg?v=20261214" alt="You see every firm live" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-far-l" data-t="Final results, then the winner" data-d="The podium shows every firm’s net position." aria-hidden="true"><img src="/assets/tbs-web/howto/8-winner-1214.jpg?v=20261214" alt="Final results, then the winner" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div><div class="lc-slide is-prev" data-t="Every student gets a report" data-d="You download the class pack." aria-hidden="true"><img src="/assets/tbs-web/howto/9-report-1214.jpg?v=20261214" alt="Every student gets a report" loading="lazy" decoding="async" width="1100" height="619" draggable="false"></div></div>
     <p class="lc-cap" aria-live="polite"><b>Join with a PIN</b><span>You pick the class and the lesson length. The whole class joins with one PIN.</span></p>
     <div class="lc-nav">
       <button class="lc-btn lc-prev" type="button" aria-label="Previous step"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Previous</button>
@@ -806,7 +852,7 @@
           <li style="display:flex;gap:11px;font-size:15px;color:#40506e"><svg style="color:#0a6b73;flex:0 0 auto;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:#16233f;font-weight:600">Board meetings on your course topics</b>, listed on the Board meetings page</span></li>
           <li style="display:flex;gap:11px;font-size:15px;color:#40506e"><svg style="color:#0a6b73;flex:0 0 auto;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Students <b style="color:#16233f;font-weight:600">analyse, evaluate and decide</b> under time pressure</span></li>
           <li style="display:flex;gap:11px;font-size:15px;color:#40506e"><svg style="color:#0a6b73;flex:0 0 auto;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A <b style="color:#16233f;font-weight:600">class report to download</b>: firm results and each student's recorded participation</span></li>
-          <li style="display:flex;gap:11px;font-size:15px;color:#40506e"><svg style="color:#0a6b73;flex:0 0 auto;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:#16233f;font-weight:600">Priced by the number of Business teachers</b>, never per student, with a free trial of two lessons first</span></li>
+          <li style="display:flex;gap:11px;font-size:15px;color:#40506e"><svg style="color:#0a6b73;flex:0 0 auto;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:#16233f;font-weight:600">From £49 a year</b>, with a free trial of two lessons first</span></li>
         </ul>
         <a href="/for-heads/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:10px;text-decoration:none;background:#fff;border:1px solid #e3e9f1;color:#16233f" style-hover="border-color:#0a6b73;color:#0a6b73">See the department case</a>
       </div>
@@ -906,7 +952,7 @@
     <div style="max-width:820px;margin:0 auto">
       <details open="" style="border:1px solid #e3e9f1;border-radius:11px;background:#fff;padding:4px 20px;margin-bottom:12px">
         <summary style="list-style:none;cursor:pointer;font-weight:600;font-size:16px;color:#0e2038;padding:16px 0;display:flex;justify-content:space-between;align-items:center">Is it free for teachers?<span style="color:#0a6b73;font-size:22px;font-weight:400">＋</span></summary>
-        <p style="color:#40506e;font-size:15px;padding:0 0 18px">The teacher demo is free, and so is the 10-minute game: three a month on a trial licence. Full lessons need a school licence, priced by the number of Business teachers at your school, with a free trial of two lessons first.</p>
+        <p style="color:#40506e;font-size:15px;padding:0 0 18px">The teacher demo is free, and so is the 10-minute game: three a month on a trial licence. Full lessons need a licence: £49 a year for one teacher, or £129 a year for every Business teacher at your school. Try two full lessons free before you buy.</p>
       </details>
       <details style="border:1px solid #e3e9f1;border-radius:11px;background:#fff;padding:4px 20px;margin-bottom:12px">
         <summary style="list-style:none;cursor:pointer;font-weight:600;font-size:16px;color:#0e2038;padding:16px 0;display:flex;justify-content:space-between;align-items:center">Which levels does it fit?<span style="color:#0a6b73;font-size:22px;font-weight:400">＋</span></summary>
@@ -940,7 +986,7 @@
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="/trial/" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:20px;padding:19px 38px;border-radius:12px;text-decoration:none;background:#0a6b73;color:#fff;border:1px solid transparent;box-shadow:0 8px 24px rgba(10,107,115,.35)" style-hover="background:#075158">Request a trial</a>
-        <a href="/pricing/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff" style-hover="background:rgba(255,255,255,.18)">Licensing &amp; quotes</a>
+        <a href="/pricing/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff" style-hover="background:rgba(255,255,255,.18)">Prices</a>
       </div>
     </div>
   </div>
@@ -1177,7 +1223,7 @@ class Component extends DCLogic {
       mechanics: [
         { title: 'Deals with classmates', body: 'Every student buys and sells face to face with a classmate in another firm. Each deal shows the profit and the margin.', teaches: 'Communication, negotiation, profit and margin' },
         { title: 'One page per role', body: 'In the Budget, each role spends on its own area. CEO: Staff and Sabotage. Finance: Capital & Loans and Investments. Sales: Marketing. Operations: Seasonal stock.', teaches: 'Business functions and decision-making' },
-        { title: 'Board meeting', body: 'The firm answers four questions on the topic together. One member proposes, the others agree or disagree.', teaches: 'Decision-making and teamwork' },
+        { title: 'Board meeting', body: 'The firm answers four questions on the topic together. One member answers, the others agree or disagree.', teaches: 'Decision-making and teamwork' },
         { title: 'Finance & investment', body: 'Take a loan with a stated interest charge, and put spare cash into property or funds whose prices move during the lesson.', teaches: 'Sources of finance, risk and return' },
         { title: 'Marketing, staff & stock', body: 'Campaigns pay extra on the next sales. Staff cost a salary and bring one benefit. Seasonal stock sells only this round.', teaches: 'The marketing mix, human resources and inventory' },
         { title: 'Sabotage', body: 'From Round 2 the CEO can pay for an attack on a rival firm. A Legal Counsel blocks it.', teaches: 'Risk and business strategy' },

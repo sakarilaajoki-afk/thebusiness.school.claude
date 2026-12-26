@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:description" content="One licence for the year, priced by the number of Business teachers, never per student. Start with a free trial of two lessons, then request a quote. Everything included: unlimited lessons, reports and the follow-up pack.">
+<meta property="og:description" content="Simple prices for UK schools. Just me: £49 a year. My department: £129 a year. Try two full lessons free before you buy.">
 <meta property="og:image" content="https://thebusiness.school/assets/og-cover.png?v=20261006b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,10 +38,10 @@
 <body>
 <x-dc>
 <helmet>
-<title>Licensing, The Business School</title>
-<meta name="description" content="One licence for the year, priced by the number of Business teachers, never per student. Start with a free trial of two lessons, then request a quote. Everything included: unlimited lessons, reports and the follow-up pack." />
+<title>Prices, The Business School</title>
+<meta name="description" content="Simple prices for UK schools. Just me: £49 a year. My department: £129 a year. Try two full lessons free before you buy." />
 <link rel="canonical" href="https://thebusiness.school/pricing/" />
-<meta property="og:title" content="Licensing, The Business School" />
+<meta property="og:title" content="Prices, The Business School" />
 <meta property="og:url" content="https://thebusiness.school/pricing/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -94,30 +94,53 @@
 </header>
 
 
-<section style="background:#0e2038;color:#fff;padding:64px 0 70px">
-  <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-    <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7fe0d7">Licensing</span>
-    <h1 style="font-family:'Fraunces',Georgia,serif;font-weight:600;color:#fff;font-size:clamp(32px,4.4vw,50px);line-height:1.12;letter-spacing:-.015em;margin:14px 0 16px;max-width:760px">Priced by your number of Business teachers.</h1>
-    <p style="font-size:clamp(16px,1.5vw,18.5px);color:#c9d5e8;max-width:620px">One licence covers your department for the year, never per student. You prove it in your own classroom first, then request a quote.</p>
+<!-- PRICES (owner 25.12.2026, exact copy; the same section is on the homepage) -->
+<style>
+.prc{padding:64px 0;background:#f6f8fb}
+.prc .in{max-width:1160px;margin:0 auto;padding:0 24px}
+.prc .pr-h{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,38px);color:#0e2038;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.prc .sub{font-size:19px;color:#40506e;margin:0 0 28px}
+.prc .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.prc .card{display:flex;flex-direction:column;background:#fff;border:1px solid #cfd9e6;border-radius:16px;padding:30px}
+.prc .name{font-size:20px;font-weight:700;color:#0e2038;margin:0}
+.prc .price{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:42px;color:#0e2038;line-height:1.1;margin:10px 0 12px}
+.prc .what{font-size:17px;color:#40506e;margin:0 0 24px;flex:1 1 auto}
+.prc .buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;box-sizing:border-box;font-weight:700;font-size:19px;border-radius:12px;text-decoration:none;background:#0a6b73;color:#fff}
+.prc .buy:hover{background:#075158}
+.prc .notes{margin:26px 0 0}
+.prc .notes p{font-size:17px;color:#40506e;margin:0 0 8px}
+.prc .notes a{color:#0a6b73;font-weight:600}
+@media (max-width:640px){.prc{padding:44px 0}.prc .cards{grid-template-columns:1fr}.prc .price{font-size:36px}.prc .card{padding:24px}}
+</style>
+<section class="prc" id="prices" aria-labelledby="pr-h">
+  <div class="in">
+    <h1 class="pr-h" id="pr-h">Simple prices for UK schools</h1>
+    <p class="sub">Try two full lessons free before you buy.</p>
+    <div class="cards">
+      <div class="card">
+        <h3 class="name">Just me</h3>
+        <p class="price">£49 a year</p>
+        <p class="what">One teacher, all your classes, every topic.</p>
+        <a class="buy" href="https://buy.stripe.com/9B66oI4SsdxNh25cvG2sM0K">Buy now</a>
+      </div>
+      <div class="card">
+        <h3 class="name">My department</h3>
+        <p class="price">£129 a year</p>
+        <p class="what">Every Business teacher at your school. Best value from 3 teachers.</p>
+        <a class="buy" href="https://buy.stripe.com/3cI14o4Ss0L1fY1brC2sM0J">Buy now</a>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Pay by card and get an invoice to claim it back. One payment, no automatic renewal.</p>
+      <p>Need to pay by invoice? Email <a href="mailto:support@thebusiness.school">support@thebusiness.school</a>.</p>
+      <p>International school or academy trust? <a href="mailto:support@thebusiness.school">Email us</a> for a price.</p>
+    </div>
   </div>
 </section>
 
-<section style="padding:64px 0">
+<section style="padding:56px 0 64px">
   <div style="max-width:1160px;margin:0 auto;padding:0 24px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px">
-      <div style="border:1px solid #e3e9f1;border-radius:16px;padding:30px;background:#fff"><span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0a6b73">Free teacher demo</span><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;color:#0e2038;margin:10px 0 12px">Try it, no commitment</h3><p style="font-size:14.5px;color:#40506e">See the real game step by step. No PIN, no licence, no credit card.</p></div>
-      <div style="border:1px solid #0a6b73;border-radius:16px;padding:30px;background:#fff;box-shadow:0 20px 50px -34px rgba(10,107,115,.5)"><span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0a6b73">School licence</span><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;color:#0e2038;margin:10px 0 12px">By number of teachers</h3><p style="font-size:14.5px;color:#40506e">Unlimited sessions and classes across the department, for the year.</p></div>
-      <div style="border:1px solid #e3e9f1;border-radius:16px;padding:30px;background:#fff"><span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0a6b73">MAT licence</span><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;color:#0e2038;margin:10px 0 12px">Priced the same way</h3><p style="font-size:14.5px;color:#40506e">One agreement across your trust’s schools, with a single point of contact.</p></div>
-    </div>
-
-    <div style="margin-top:44px">
-      <h2 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(24px,2.9vw,32px);color:#0e2038;line-height:1.15;letter-spacing:-.01em;margin:0 0 20px">Easy for your school budget</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px">
-      <div style="border:1px solid #e3e9f1;border-radius:16px;padding:26px;background:#fff"><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:19px;color:#0e2038;margin:0 0 10px">Budget already spent this year?</h3><p style="font-size:15px;color:#40506e;margin:0">Order now and start using it today. We invoice in April, from your next budget.</p></div>
-      <div style="border:1px solid #e3e9f1;border-radius:16px;padding:26px;background:#fff"><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:19px;color:#0e2038;margin:0 0 10px">Start with one teacher.</h3><p style="font-size:15px;color:#40506e;margin:0">Begin with a single teacher licence. When the department joins, what you paid comes off the price.</p></div>
-      <div style="border:1px solid #e3e9f1;border-radius:16px;padding:26px;background:#fff"><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:19px;color:#0e2038;margin:0 0 10px">Pay by invoice.</h3><p style="font-size:15px;color:#40506e;margin:0">Purchase-order friendly invoice, 30 days to pay. No card needed.</p></div>
-      </div>
-    </div>
+    <div style="border:1px solid #e3e9f1;border-radius:16px;padding:26px;background:#fff"><h2 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:22px;color:#0e2038;margin:0 0 10px">Budget already spent this year?</h2><p style="font-size:17px;color:#40506e;margin:0">Order now and start using it today. We invoice in April, from your next budget.</p></div>
 
     <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:36px;align-items:start">
       <div>
@@ -131,9 +154,9 @@
         </ul>
       </div>
       <div style="background:#f6f8fb;border:1px solid #e3e9f1;border-radius:16px;padding:30px">
-        <h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;color:#0e2038;margin-bottom:10px">Request a quote</h3>
-        <p style="font-size:15px;color:#40506e;margin-bottom:18px">Pricing is confirmed after your trial. Tell us how many Business teachers you have and we will send a quote and a purchase-order-friendly invoice.</p>
-        <a href="/trial/?want=licence#application" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none;background:#0a6b73;color:#fff;border:1px solid transparent" style-hover="background:#075158">Request a quote</a>
+        <h3 style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;color:#0e2038;margin-bottom:10px">Try it first</h3>
+        <p style="font-size:16px;color:#40506e;margin-bottom:18px">Try two full lessons free before you buy.</p>
+        <a href="/trial/" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:13px 24px;border-radius:10px;text-decoration:none;background:#0a6b73;color:#fff;border:1px solid transparent" style-hover="background:#075158">Request a trial</a>
       </div>
     </div>
   </div>
